@@ -1,0 +1,10 @@
+{"type": "meta", "run_id": "g1b_bq_news-20260920-185541-daf8d7", "experiment": "g1b_bq_news", "seed": 42, "config": {"ranges": ["2026-01", "2026-02", "2026-03", "2026-04", "2026-05", "2026-06", "2026-07", "2026-08"], "max_gb": 60.0, "dry_run": false, "probe": false, "n_aliases": 604}, "config_hash": "693c5f03e1c7", "git_sha": "5771f9468c1e38721bca2d68951bfae92cfa6bb6-dirty", "python": "3.11.16", "started": 1789910741.999722}
+{"type": "month", "t": 1789910775.6925237, "tag": "2026-01", "rows": 23315, "gb": 6.848409773, "title_frac": 1.0}
+{"type": "month", "t": 1789910806.6281285, "tag": "2026-02", "rows": 20726, "gb": 6.346783149, "title_frac": 1.0}
+{"type": "month", "t": 1789910833.5526814, "tag": "2026-03", "rows": 16795, "gb": 6.958083257, "title_frac": 1.0}
+{"type": "month", "t": 1789910861.931199, "tag": "2026-04", "rows": 17661, "gb": 6.516149589, "title_frac": 1.0}
+{"type": "month", "t": 1789910890.069547, "tag": "2026-05", "rows": 17887, "gb": 6.499544986, "title_frac": 1.0}
+{"type": "month", "t": 1789910919.1268537, "tag": "2026-06", "rows": 18759, "gb": 6.4044225, "title_frac": 1.0}
+{"type": "month", "t": 1789910949.5393224, "tag": "2026-07", "rows": 20452, "gb": 6.352612064, "title_frac": 1.0}
+{"type": "month", "t": 1789910976.246356, "tag": "2026-08", "rows": 17826, "gb": 5.939833308, "title_frac": 1.0}
+{"type": "metric", "t": 1789910976.4097748, "name": "total_gb_processed", "value": 51.865838626}

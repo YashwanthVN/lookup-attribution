@@ -1,0 +1,3 @@
+{"type": "meta", "run_id": "g1b_bq_news-20260920-185108-aede19", "experiment": "g1b_bq_news", "seed": 42, "config": {"ranges": ["probe_2026-09-17"], "max_gb": 60.0, "dry_run": false, "probe": true, "n_aliases": 604}, "config_hash": "1d243da15c27", "git_sha": "5771f9468c1e38721bca2d68951bfae92cfa6bb6-dirty", "python": "3.11.16", "started": 1789910468.549022}
+{"type": "month", "t": 1789910471.4018419, "tag": "probe_2026-09-17", "rows": 799, "gb": 0.228741825, "title_frac": 1.0}
+{"type": "metric", "t": 1789910471.4509714, "name": "total_gb_processed", "value": 0.228741825}

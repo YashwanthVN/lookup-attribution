@@ -26,3 +26,4 @@
 - 41 recent listings have <500 price days; 14 have <250.
 - Index has 1,158 trading days vs ~1,168 for stocks; returns are computed on common dates only.
 - News linked to companies by name string (noisy, short/generic names fail).
+- News linked by exact GKG organization-name match against aliases (precision-first; recall limited by alias coverage; ambiguous aliases, e.g. "acc" also = Asian Cricket Council, are flagged, not dropped). Headlines only; GDELT is a third-party corpus, so store titles+URLs for research only and cite GDELT.

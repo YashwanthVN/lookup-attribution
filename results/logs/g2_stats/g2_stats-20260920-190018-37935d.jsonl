@@ -1,0 +1,19 @@
+{"type": "meta", "run_id": "g2_stats-20260920-190018-37935d", "experiment": "g2_stats", "seed": 42, "config": {"note": "sizing stats"}, "config_hash": "0634be196ae4", "git_sha": "5771f9468c1e38721bca2d68951bfae92cfa6bb6-dirty", "python": "3.11.16", "started": 1789911018.8173895}
+{"type": "metric", "t": 1789911018.92707, "name": "companies", "value": 500.0}
+{"type": "metric", "t": 1789911018.92707, "name": "missing_industry", "value": 0.0}
+{"type": "metric", "t": 1789911018.9280758, "name": "n_industries", "value": 94.0}
+{"type": "metric", "t": 1789911018.9280758, "name": "singleton_industries", "value": 26.0}
+{"type": "metric", "t": 1789911018.9280758, "name": "evaluable_companies", "value": 474.0}
+{"type": "metric", "t": 1789911018.9280758, "name": "median_group_size", "value": 3.0}
+{"type": "metric", "t": 1789911018.9280758, "name": "max_group_size", "value": 26.0}
+{"type": "metric", "t": 1789911018.9294658, "name": "frac_companies_in_groups_ge10", "value": 0.494}
+{"type": "metric", "t": 1789911018.9294658, "name": "profiles_with_summary", "value": 500.0}
+{"type": "metric", "t": 1789911018.9294658, "name": "dev_days_with_events", "value": 243.0}
+{"type": "metric", "t": 1789911018.9294658, "name": "dev_max_events_one_day", "value": 100.0}
+{"type": "metric", "t": 1789911018.9294658, "name": "dev_frac_events_on_days_ge30", "value": 0.10148849797023005}
+{"type": "metric", "t": 1789911018.9294658, "name": "test_days_with_events", "value": 162.0}
+{"type": "metric", "t": 1789911018.9294658, "name": "test_max_events_one_day", "value": 61.0}
+{"type": "metric", "t": 1789911018.9304688, "name": "test_frac_events_on_days_ge30", "value": 0.13451986754966888}
+{"type": "metric", "t": 1789911018.9304688, "name": "train_days_with_events", "value": 437.0}
+{"type": "metric", "t": 1789911018.9304688, "name": "train_max_events_one_day", "value": 128.0}
+{"type": "metric", "t": 1789911018.9304688, "name": "train_frac_events_on_days_ge30", "value": 0.13722826086956522}
