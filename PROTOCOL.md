@@ -13,6 +13,14 @@
 11. Event = |z| >= 2.5 on market-adjusted return with lagged rolling beta. Test window is frozen via data/splits.json; changing it requires --refreeze plus a Deviation entry.
 12. Synthetic data is allowed ONLY in unit tests of code correctness, never in reported results.
 
+## G3a pre-registration (fixed before running)
+- Task: rank the other 499 companies per target; gold = same Yahoo industry; singleton industries excluded (474 targets).
+- Primary metric: macro (per-industry) nDCG@10. Secondary: Hit@10, MRR, R-precision, micro averages, group-size strata.
+- Systems: random, nse_industry, bm25, dense (all-MiniLM-L6-v2), return_corr (Spearman on abnormal returns, train window only), hybrid_rrf. Default hyperparameters; NO tuning on gold labels.
+- 5 tie-break seeds; 95% bootstrap CIs (industries for macro, companies for micro).
+- Company split by SHA-256(ISIN), 60/20/20. Trained models use train companies only and are compared on the test subset.
+- cluster_day = day with >=30 events (defined before inspecting attribution results). Primary attribution evaluation excludes cluster-day events; sensitivity analysis includes them.
+
 ## Deviations
 (none yet)
 
@@ -27,3 +35,4 @@
 - Index has 1,158 trading days vs ~1,168 for stocks; returns are computed on common dates only.
 - News linked to companies by name string (noisy, short/generic names fail).
 - News linked by exact GKG organization-name match against aliases (precision-first; recall limited by alias coverage; ambiguous aliases, e.g. "acc" also = Asian Cricket Council, are flagged, not dropped). Headlines only; GDELT is a third-party corpus, so store titles+URLs for research only and cite GDELT.
+- Yahoo industry is derived from business descriptions; text baselines share provenance with the gold label.

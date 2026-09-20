@@ -94,5 +94,221 @@
     "retrieved": "2026-09-20",
     "sha256": "eaf5c13cadd57a19dfbcbfbc45d66c877bdaa43417b4dd81bbba4a965b9d29c8",
     "bytes": 3726049
+  },
+  "data/raw/news/gkg_2023-01.parquet": {
+    "source": "GDELT GKG 2.0 via BigQuery public dataset gdelt-bq.gdeltv2.gkg_partitioned (titles+URLs only; exact organization-name match; research use, do not redistribute)",
+    "retrieved": "2026-09-20",
+    "sha256": "78c9de0a1e904ef53782e1a64ef0180b798d2d061c7424719960df063e982f57",
+    "bytes": 5839391
+  },
+  "data/raw/news/gkg_2023-02.parquet": {
+    "source": "GDELT GKG 2.0 via BigQuery public dataset gdelt-bq.gdeltv2.gkg_partitioned (titles+URLs only; exact organization-name match; research use, do not redistribute)",
+    "retrieved": "2026-09-20",
+    "sha256": "15114a878bcba7ad29d6e6121992bd532b05d71b88e66275a6d7e2fd721b52e7",
+    "bytes": 5668391
+  },
+  "data/raw/news/gkg_2023-03.parquet": {
+    "source": "GDELT GKG 2.0 via BigQuery public dataset gdelt-bq.gdeltv2.gkg_partitioned (titles+URLs only; exact organization-name match; research use, do not redistribute)",
+    "retrieved": "2026-09-20",
+    "sha256": "4966ce5d916bec3693494ebdb73e81d85932fd48027c1b9d862dae68dec852ef",
+    "bytes": 5920956
+  },
+  "data/raw/news/gkg_2023-04.parquet": {
+    "source": "GDELT GKG 2.0 via BigQuery public dataset gdelt-bq.gdeltv2.gkg_partitioned (titles+URLs only; exact organization-name match; research use, do not redistribute)",
+    "retrieved": "2026-09-20",
+    "sha256": "0c74885477e859b5315d2d157d957b1fe249c2b45d3c464b848d1e6e23b8f9a8",
+    "bytes": 6586038
+  },
+  "data/raw/news/gkg_2023-05.parquet": {
+    "source": "GDELT GKG 2.0 via BigQuery public dataset gdelt-bq.gdeltv2.gkg_partitioned (titles+URLs only; exact organization-name match; research use, do not redistribute)",
+    "retrieved": "2026-09-20",
+    "sha256": "6342ea4dd891ad3068767755584b2db35333e957bd4a7d0dcba3e30882b41816",
+    "bytes": 6946638
+  },
+  "data/raw/news/gkg_2023-06.parquet": {
+    "source": "GDELT GKG 2.0 via BigQuery public dataset gdelt-bq.gdeltv2.gkg_partitioned (titles+URLs only; exact organization-name match; research use, do not redistribute)",
+    "retrieved": "2026-09-20",
+    "sha256": "d3e64e79e02250fb72e1a0aa62f39ee0d66afd78fdff1a4377ee856d0bacca3d",
+    "bytes": 6043948
+  },
+  "data/raw/news/gkg_2023-07.parquet": {
+    "source": "GDELT GKG 2.0 via BigQuery public dataset gdelt-bq.gdeltv2.gkg_partitioned (titles+URLs only; exact organization-name match; research use, do not redistribute)",
+    "retrieved": "2026-09-20",
+    "sha256": "197e035ea1e7cdca034a1e85ac9cfbbd65c33f240360380829450aac16f1f34f",
+    "bytes": 6186026
+  },
+  "data/raw/news/gkg_2023-08.parquet": {
+    "source": "GDELT GKG 2.0 via BigQuery public dataset gdelt-bq.gdeltv2.gkg_partitioned (titles+URLs only; exact organization-name match; research use, do not redistribute)",
+    "retrieved": "2026-09-20",
+    "sha256": "6d2ef91e15f3cc7b1a0a106576248bd1b40d90e70c45b8bdc6a3fdd2a843e4ff",
+    "bytes": 6164484
+  },
+  "data/raw/news/gkg_2023-09.parquet": {
+    "source": "GDELT GKG 2.0 via BigQuery public dataset gdelt-bq.gdeltv2.gkg_partitioned (titles+URLs only; exact organization-name match; research use, do not redistribute)",
+    "retrieved": "2026-09-20",
+    "sha256": "5568e3abae02a974233499ed9712084d2c50b2f146290883e45303d044a859fa",
+    "bytes": 6263214
+  },
+  "data/raw/news/gkg_2023-10.parquet": {
+    "source": "GDELT GKG 2.0 via BigQuery public dataset gdelt-bq.gdeltv2.gkg_partitioned (titles+URLs only; exact organization-name match; research use, do not redistribute)",
+    "retrieved": "2026-09-20",
+    "sha256": "3bbd4fe2c6c7bb26c1891a1c81a9bcad097c52abe3c2c8d884991bedc73361b7",
+    "bytes": 6372390
+  },
+  "data/raw/news/gkg_2023-11.parquet": {
+    "source": "GDELT GKG 2.0 via BigQuery public dataset gdelt-bq.gdeltv2.gkg_partitioned (titles+URLs only; exact organization-name match; research use, do not redistribute)",
+    "retrieved": "2026-09-20",
+    "sha256": "2cf93eb24e889d0afd17e075c2ed032019c0498e78820afa03a6b3bafb3a2350",
+    "bytes": 6205429
+  },
+  "data/raw/news/gkg_2023-12.parquet": {
+    "source": "GDELT GKG 2.0 via BigQuery public dataset gdelt-bq.gdeltv2.gkg_partitioned (titles+URLs only; exact organization-name match; research use, do not redistribute)",
+    "retrieved": "2026-09-20",
+    "sha256": "0d96a7f01e552aba5f61477214cd24877b8aab71749a97ec92b59e50f1a03639",
+    "bytes": 5542908
+  },
+  "data/raw/news/gkg_2024-01.parquet": {
+    "source": "GDELT GKG 2.0 via BigQuery public dataset gdelt-bq.gdeltv2.gkg_partitioned (titles+URLs only; exact organization-name match; research use, do not redistribute)",
+    "retrieved": "2026-09-20",
+    "sha256": "c22905260aff5a5e457b339a3dc3c51af03f9f86ca4d00ed73ac2cc74df5eb31",
+    "bytes": 6080397
+  },
+  "data/raw/news/gkg_2024-02.parquet": {
+    "source": "GDELT GKG 2.0 via BigQuery public dataset gdelt-bq.gdeltv2.gkg_partitioned (titles+URLs only; exact organization-name match; research use, do not redistribute)",
+    "retrieved": "2026-09-20",
+    "sha256": "c1806270449b296732a614cd5e642cebf11bf45a4a98a83009d3d6baf78158e1",
+    "bytes": 5691132
+  },
+  "data/raw/news/gkg_2024-03.parquet": {
+    "source": "GDELT GKG 2.0 via BigQuery public dataset gdelt-bq.gdeltv2.gkg_partitioned (titles+URLs only; exact organization-name match; research use, do not redistribute)",
+    "retrieved": "2026-09-20",
+    "sha256": "9ffbc7bc7ef0ebaf10edeea187a1c0df178e4bbbf36db8e9ce3070f8f70f54c0",
+    "bytes": 5564966
+  },
+  "data/raw/news/gkg_2024-04.parquet": {
+    "source": "GDELT GKG 2.0 via BigQuery public dataset gdelt-bq.gdeltv2.gkg_partitioned (titles+URLs only; exact organization-name match; research use, do not redistribute)",
+    "retrieved": "2026-09-20",
+    "sha256": "8a2ce6f8dfad4bcbc4c0ae9136c352a5727ee71b10e0a0a52fc1a170308e2bbb",
+    "bytes": 5740693
+  },
+  "data/raw/news/gkg_2024-05.parquet": {
+    "source": "GDELT GKG 2.0 via BigQuery public dataset gdelt-bq.gdeltv2.gkg_partitioned (titles+URLs only; exact organization-name match; research use, do not redistribute)",
+    "retrieved": "2026-09-20",
+    "sha256": "4b3e008284d1c40535bbc6d2c4cc046f112f3b3d7fa2c245bf11846acbb96375",
+    "bytes": 5659514
+  },
+  "data/raw/news/gkg_2024-06.parquet": {
+    "source": "GDELT GKG 2.0 via BigQuery public dataset gdelt-bq.gdeltv2.gkg_partitioned (titles+URLs only; exact organization-name match; research use, do not redistribute)",
+    "retrieved": "2026-09-20",
+    "sha256": "7897cefe7c54d843caa607a467937f2dae42c4ccc6b5dab0c005d4a334a39195",
+    "bytes": 4742630
+  },
+  "data/raw/news/gkg_2024-07.parquet": {
+    "source": "GDELT GKG 2.0 via BigQuery public dataset gdelt-bq.gdeltv2.gkg_partitioned (titles+URLs only; exact organization-name match; research use, do not redistribute)",
+    "retrieved": "2026-09-20",
+    "sha256": "f74c2129dbf1b09efde2d95815912980fac387c07face8a43399180092909cd5",
+    "bytes": 5327521
+  },
+  "data/raw/news/gkg_2024-08.parquet": {
+    "source": "GDELT GKG 2.0 via BigQuery public dataset gdelt-bq.gdeltv2.gkg_partitioned (titles+URLs only; exact organization-name match; research use, do not redistribute)",
+    "retrieved": "2026-09-20",
+    "sha256": "36a9be8f9ac8084444549b9972606249ac56bb57dd855c53511b39cfd29d5b4a",
+    "bytes": 5099459
+  },
+  "data/raw/news/gkg_2024-09.parquet": {
+    "source": "GDELT GKG 2.0 via BigQuery public dataset gdelt-bq.gdeltv2.gkg_partitioned (titles+URLs only; exact organization-name match; research use, do not redistribute)",
+    "retrieved": "2026-09-20",
+    "sha256": "43fbeeebd19512bdd5b19c1e196d1f02d7740287a8e5480d50bde488b000ba0f",
+    "bytes": 4818904
+  },
+  "data/raw/news/gkg_2024-10.parquet": {
+    "source": "GDELT GKG 2.0 via BigQuery public dataset gdelt-bq.gdeltv2.gkg_partitioned (titles+URLs only; exact organization-name match; research use, do not redistribute)",
+    "retrieved": "2026-09-20",
+    "sha256": "cce2bcfd820a2fd3374628554a66d5339d92bcf61feebdb9511c48919e4a2e41",
+    "bytes": 5498997
+  },
+  "data/raw/news/gkg_2024-11.parquet": {
+    "source": "GDELT GKG 2.0 via BigQuery public dataset gdelt-bq.gdeltv2.gkg_partitioned (titles+URLs only; exact organization-name match; research use, do not redistribute)",
+    "retrieved": "2026-09-20",
+    "sha256": "24bce0d9569427f5f173b3fb0f582de4fff8a1f496b38b17e56b54620183784b",
+    "bytes": 5196264
+  },
+  "data/raw/news/gkg_2024-12.parquet": {
+    "source": "GDELT GKG 2.0 via BigQuery public dataset gdelt-bq.gdeltv2.gkg_partitioned (titles+URLs only; exact organization-name match; research use, do not redistribute)",
+    "retrieved": "2026-09-20",
+    "sha256": "8f141499d0298440b5b3400d7bf73ebeb6fa41d97fcc95e43e8a457f1c6cfced",
+    "bytes": 4446760
+  },
+  "data/raw/news/gkg_2025-01.parquet": {
+    "source": "GDELT GKG 2.0 via BigQuery public dataset gdelt-bq.gdeltv2.gkg_partitioned (titles+URLs only; exact organization-name match; research use, do not redistribute)",
+    "retrieved": "2026-09-20",
+    "sha256": "f8dd34111a070cbfea2cf660e0dab415e307d5540031883fdacdaeea72fe0fdc",
+    "bytes": 4923346
+  },
+  "data/raw/news/gkg_2025-02.parquet": {
+    "source": "GDELT GKG 2.0 via BigQuery public dataset gdelt-bq.gdeltv2.gkg_partitioned (titles+URLs only; exact organization-name match; research use, do not redistribute)",
+    "retrieved": "2026-09-20",
+    "sha256": "70846817c2b45375f9cb563e494e70f7628be7b472e52e09a66455101e6dc44d",
+    "bytes": 4301300
+  },
+  "data/raw/news/gkg_2025-03.parquet": {
+    "source": "GDELT GKG 2.0 via BigQuery public dataset gdelt-bq.gdeltv2.gkg_partitioned (titles+URLs only; exact organization-name match; research use, do not redistribute)",
+    "retrieved": "2026-09-20",
+    "sha256": "7394873fe76687df82ec4993b5f4e993f7e316403eac7868e03d29b99b9f665f",
+    "bytes": 4630872
+  },
+  "data/raw/news/gkg_2025-04.parquet": {
+    "source": "GDELT GKG 2.0 via BigQuery public dataset gdelt-bq.gdeltv2.gkg_partitioned (titles+URLs only; exact organization-name match; research use, do not redistribute)",
+    "retrieved": "2026-09-20",
+    "sha256": "8fd3fff1115a69800e815db9d4b0aad07b137bd121f857f6cfbcd08cd0dd4720",
+    "bytes": 5075040
+  },
+  "data/raw/news/gkg_2025-05.parquet": {
+    "source": "GDELT GKG 2.0 via BigQuery public dataset gdelt-bq.gdeltv2.gkg_partitioned (titles+URLs only; exact organization-name match; research use, do not redistribute)",
+    "retrieved": "2026-09-20",
+    "sha256": "a6dfc22349ccaf5a659561e26ff0bee7cb4b5333f9297086da9c9aa8663a0554",
+    "bytes": 4561417
+  },
+  "data/raw/news/gkg_2025-06.parquet": {
+    "source": "GDELT GKG 2.0 via BigQuery public dataset gdelt-bq.gdeltv2.gkg_partitioned (titles+URLs only; exact organization-name match; research use, do not redistribute)",
+    "retrieved": "2026-09-20",
+    "sha256": "005602b9611b3793e5d342b146fe1b42e2ba7a524bcd4e2b8e3e08719af376d7",
+    "bytes": 1887626
+  },
+  "data/raw/news/gkg_2025-07.parquet": {
+    "source": "GDELT GKG 2.0 via BigQuery public dataset gdelt-bq.gdeltv2.gkg_partitioned (titles+URLs only; exact organization-name match; research use, do not redistribute)",
+    "retrieved": "2026-09-20",
+    "sha256": "b35023c6f349eb2b18c60c1899d61ad668e9a811321f7b7e76f318649242eeae",
+    "bytes": 4891383
+  },
+  "data/raw/news/gkg_2025-08.parquet": {
+    "source": "GDELT GKG 2.0 via BigQuery public dataset gdelt-bq.gdeltv2.gkg_partitioned (titles+URLs only; exact organization-name match; research use, do not redistribute)",
+    "retrieved": "2026-09-20",
+    "sha256": "143b2746a1222b605bcafd22fefc5d6f128b9925f3deb1e9f0fd161b59003438",
+    "bytes": 4466297
+  },
+  "data/raw/news/gkg_2025-09.parquet": {
+    "source": "GDELT GKG 2.0 via BigQuery public dataset gdelt-bq.gdeltv2.gkg_partitioned (titles+URLs only; exact organization-name match; research use, do not redistribute)",
+    "retrieved": "2026-09-20",
+    "sha256": "02a2d054030ab6598c8ac8979e6a85119bf6642896d18ff390e363950670696e",
+    "bytes": 5196746
+  },
+  "data/raw/news/gkg_2025-10.parquet": {
+    "source": "GDELT GKG 2.0 via BigQuery public dataset gdelt-bq.gdeltv2.gkg_partitioned (titles+URLs only; exact organization-name match; research use, do not redistribute)",
+    "retrieved": "2026-09-20",
+    "sha256": "267a0eeb09af3e50731df4688438a5944fe9d82557ec9313d07119bb6d7c9c53",
+    "bytes": 5312882
+  },
+  "data/raw/news/gkg_2025-11.parquet": {
+    "source": "GDELT GKG 2.0 via BigQuery public dataset gdelt-bq.gdeltv2.gkg_partitioned (titles+URLs only; exact organization-name match; research use, do not redistribute)",
+    "retrieved": "2026-09-20",
+    "sha256": "c5ed5dd5fe7971f45d6412e2447b9faebfc97de46b57320975cbb91534a0cb4a",
+    "bytes": 4650767
+  },
+  "data/raw/news/gkg_2025-12.parquet": {
+    "source": "GDELT GKG 2.0 via BigQuery public dataset gdelt-bq.gdeltv2.gkg_partitioned (titles+URLs only; exact organization-name match; research use, do not redistribute)",
+    "retrieved": "2026-09-20",
+    "sha256": "5a155a7f24257c3480f2922a142ccba00f80a60f77f153658ecbb24b08bd1fd2",
+    "bytes": 3825432
   }
 }

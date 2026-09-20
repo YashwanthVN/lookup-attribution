@@ -19,6 +19,8 @@ dependencies = [
     "google-cloud-bigquery>=3.45.2",
     "db-dtypes>=1.7.1",
     "python-dotenv>=1.2.3",
+    "scikit-learn>=1.9.1",
+    "sentence-transformers>=6.1.0",
 ]
 
 [dependency-groups]

@@ -18,3 +18,9 @@ events:
   train_end: "2024-12-31"
   dev_end: "2025-12-31"
   test_end: "2026-08-31"
+peers:
+  seeds: [0, 1, 2, 3, 4]
+  ks: [5, 10]
+  dense_model: "sentence-transformers/all-MiniLM-L6-v2"
+  corr_min_periods: 120
+  n_boot: 2000
