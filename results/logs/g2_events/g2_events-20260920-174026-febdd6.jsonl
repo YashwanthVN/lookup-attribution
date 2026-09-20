@@ -1,0 +1,9 @@
+{"type": "meta", "run_id": "g2_events-20260920-174026-febdd6", "experiment": "g2_events", "seed": 42, "config": {"window": 250, "gap": 30, "min_periods": 120, "z_thresh": 2.5, "train_end": "2024-12-31", "dev_end": "2025-12-31", "test_end": "2026-08-31", "freeze": false, "refreeze": false}, "config_hash": "de4a4da8fffa", "git_sha": "fe694a68f438066896fcaad9df53f2fbf99771d9-dirty", "python": "3.11.16", "started": 1789906226.518634}
+{"type": "metric", "t": 1789906231.2047532, "name": "dev_events", "value": 2217.0}
+{"type": "metric", "t": 1789906231.2047532, "name": "dev_event_rate", "value": 0.01994799305374351}
+{"type": "metric", "t": 1789906231.2204683, "name": "test_events", "value": 2416.0}
+{"type": "metric", "t": 1789906231.2204683, "name": "test_event_rate", "value": 0.031659503092567355}
+{"type": "metric", "t": 1789906231.2204683, "name": "train_events", "value": 5888.0}
+{"type": "metric", "t": 1789906231.2204683, "name": "train_event_rate", "value": 0.031649447962244275}
+{"type": "metric", "t": 1789906231.2315314, "name": "test_events", "value": 2416.0}
+{"type": "test_hash", "t": 1789906231.2315314, "sha256": "b70aef53c494c2319eb2fc7c25bf069cd829b128a8c20de2c015ff5d9fd5bf57"}

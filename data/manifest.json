@@ -22,5 +22,29 @@
     "retrieved": "2026-09-20",
     "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "bytes": 0
+  },
+  "data/processed/profiles.parquet": {
+    "source": "Yahoo Finance via yfinance (unofficial; dev only, NOT licensed for commercial use)",
+    "retrieved": "2026-09-20",
+    "sha256": "a8c3bb96256b6c7cfab0add8298879942ddda9254465dd523a90240df60f5add",
+    "bytes": 320943
+  },
+  "data/processed/peers_gold.csv": {
+    "source": "derived: same Yahoo industry",
+    "retrieved": "2026-09-20",
+    "sha256": "28c10e57a578d12a3e1e5947a3623763ec73e2a8badd5e55201e51222fe354ff",
+    "bytes": 260279
+  },
+  "data/processed/abnormal_returns.parquet": {
+    "source": "derived from prices (Yahoo, dev only)",
+    "retrieved": "2026-09-20",
+    "sha256": "dbebda6215caad1e7fcdec685390e7056169cd8839a144806c5df8e2c5c88f11",
+    "bytes": 15361689
+  },
+  "data/processed/events.csv": {
+    "source": "derived: |z| threshold events",
+    "retrieved": "2026-09-20",
+    "sha256": "3a6a490a9175f5876f6f588617c28c434dc963c3736c59cc05906a23e6dcca87",
+    "bytes": 1675066
   }
 }

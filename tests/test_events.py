@@ -29,3 +29,16 @@ def test_no_lookahead():
     px2.loc[px2["date"] > dates[300], "close"] *= 3  # perturb the future
     alt = abnormal_returns(px2, mkt).set_index("date")
     assert np.isclose(base.loc[dates[300], "beta"], alt.loc[dates[300], "beta"])
+    
+def test_missing_index_day_creates_no_spurious_event():
+    rng = np.random.default_rng(1)
+    n = 500
+    dates = pd.bdate_range("2022-01-03", periods=n)
+    rm = rng.normal(0, 0.01, n)
+    rm[350] = 0.05
+    ri = 1.2 * rm + rng.normal(0, 0.005, n)
+    mkt = pd.DataFrame({"date": dates, "close": 100 * np.cumprod(1 + rm)})
+    px = pd.DataFrame({"date": dates, "isin": "X", "close": 50 * np.cumprod(1 + ri)})
+    mkt = mkt[mkt["date"] != dates[350]]  # index misses a day the stock traded
+    out = abnormal_returns(px, mkt).set_index("date")
+    assert abs(out.loc[dates[351], "z"]) < 5

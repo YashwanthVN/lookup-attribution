@@ -15,3 +15,14 @@
 
 ## Deviations
 (none yet)
+
+## Run notes
+- g1_collect_news-20260920-150130-2060a5: pre-instrumentation collector (no error notes), interrupted at 68/500. Zero counts include silent HTTP 429s; NOT valid coverage evidence.
+- g1_collect_news-20260920-162844-5c34e1: 5-company smoke test: 2x HTTP 429, 2x empty, 1x "phrase too short" (query "ACC"). GDELT DOC unreliable from this network.
+- g1_build_data-20260920-164709-5c8213: reference build (500/500 on .NS), run on a dirty tree; re-run from a clean commit before freezing splits.
+
+## Known limitations (for the paper)
+- Universe = current Nifty 500 constituents (survivorship / look-ahead in membership).
+- 41 recent listings have <500 price days; 14 have <250.
+- Index has 1,158 trading days vs ~1,168 for stocks; returns are computed on common dates only.
+- News linked to companies by name string (noisy, short/generic names fail).
