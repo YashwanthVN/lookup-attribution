@@ -1,0 +1,12 @@
+{"type": "meta", "run_id": "g3b0_audit_score-20260921-010129-f4a5d4", "experiment": "g3b0_audit_score", "seed": 42, "config": {}, "config_hash": "44136fa355b3", "git_sha": "be23686331a42d5c4ec2d17a715ecc8485fe4a31-dirty", "python": "3.11.16", "started": 1789932689.1165195}
+{"type": "metric", "t": 1789932689.7068565, "name": "precision.raw, ambiguous=False", "value": 0.1836734693877551, "n": 98, "lo": 0.11945967624196772, "hi": 0.27175177369597514}
+{"type": "metric", "t": 1789932689.7068565, "name": "precision.kept, ambiguous=False", "value": 0.28, "n": 50, "lo": 0.17474014357680362, "hi": 0.4166538714598967}
+{"type": "metric", "t": 1789932689.7068565, "name": "precision.raw, ambiguous=True", "value": 0.05, "n": 100, "lo": 0.021543361456313564, "hi": 0.11175196527208817}
+{"type": "metric", "t": 1789932689.7068565, "name": "precision.kept, ambiguous=True", "value": 0.1, "n": 10, "lo": 0.01787574951572113, "hi": 0.4041563854975721}
+{"type": "metric", "t": 1789932689.7086158, "name": "precision.kept, all (equal-weight strata)", "value": 0.25, "n": 60, "lo": 0.1577638557841185, "hi": 0.3723231094548479}
+{"type": "metric", "t": 1789932689.7091982, "name": "precision.dropped by filter", "value": 0.057971014492753624, "n": 138, "lo": 0.02966407178415653, "hi": 0.11022154710339128}
+{"type": "metric", "t": 1789932689.7091982, "name": "precision_population_raw", "value": 0.1194816303872959}
+{"type": "metric", "t": 1789932689.7091982, "name": "precision_population_kept", "value": 0.2564999432108581}
+{"type": "metric", "t": 1789932689.7091982, "name": "true_links_retained", "value": 0.6521739130434783}
+{"type": "metric", "t": 1789932689.7091982, "name": "kappa", "value": NaN, "n": 0}
+{"type": "metric", "t": 1789932689.7091982, "name": "unclear", "value": 2.0}

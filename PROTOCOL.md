@@ -21,8 +21,23 @@
 - Company split by SHA-256(ISIN), 60/20/20. Trained models use train companies only and are compared on the test subset.
 - cluster_day = day with >=30 events (defined before inspecting attribution results). Primary attribution evaluation excludes cluster-day events; sensitivity analysis includes them.
 
+## G3b-0 pre-registration (fixed before labeling)
+- Keep rule: english (>=90% ASCII title chars) AND earliest of its near-duplicate cluster (same company + normalized title, chained within 3 days) AND linked to <5 companies AND (alias not ambiguous OR India context in title/domain).
+- Audit: 200 links (100 ambiguous-alias, 100 other), sampled from ALL links (before filtering), labeled BLIND to filter flags, title only.
+- Labels: 1 = headline is about THIS Indian listed company; 0 = not (foreign parent, namesake, roundup, unrelated); ? = cannot tell (reported, excluded from precision).
+- Second annotator labels the first 50 rows independently; report Cohen's kappa.
+- Report: Wilson 95% CIs per stratum, population-weighted precision (raw vs kept), share of true links the filter retains.
+- Decision rule: proceed if population-weighted kept precision >= 0.80 AND filter retains >= 50% of true links; otherwise revise rules/aliases once, logged as a Deviation.
+
+## G3b-0 v2 pre-registration (fixed before audit 2)
+- Link only if the alias phrase appears IN THE TITLE. keep = in_title AND english AND earliest of near-duplicate cluster AND title-linked to <5 companies AND (not restricted OR India context). restricted = ambiguous alias OR global namesake (India-context rate <0.25 over >=100 title links).
+- Audit 2: fresh sample, 100 restricted + 100 unrestricted title-mention links, blind. Labels: 1 = headline is about THIS company itself (named, or unmistakable short name/abbreviation); g = group/parent/founder-level headline where the company is one member; 0 = not about it (foreign parent/namesake, market wrap, unrelated); ? = cannot tell. Precision counts label 1 only. Second annotator labels the first 100 rows; report raw agreement and kappa.
+- Same decision rule: population-weighted kept precision >= 0.80 AND retention of label-1 links >= 0.50.
+- Report event coverage (share of events with a kept link dated t-1..t), excluding cluster days (>=30 events/day) and news-gap days.
+
 ## Deviations
-(none yet)
+- G3b-0 rule v1 FAILED its pre-registered decision rule: population-weighted kept precision 0.256 (< 0.80); kept, all 15/60 (95% CI 0.16-0.37); true links retained 65%. Cause: body-level GKG org matches vs. headline-only retrieval, plus global-namesake aliases. Revising ONCE to v2 (title-mention linking). If v2 fails, no further rule tweaks: change method instead of tuning on audit labels.
+- news-gap detector (29-day median) missed the June 2025 outage; replaced with 181-day baseline, threshold 0.1. Events on gap days are excluded from news-based evaluation.
 
 ## Run notes
 - g1_collect_news-20260920-150130-2060a5: pre-instrumentation collector (no error notes), interrupted at 68/500. Zero counts include silent HTTP 429s; NOT valid coverage evidence.

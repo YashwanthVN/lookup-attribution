@@ -1,0 +1,10 @@
+{"type": "meta", "run_id": "g3b0_link_news-20260920-231504-fe5bbe", "experiment": "g3b0_link_news", "seed": 42, "config": {"dup_days": 3, "multi_thresh": 5, "audit_per_stratum": 100}, "config_hash": "9a6aaeaa39ef", "git_sha": "be23686331a42d5c4ec2d17a715ecc8485fe4a31-dirty", "python": "3.11.16", "started": 1789926304.3514998}
+{"type": "metric", "t": 1789926355.2851143, "name": "articles", "value": 998938.0}
+{"type": "metric", "t": 1789926355.2861145, "name": "links", "value": 1279020.0}
+{"type": "metric", "t": 1789926355.287479, "name": "keep_frac", "value": 0.33042172913637}
+{"type": "metric", "t": 1789926355.2934866, "name": "fail_not_english", "value": 0.1440055667620522}
+{"type": "metric", "t": 1789926355.2978826, "name": "fail_duplicate", "value": 0.2940681146502791}
+{"type": "metric", "t": 1789926355.3013766, "name": "fail_roundup", "value": 0.09281324764272646}
+{"type": "metric", "t": 1789926355.3039386, "name": "fail_ambiguous_no_india_ctx", "value": 0.40228534346609124}
+{"type": "metric", "t": 1789926355.4698536, "name": "companies_with_kept_links", "value": 368.0}
+{"type": "metric", "t": 1789926355.4770844, "name": "median_kept_links_per_company", "value": 39.0}

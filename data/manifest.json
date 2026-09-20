@@ -310,5 +310,11 @@
     "retrieved": "2026-09-20",
     "sha256": "5a155a7f24257c3480f2922a142ccba00f80a60f77f153658ecbb24b08bd1fd2",
     "bytes": 3825432
+  },
+  "data/processed/news_linked.parquet": {
+    "source": "derived: GKG headlines linked by exact org-name alias match + pre-registered keep rule",
+    "retrieved": "2026-09-20",
+    "sha256": "9f14736fe366e3fa8aa9d4a10266ca0c84d6083d256f4863801d5961e89087b5",
+    "bytes": 175554102
   }
 }
