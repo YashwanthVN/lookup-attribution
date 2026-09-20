@@ -9,6 +9,9 @@
 7. Splits are temporal; no leakage; LLM knowledge cutoff noted.
 8. Human labels: 2 annotators, report Cohen's kappa.
 9. Data provenance and licenses recorded in a data manifest.
+10. Gold peer labels (Yahoo `industry`) are NEVER a model or baseline input; `sector`/`industry` are excluded from features.
+11. Event = |z| >= 2.5 on market-adjusted return with lagged rolling beta. Test window is frozen via data/splits.json; changing it requires --refreeze plus a Deviation entry.
+12. Synthetic data is allowed ONLY in unit tests of code correctness, never in reported results.
 
 ## Deviations
 (none yet)

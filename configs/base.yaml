@@ -1,0 +1,20 @@
+﻿seed: 42
+universe:
+  csv: data/raw/nifty500.csv
+  n_companies: 500
+prices:
+  start: "2022-01-01"
+  end: null
+  market_index: "^CRSLDX"
+  fallback_index: "^NSEI"
+news:
+  max_records: 250
+  sleep_s: 5.5
+events:
+  window: 250
+  gap: 30
+  min_periods: 120
+  z_thresh: 2.5
+  train_end: "2024-12-31"
+  dev_end: "2025-12-31"
+  test_end: "2026-08-31"

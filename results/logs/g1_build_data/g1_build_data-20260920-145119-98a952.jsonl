@@ -1,0 +1,25 @@
+{"type": "meta", "run_id": "g1_build_data-20260920-145119-98a952", "experiment": "g1_build_data", "seed": 42, "config": {"seed": 42, "universe": {"csv": "data/raw/nifty500.csv", "n_companies": 500}, "prices": {"start": "2022-01-01", "end": null, "market_index": "^CRSLDX", "fallback_index": "^NSEI"}, "news": {"max_records": 250, "sleep_s": 5.5}, "limit": 20, "end_resolved": "2026-09-20"}, "config_hash": "dfca3384c45d", "git_sha": "06c6a65e8d61e2161252f138b9609ea257d96f4f-dirty", "python": "3.11.16", "started": 1789896079.1830294}
+{"type": "resolution", "t": 1789896082.9346623, "isin": "INE466L01038", "symbol": "360ONE", "ticker": "360ONE.NS", "stage": "ns", "n_days": 1168}
+{"type": "resolution", "t": 1789896083.5259054, "isin": "INE470A01017", "symbol": "3MINDIA", "ticker": "3MINDIA.NS", "stage": "ns", "n_days": 1165}
+{"type": "resolution", "t": 1789896084.289126, "isin": "INE117A01022", "symbol": "ABB", "ticker": "ABB.NS", "stage": "ns", "n_days": 1168}
+{"type": "resolution", "t": 1789896085.0646038, "isin": "INE012A01025", "symbol": "ACC", "ticker": "ACC.NS", "stage": "ns", "n_days": 1169}
+{"type": "resolution", "t": 1789896085.731245, "isin": "INE622W01025", "symbol": "ACMESOLAR", "ticker": "ACMESOLAR.NS", "stage": "ns", "n_days": 462}
+{"type": "resolution", "t": 1789896086.376895, "isin": "INE212H01026", "symbol": "AIAENG", "ticker": "AIAENG.NS", "stage": "ns", "n_days": 1165}
+{"type": "resolution", "t": 1789896087.127777, "isin": "INE702C01027", "symbol": "APLAPOLLO", "ticker": "APLAPOLLO.NS", "stage": "ns", "n_days": 1168}
+{"type": "resolution", "t": 1789896087.8578737, "isin": "INE949L01017", "symbol": "AUBANK", "ticker": "AUBANK.NS", "stage": "ns", "n_days": 1168}
+{"type": "resolution", "t": 1789896088.641042, "isin": "INE699H01024", "symbol": "AWL", "ticker": "AWL.NS", "stage": "ns", "n_days": 1144}
+{"type": "resolution", "t": 1789896089.1781116, "isin": "INE883F01010", "symbol": "AADHARHFC", "ticker": "AADHARHFC.NS", "stage": "ns", "n_days": 586}
+{"type": "resolution", "t": 1789896090.0182717, "isin": "INE769A01020", "symbol": "AARTIIND", "ticker": "AARTIIND.NS", "stage": "ns", "n_days": 1169}
+{"type": "resolution", "t": 1789896090.701748, "isin": "INE216P01012", "symbol": "AAVAS", "ticker": "AAVAS.NS", "stage": "ns", "n_days": 1167}
+{"type": "resolution", "t": 1789896091.4451456, "isin": "INE358A01014", "symbol": "ABBOTINDIA", "ticker": "ABBOTINDIA.NS", "stage": "ns", "n_days": 1167}
+{"type": "resolution", "t": 1789896092.1121216, "isin": "INE731H01025", "symbol": "ACE", "ticker": "ACE.NS", "stage": "ns", "n_days": 1169}
+{"type": "resolution", "t": 1789896092.7483532, "isin": "INE00FF01025", "symbol": "ACUTAAS", "ticker": "ACUTAAS.NS", "stage": "ns", "n_days": 1169}
+{"type": "resolution", "t": 1789896093.3344965, "isin": "INE931S01010", "symbol": "ADANIENSOL", "ticker": "ADANIENSOL.NS", "stage": "ns", "n_days": 1169}
+{"type": "resolution", "t": 1789896094.186128, "isin": "INE423A01024", "symbol": "ADANIENT", "ticker": "ADANIENT.NS", "stage": "ns", "n_days": 1169}
+{"type": "resolution", "t": 1789896094.8867712, "isin": "INE364U01010", "symbol": "ADANIGREEN", "ticker": "ADANIGREEN.NS", "stage": "ns", "n_days": 1168}
+{"type": "resolution", "t": 1789896095.5329797, "isin": "INE742F01042", "symbol": "ADANIPORTS", "ticker": "ADANIPORTS.NS", "stage": "ns", "n_days": 1169}
+{"type": "resolution", "t": 1789896096.2579129, "isin": "INE814H01029", "symbol": "ADANIPOWER", "ticker": "ADANIPOWER.NS", "stage": "ns", "n_days": 1169}
+{"type": "market_index", "t": 1789896096.8882706, "ticker": "^CRSLDX", "n_days": 1158}
+{"type": "metric", "t": 1789896097.3968053, "name": "resolution_ns", "value": 20.0}
+{"type": "metric", "t": 1789896097.3982804, "name": "coverage", "value": 1.0}
+{"type": "metric", "t": 1789896097.3982804, "name": "median_days", "value": 1168.0}

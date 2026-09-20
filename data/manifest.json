@@ -1,0 +1,26 @@
+{
+  "data/processed/prices.parquet": {
+    "source": "Yahoo Finance via yfinance (unofficial; personal/research use only, NOT licensed for commercial use)",
+    "retrieved": "2026-09-20",
+    "sha256": "7bb3d2dc86e561cc68351a049ad8a84ec8fd609698db312456134605e3aa9609",
+    "bytes": 19901191
+  },
+  "data/processed/market_index.parquet": {
+    "source": "Yahoo Finance via yfinance (unofficial; personal/research use only, NOT licensed for commercial use)",
+    "retrieved": "2026-09-20",
+    "sha256": "7768cb66879b7e169f3b6e4ab97e77796671c11f7f470580e734c9f013cddaf6",
+    "bytes": 55763
+  },
+  "data/processed/universe.csv": {
+    "source": "NSE Indices Nifty 500 constituents CSV",
+    "retrieved": "2026-09-20",
+    "sha256": "44529520c4944fe90d5f562667f00466a9b7708a078088f9f1b6a416e2c9ef69",
+    "bytes": 48187
+  },
+  "data/raw/news/gdelt_20260920_0927.jsonl": {
+    "source": "GDELT DOC 2.0 API (headlines/URLs only; name-string entity linking, noisy)",
+    "retrieved": "2026-09-20",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0
+  }
+}

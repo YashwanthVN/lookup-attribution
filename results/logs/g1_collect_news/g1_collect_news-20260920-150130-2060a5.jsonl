@@ -1,0 +1,69 @@
+{"type": "meta", "run_id": "g1_collect_news-20260920-150130-2060a5", "experiment": "g1_collect_news", "seed": 42, "config": {"max_records": 250, "sleep_s": 5.5, "days": 30, "limit": 500}, "config_hash": "b89ff30f11f9", "git_sha": "06c6a65e8d61e2161252f138b9609ea257d96f4f-dirty", "python": "3.11.16", "started": 1789896690.125487}
+{"type": "company", "t": 1789896743.3072655, "isin": "INE466L01038", "query": "360 ONE WAM", "n": 0, "capped": false}
+{"type": "company", "t": 1789896794.4683936, "isin": "INE470A01017", "query": "3M India", "n": 0, "capped": false}
+{"type": "company", "t": 1789896830.7148871, "isin": "INE117A01022", "query": "ABB India", "n": 0, "capped": false}
+{"type": "company", "t": 1789896847.9250658, "isin": "INE012A01025", "query": "ACC", "n": 0, "capped": false}
+{"type": "company", "t": 1789896900.7757108, "isin": "INE622W01025", "query": "ACME Solar Holdings", "n": 0, "capped": false}
+{"type": "company", "t": 1789896925.6531634, "isin": "INE212H01026", "query": "AIA Engineering", "n": 6, "capped": false}
+{"type": "company", "t": 1789896945.3101923, "isin": "INE702C01027", "query": "APL Apollo Tubes", "n": 10, "capped": false}
+{"type": "company", "t": 1789896996.8662598, "isin": "INE949L01017", "query": "AU Small Finance Bank", "n": 0, "capped": false}
+{"type": "company", "t": 1789897047.6205785, "isin": "INE699H01024", "query": "AWL Agri Business", "n": 0, "capped": false}
+{"type": "company", "t": 1789897096.8622103, "isin": "INE883F01010", "query": "Aadhar Housing Finance", "n": 0, "capped": false}
+{"type": "company", "t": 1789897149.4069617, "isin": "INE769A01020", "query": "Aarti Industries", "n": 0, "capped": false}
+{"type": "company", "t": 1789897198.2474694, "isin": "INE216P01012", "query": "Aavas Financiers", "n": 0, "capped": false}
+{"type": "company", "t": 1789897239.5242527, "isin": "INE358A01014", "query": "Abbott India", "n": 20, "capped": false}
+{"type": "company", "t": 1789897260.4116085, "isin": "INE731H01025", "query": "Action Construction Equipment", "n": 8, "capped": false}
+{"type": "company", "t": 1789897304.239676, "isin": "INE00FF01025", "query": "Acutaas Chemicals", "n": 12, "capped": false}
+{"type": "company", "t": 1789897368.2720785, "isin": "INE931S01010", "query": "Adani Energy Solutions", "n": 44, "capped": false}
+{"type": "company", "t": 1789897420.98122, "isin": "INE423A01024", "query": "Adani Enterprises", "n": 0, "capped": false}
+{"type": "company", "t": 1789897471.3620987, "isin": "INE364U01010", "query": "Adani Green Energy", "n": 0, "capped": false}
+{"type": "company", "t": 1789897523.0228627, "isin": "INE742F01042", "query": "Adani Ports and Special Economic Zone", "n": 0, "capped": false}
+{"type": "company", "t": 1789897577.5755625, "isin": "INE814H01029", "query": "Adani Power", "n": 0, "capped": false}
+{"type": "company", "t": 1789897629.413053, "isin": "INE399L01023", "query": "Adani Total Gas", "n": 0, "capped": false}
+{"type": "company", "t": 1789897681.1814387, "isin": "INE674K01013", "query": "Aditya Birla Capital", "n": 0, "capped": false}
+{"type": "company", "t": 1789897719.9203713, "isin": "INE647O01011", "query": "Aditya Birla Fashion and Retail", "n": 28, "capped": false}
+{"type": "company", "t": 1789897740.0207531, "isin": "INE14LE01019", "query": "Aditya Birla Lifestyle Brands", "n": 2, "capped": false}
+{"type": "company", "t": 1789897760.072851, "isin": "INE055A01016", "query": "Aditya Birla Real Estate", "n": 7, "capped": false}
+{"type": "company", "t": 1789897811.9509757, "isin": "INE404A01024", "query": "Aditya Birla Sun Life AMC", "n": 0, "capped": false}
+{"type": "company", "t": 1789897832.55104, "isin": "INE819V01029", "query": "Aditya Infotech", "n": 32, "capped": false}
+{"type": "company", "t": 1789897885.667611, "isin": "INE208C01025", "query": "Aegis Logistics", "n": 0, "capped": false}
+{"type": "company", "t": 1789897932.5891137, "isin": "INE0INX01018", "query": "Aegis Vopak Terminals", "n": 0, "capped": false}
+{"type": "company", "t": 1789897980.6878095, "isin": "INE101I01011", "query": "Afcons Infrastructure", "n": 0, "capped": false}
+{"type": "company", "t": 1789898034.004786, "isin": "INE00WC01027", "query": "Affle 3i", "n": 2, "capped": false}
+{"type": "company", "t": 1789898055.8654149, "isin": "INE031B01049", "query": "Ajanta Pharmaceuticals", "n": 0, "capped": false}
+{"type": "company", "t": 1789898104.7266166, "isin": "INE540L01014", "query": "Alkem Laboratories", "n": 0, "capped": false}
+{"type": "company", "t": 1789898126.6787567, "isin": "INE552Z01027", "query": "Allied Blenders and Distillers", "n": 9, "capped": false}
+{"type": "company", "t": 1789898163.8370845, "isin": "INE885A01032", "query": "Amara Raja Energy & Mobility", "n": 5, "capped": false}
+{"type": "company", "t": 1789898210.4369555, "isin": "INE371P01015", "query": "Amber Enterprises India", "n": 0, "capped": false}
+{"type": "company", "t": 1789898258.1475358, "isin": "INE079A01024", "query": "Ambuja Cements", "n": 18, "capped": false}
+{"type": "company", "t": 1789898312.3594003, "isin": "INE463V01026", "query": "Anand Rathi Wealth", "n": 14, "capped": false}
+{"type": "company", "t": 1789898345.700247, "isin": "INE242C01024", "query": "Anant Raj", "n": 6, "capped": false}
+{"type": "company", "t": 1789898385.2867894, "isin": "INE732I01021", "query": "Angel One", "n": 0, "capped": false}
+{"type": "company", "t": 1789898433.7008104, "isin": "INE0CZ201020", "query": "Anthem Biosciences", "n": 0, "capped": false}
+{"type": "company", "t": 1789898457.1227684, "isin": "INE930P01018", "query": "Anupam Rasayan India", "n": 5, "capped": false}
+{"type": "company", "t": 1789898517.824512, "isin": "INE372A01015", "query": "Apar Industries", "n": 0, "capped": false}
+{"type": "company", "t": 1789898574.082966, "isin": "INE437A01024", "query": "Apollo Hospitals Enterprise", "n": 0, "capped": false}
+{"type": "company", "t": 1789898633.2113516, "isin": "INE438A01022", "query": "Apollo Tyres", "n": 6, "capped": false}
+{"type": "company", "t": 1789898689.2609522, "isin": "INE852O01025", "query": "Aptus Value Housing Finance India", "n": 0, "capped": false}
+{"type": "company", "t": 1789898709.9308236, "isin": "INE439A01020", "query": "Asahi India Glass", "n": 2, "capped": false}
+{"type": "company", "t": 1789898780.8028078, "isin": "INE208A01029", "query": "Ashok Leyland", "n": 54, "capped": false}
+{"type": "company", "t": 1789898831.5123575, "isin": "INE021A01026", "query": "Asian Paints", "n": 0, "capped": false}
+{"type": "company", "t": 1789898882.31164, "isin": "INE914M01019", "query": "Aster DM Quality Care", "n": 0, "capped": false}
+{"type": "company", "t": 1789898932.380053, "isin": "INE006I01046", "query": "Astral", "n": 0, "capped": false}
+{"type": "company", "t": 1789898982.623788, "isin": "INE0LEZ01016", "query": "Ather Energy", "n": 0, "capped": false}
+{"type": "company", "t": 1789899033.0887518, "isin": "INE100A01010", "query": "Atul", "n": 0, "capped": false}
+{"type": "company", "t": 1789899086.692661, "isin": "INE406A01037", "query": "Aurobindo Pharma", "n": 0, "capped": false}
+{"type": "company", "t": 1789899107.6356404, "isin": "INE206F01022", "query": "Authum Investment & Infrastructure", "n": 5, "capped": false}
+{"type": "company", "t": 1789899157.4168694, "isin": "INE192R01011", "query": "Avenue Supermarts", "n": 0, "capped": false}
+{"type": "company", "t": 1789899206.7914953, "isin": "INE238A01034", "query": "Axis Bank", "n": 0, "capped": false}
+{"type": "company", "t": 1789899256.0516124, "isin": "INE258A01024", "query": "BEML", "n": 0, "capped": false}
+{"type": "company", "t": 1789899303.0174634, "isin": "INE153T01027", "query": "BLS International Services", "n": 0, "capped": false}
+{"type": "company", "t": 1789899366.03684, "isin": "INE118H01025", "query": "BSE", "n": 0, "capped": false}
+{"type": "company", "t": 1789899417.1952565, "isin": "INE917I01010", "query": "Bajaj Auto", "n": 0, "capped": false}
+{"type": "company", "t": 1789899455.0175478, "isin": "INE296A01032", "query": "Bajaj Finance", "n": 197, "capped": false}
+{"type": "company", "t": 1789899506.7008393, "isin": "INE918I01026", "query": "Bajaj Finserv", "n": 0, "capped": false}
+{"type": "company", "t": 1789899548.9888153, "isin": "INE118A01012", "query": "Bajaj Holdings & Investment", "n": 2, "capped": false}
+{"type": "company", "t": 1789899600.3303666, "isin": "INE377Y01014", "query": "Bajaj Housing Finance", "n": 0, "capped": false}
+{"type": "company", "t": 1789899653.8000178, "isin": "INE787D01026", "query": "Balkrishna Industries", "n": 0, "capped": false}
+{"type": "company", "t": 1789899692.0073915, "isin": "INE119A01028", "query": "Balrampur Chini Mills", "n": 8, "capped": false}
+{"type": "company", "t": 1789899741.9982767, "isin": "INE545U01014", "query": "Bandhan Bank", "n": 0, "capped": false}

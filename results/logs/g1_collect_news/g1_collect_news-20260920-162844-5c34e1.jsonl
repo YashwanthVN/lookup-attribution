@@ -1,0 +1,9 @@
+{"type": "meta", "run_id": "g1_collect_news-20260920-162844-5c34e1", "experiment": "g1_collect_news", "seed": 42, "config": {"max_records": 250, "sleep_s": 5.5, "days": 7, "limit": 5}, "config_hash": "07a9433298f6", "git_sha": "06c6a65e8d61e2161252f138b9609ea257d96f4f-dirty", "python": "3.11.16", "started": 1789901925.0347514}
+{"type": "company", "t": 1789902056.8758075, "isin": "INE466L01038", "query": "360 ONE WAM", "n": 0, "capped": false, "note": "http_429"}
+{"type": "company", "t": 1789902086.6620967, "isin": "INE470A01017", "query": "3M India", "n": 0, "capped": false, "note": "no_results"}
+{"type": "company", "t": 1789902114.7540364, "isin": "INE117A01022", "query": "ABB India", "n": 0, "capped": false, "note": "no_results"}
+{"type": "company", "t": 1789902172.4867883, "isin": "INE012A01025", "query": "ACC", "n": 0, "capped": false, "note": "non_json:The specified phrase is too short."}
+{"type": "company", "t": 1789902317.8698, "isin": "INE622W01025", "query": "ACME Solar Holdings", "n": 0, "capped": false, "note": "http_429"}
+{"type": "metric", "t": 1789902317.8698, "name": "articles_total", "value": 0.0}
+{"type": "metric", "t": 1789902317.8698, "name": "companies_capped", "value": 0.0}
+{"type": "notes", "t": 1789902317.8698, "http_429": 2, "no_results": 2, "non_json": 1}

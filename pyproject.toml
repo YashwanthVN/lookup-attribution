@@ -6,7 +6,17 @@ build-backend = "setuptools.build_meta"
 name = "lookup"
 version = "0.1.0"
 requires-python = ">=3.11,<3.13"
-dependencies = ["numpy", "pandas", "pyyaml", "matplotlib", "scipy", "statsmodels"]
+dependencies = [
+    "numpy",
+    "pandas",
+    "pyyaml",
+    "matplotlib",
+    "scipy",
+    "statsmodels",
+    "requests>=2.34.2",
+    "yfinance>=1.7.0",
+    "pyarrow>=25.0.1",
+]
 
 [dependency-groups]
 dev = ["pytest"]
