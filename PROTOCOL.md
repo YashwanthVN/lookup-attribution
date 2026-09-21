@@ -47,6 +47,15 @@
 ## Deviations
 - G3b-0 rule v1 FAILED its pre-registered decision rule: population-weighted kept precision 0.256 (< 0.80); kept, all 15/60 (95% CI 0.16-0.37); true links retained 65%. Cause: body-level GKG org matches vs. headline-only retrieval, plus global-namesake aliases. Revising ONCE to v2 (title-mention linking). If v2 fails, no further rule tweaks: change method instead of tuning on audit labels.
 - news-gap detector (29-day median) missed the June 2025 outage; replaced with 181-day baseline, threshold 0.1. Events on gap days are excluded from news-based evaluation.
+- G3b-0 rule v2 FAILED its pre-registered rule: population-weighted kept precision 0.769 (< 0.80; approx 95% CI 0.69-0.85, kept unrestricted 67/83, kept restricted 9/15; kappa 0.892, agreement 94.5%, n=128). Audit 2 is NOT re-scored. The 0.80 point threshold had no power analysis (a true 0.80 passes ~55% of the time at n~100).
+- Method change (pre-declared): primary news corpus = keep AND NOT restricted; restricted-alias links are sensitivity-only. Selected after seeing audit-2 labels, so its 0.807 is optimistic. Confirmatory audit 3 on the FINAL corpus: 200 random links, blind, 2nd annotator on 100, accept iff Wilson 95% lower bound >= 0.70 (registered before any audit-3 label exists).
+- Coverage: ~12-16% of events have a kept link dated t-1..t (test ~339 eligible events with news). G3b will judge ALL eligible test events with news instead of a 300-event sample.
+## G4 design (fixed before building)
+- Snapshot(t) contains only information available before day t's market open (09:15 IST = 03:45 UTC): price features from closes strictly before t; correlation edges refreshed monthly from returns strictly before the refresh date; news timestamped in (open_t - 7d, open_t].
+- Candidate explanation window for an event on day t = (previous trading day's close 15:30 IST, open_t]. Same-day intraday news is excluded (may report the move). Coverage figures computed with the date-level [t-1, t] window in G3b-0 are superseded by G4's overnight-window figures.
+- Company features are price-derived only. Yahoo `info` fields (market cap, ratios) are today's values and are NOT used for historical snapshots.
+- Gold industry labels are never features or edges; they are used only for descriptive homophily statistics.
+- Known limitation: company text embeddings use today's business summaries (static).
 
 ## Run notes
 - g1_collect_news-20260920-150130-2060a5: pre-instrumentation collector (no error notes), interrupted at 68/500. Zero counts include silent HTTP 429s; NOT valid coverage evidence.
@@ -60,3 +69,4 @@
 - News linked to companies by name string (noisy, short/generic names fail).
 - News linked by exact GKG organization-name match against aliases (precision-first; recall limited by alias coverage; ambiguous aliases, e.g. "acc" also = Asian Cricket Council, are flagged, not dropped). Headlines only; GDELT is a third-party corpus, so store titles+URLs for research only and cite GDELT.
 - Yahoo industry is derived from business descriptions; text baselines share provenance with the gold label.
+- India-context proxy is crude; it flags some Indian companies (e.g., TVS Motor Company, Piramal Pharma) as global namesakes.

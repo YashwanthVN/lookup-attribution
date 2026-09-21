@@ -1,0 +1,27 @@
+{"type": "meta", "run_id": "g3b0_scope-20260921-105307-8cbed8", "experiment": "g3b0_scope", "seed": 42, "config": {"windows_days": [1, 3], "cluster_thresh": 30}, "config_hash": "c6ff6fb08829", "git_sha": "473d38dff321c37cb38011cb3f43da0d16df8c77-dirty", "python": "3.11.16", "started": 1789968187.7323303}
+{"type": "metric", "t": 1789968187.9080462, "name": "kept_links", "value": 65731.0}
+{"type": "metric", "t": 1789968187.9101539, "name": "primary_links", "value": 53542.0}
+{"type": "metric", "t": 1789968195.438071, "name": "coverage.train.any_candidate.w1", "value": 0.3003937007874016, "n": 5080}
+{"type": "metric", "t": 1789968195.438071, "name": "coverage.train.any_candidate.w3", "value": 0.34114173228346456, "n": 5080}
+{"type": "metric", "t": 1789968195.4618309, "name": "coverage.train.title_mention.w1", "value": 0.16181102362204725, "n": 5080}
+{"type": "metric", "t": 1789968195.462886, "name": "coverage.train.title_mention.w3", "value": 0.19409448818897637, "n": 5080}
+{"type": "metric", "t": 1789968195.4647968, "name": "coverage.train.kept.w1", "value": 0.14901574803149606, "n": 5080}
+{"type": "metric", "t": 1789968195.4652128, "name": "coverage.train.kept.w3", "value": 0.18149606299212598, "n": 5080}
+{"type": "metric", "t": 1789968195.4657357, "name": "coverage.train.primary.w1", "value": 0.1328740157480315, "n": 5080}
+{"type": "metric", "t": 1789968195.4663157, "name": "coverage.train.primary.w3", "value": 0.16279527559055118, "n": 5080}
+{"type": "metric", "t": 1789968195.4699934, "name": "coverage.dev.any_candidate.w1", "value": 0.2938437661665804, "n": 1933}
+{"type": "metric", "t": 1789968195.4705024, "name": "coverage.dev.any_candidate.w3", "value": 0.3290222452146922, "n": 1933}
+{"type": "metric", "t": 1789968195.4723277, "name": "coverage.dev.title_mention.w1", "value": 0.14485256078634248, "n": 1933}
+{"type": "metric", "t": 1789968195.4729023, "name": "coverage.dev.title_mention.w3", "value": 0.17071908949818934, "n": 1933}
+{"type": "metric", "t": 1789968195.4736693, "name": "coverage.dev.kept.w1", "value": 0.13605794102431454, "n": 1933}
+{"type": "metric", "t": 1789968195.474178, "name": "coverage.dev.kept.w3", "value": 0.16088980858768753, "n": 1933}
+{"type": "metric", "t": 1789968195.4747348, "name": "coverage.dev.primary.w1", "value": 0.12364200724262804, "n": 1933}
+{"type": "metric", "t": 1789968195.4759574, "name": "coverage.dev.primary.w3", "value": 0.1469218830832902, "n": 1933}
+{"type": "metric", "t": 1789968195.477969, "name": "coverage.test.any_candidate.w1", "value": 0.3285509325681492, "n": 2091}
+{"type": "metric", "t": 1789968195.4800029, "name": "coverage.test.any_candidate.w3", "value": 0.3648971783835485, "n": 2091}
+{"type": "metric", "t": 1789968195.4800029, "name": "coverage.test.title_mention.w1", "value": 0.16690578670492587, "n": 2091}
+{"type": "metric", "t": 1789968195.481716, "name": "coverage.test.title_mention.w3", "value": 0.1951219512195122, "n": 2091}
+{"type": "metric", "t": 1789968195.482225, "name": "coverage.test.kept.w1", "value": 0.16164514586322334, "n": 2091}
+{"type": "metric", "t": 1789968195.4827614, "name": "coverage.test.kept.w3", "value": 0.19033955045432807, "n": 2091}
+{"type": "metric", "t": 1789968195.4839482, "name": "coverage.test.primary.w1", "value": 0.14203730272596843, "n": 2091}
+{"type": "metric", "t": 1789968195.4839482, "name": "coverage.test.primary.w3", "value": 0.1683405069344811, "n": 2091}

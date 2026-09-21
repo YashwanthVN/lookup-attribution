@@ -24,3 +24,11 @@ peers:
   dense_model: "sentence-transformers/all-MiniLM-L6-v2"
   corr_min_periods: 120
   n_boot: 2000
+graph:
+  text_knn: 10
+  corr_knn: 10
+  corr_window: 250
+  corr_min_periods: 120
+  news_ttl_days: 7
+  news_scope: primary
+  embed_model: "sentence-transformers/all-MiniLM-L6-v2"
