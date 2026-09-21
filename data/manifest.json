@@ -316,5 +316,17 @@
     "retrieved": "2026-09-21",
     "sha256": "955160e924a9b0df953412fbeb41c2457d6456312826f8906dc7d841defe92dc",
     "bytes": 175186536
+  },
+  "data/processed/g3b_pool.parquet": {
+    "source": "derived: G3b candidate pool, window h72",
+    "retrieved": "2026-09-21",
+    "sha256": "fce50a7ba00febc9fca8826c7f99aff65c5ed5835a357a82e9b183513fd1b841",
+    "bytes": 420277
+  },
+  "data/processed/g3b_events.parquet": {
+    "source": "derived: G3b eval events",
+    "retrieved": "2026-09-21",
+    "sha256": "4cd02b66d944964e9e8c976b2fbc949d6f672c47f477cd5ee8dd38b3f60ac837",
+    "bytes": 9828
   }
 }

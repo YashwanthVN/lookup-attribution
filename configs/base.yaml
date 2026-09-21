@@ -32,3 +32,14 @@ graph:
   news_ttl_days: 7
   news_scope: primary
   embed_model: "sentence-transformers/all-MiniLM-L6-v2"
+struct:
+  hidden: 32
+  out_dim: 32
+  dropout: 0.2
+  lr: 0.005
+  wd: 0.0001
+  tau: 0.1
+  epochs: 400
+  eval_every: 10
+  patience: 6
+  seeds: [0, 1, 2, 3, 4]

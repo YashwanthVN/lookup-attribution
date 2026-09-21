@@ -1,0 +1,86 @@
+{"type": "meta", "run_id": "g5_structural-20260921-161131-6c5d43", "experiment": "g5_structural", "seed": 42, "config": {"hidden": 32, "out_dim": 32, "dropout": 0.2, "lr": 0.005, "wd": 0.0001, "tau": 0.1, "epochs": 400, "eval_every": 10, "patience": 6, "seeds": [0, 1, 2, 3, 4], "train_end": "2024-12-31"}, "config_hash": "1610de3b02dc", "git_sha": "6196f5e267c838fca225ea90f63e6b85fdde87d4-dirty", "python": "3.11.16", "started": 1789987291.3238833}
+{"type": "metric", "t": 1789987292.9576378, "name": "homophily.similar_text", "value": 0.3134}
+{"type": "metric", "t": 1789987292.9586391, "name": "homophily.corr", "value": 0.20859030837004405}
+{"type": "metric", "t": 1789987292.9586391, "name": "homophily.chance", "value": 0.021226452905811627}
+{"type": "metric", "t": 1789987292.9596398, "name": "homophily.ceiling", "value": 0.6948}
+{"type": "metric", "t": 1789987295.3887055, "name": "mlp.seed0.dev_ndcg10", "value": 0.4846882340527286, "epoch": 180}
+{"type": "metric", "t": 1789987295.3887055, "name": "mlp.seed0.test_ndcg10_macro", "value": 0.22674394816438426}
+{"type": "metric", "t": 1789987296.4398577, "name": "mlp.seed1.dev_ndcg10", "value": 0.45357353525878447, "epoch": 40}
+{"type": "metric", "t": 1789987296.4398577, "name": "mlp.seed1.test_ndcg10_macro", "value": 0.35887165113085634}
+{"type": "metric", "t": 1789987297.5094836, "name": "mlp.seed2.dev_ndcg10", "value": 0.4193361887718355, "epoch": 40}
+{"type": "metric", "t": 1789987297.5104837, "name": "mlp.seed2.test_ndcg10_macro", "value": 0.3393871547088121}
+{"type": "metric", "t": 1789987299.3146956, "name": "mlp.seed3.dev_ndcg10", "value": 0.4402167072614463, "epoch": 120}
+{"type": "metric", "t": 1789987299.3146956, "name": "mlp.seed3.test_ndcg10_macro", "value": 0.3496730521849373}
+{"type": "metric", "t": 1789987300.5567625, "name": "mlp.seed4.dev_ndcg10", "value": 0.47608665198681915, "epoch": 70}
+{"type": "metric", "t": 1789987300.5567625, "name": "mlp.seed4.test_ndcg10_macro", "value": 0.3204175289220052}
+{"type": "metric", "t": 1789987300.684629, "name": "mlp.all.hit@5.macro", "value": 0.7245058771637718, "lo": 0.6454881181898596, "hi": 0.7948031262146006, "n": 474}
+{"type": "metric", "t": 1789987300.684629, "name": "mlp.all.ndcg@5.macro", "value": 0.6140023181154589, "lo": 0.5362405163539044, "hi": 0.6900801005337552, "n": 474}
+{"type": "metric", "t": 1789987300.684629, "name": "mlp.all.hit@10.macro", "value": 0.7624272188939373, "lo": 0.6954675298149563, "hi": 0.8277314745475541, "n": 474}
+{"type": "metric", "t": 1789987300.684629, "name": "mlp.all.ndcg@10.macro", "value": 0.6144171881800953, "lo": 0.5357493271138141, "hi": 0.6889348246222982, "n": 474}
+{"type": "metric", "t": 1789987300.684629, "name": "mlp.all.mrr.macro", "value": 0.6986855898689129, "lo": 0.6234113964234528, "hi": 0.770324659227418, "n": 474}
+{"type": "metric", "t": 1789987300.684629, "name": "mlp.all.rprec.macro", "value": 0.5465705538441605, "lo": 0.4677349625305895, "hi": 0.628608070677817, "n": 474}
+{"type": "metric", "t": 1789987300.7059124, "name": "mlp.test.hit@5.macro", "value": 0.4247727272727273, "lo": 0.3230208333333333, "hi": 0.5258371212121212, "n": 84}
+{"type": "metric", "t": 1789987300.7139285, "name": "mlp.test.ndcg@5.macro", "value": 0.3012599586223851, "lo": 0.20728467010794593, "hi": 0.3917095652598775, "n": 84}
+{"type": "metric", "t": 1789987300.7144601, "name": "mlp.test.hit@10.macro", "value": 0.5017424242424243, "lo": 0.3956723484848485, "hi": 0.6036363636363636, "n": 84}
+{"type": "metric", "t": 1789987300.7144601, "name": "mlp.test.ndcg@10.macro", "value": 0.3190186670221991, "lo": 0.22729749218611386, "hi": 0.41249543953211143, "n": 84}
+{"type": "metric", "t": 1789987300.7144601, "name": "mlp.test.mrr.macro", "value": 0.3784630638003902, "lo": 0.2886255307991535, "hi": 0.4708002975062256, "n": 84}
+{"type": "metric", "t": 1789987300.7151794, "name": "mlp.test.rprec.macro", "value": 0.28199643361688814, "lo": 0.19387872827929648, "hi": 0.37144616374786826, "n": 84}
+{"type": "metric", "t": 1789987320.4702418, "name": "nnconv.seed0.dev_ndcg10", "value": 0.5622670869680555, "epoch": 130}
+{"type": "metric", "t": 1789987320.4702418, "name": "nnconv.seed0.test_ndcg10_macro", "value": 0.3909065065678879}
+{"type": "metric", "t": 1789987334.113921, "name": "nnconv.seed1.dev_ndcg10", "value": 0.4937682632778759, "epoch": 70}
+{"type": "metric", "t": 1789987334.1144314, "name": "nnconv.seed1.test_ndcg10_macro", "value": 0.398762593374887}
+{"type": "metric", "t": 1789987377.9568906, "name": "nnconv.seed2.dev_ndcg10", "value": 0.5360569423942572, "epoch": 350}
+{"type": "metric", "t": 1789987377.9578903, "name": "nnconv.seed2.test_ndcg10_macro", "value": 0.3876647670223354}
+{"type": "metric", "t": 1789987393.442388, "name": "nnconv.seed3.dev_ndcg10", "value": 0.5077627543727776, "epoch": 90}
+{"type": "metric", "t": 1789987393.442388, "name": "nnconv.seed3.test_ndcg10_macro", "value": 0.4247774730589086}
+{"type": "metric", "t": 1789987409.0551262, "name": "nnconv.seed4.dev_ndcg10", "value": 0.5812909787552735, "epoch": 90}
+{"type": "metric", "t": 1789987409.0551262, "name": "nnconv.seed4.test_ndcg10_macro", "value": 0.38952429227759283}
+{"type": "metric", "t": 1789987409.166895, "name": "nnconv.all.hit@5.macro", "value": 0.7736330573021748, "lo": 0.7053727681019961, "hi": 0.8327811624445814, "n": 474}
+{"type": "metric", "t": 1789987409.166895, "name": "nnconv.all.ndcg@5.macro", "value": 0.6512538075746648, "lo": 0.5780125052571836, "hi": 0.723458268528182, "n": 474}
+{"type": "metric", "t": 1789987409.166895, "name": "nnconv.all.hit@10.macro", "value": 0.8236282516503104, "lo": 0.7696182957361266, "hi": 0.8787421497007893, "n": 474}
+{"type": "metric", "t": 1789987409.166895, "name": "nnconv.all.ndcg@10.macro", "value": 0.6633012953635488, "lo": 0.594250960554211, "hi": 0.7317983913382122, "n": 474}
+{"type": "metric", "t": 1789987409.166895, "name": "nnconv.all.mrr.macro", "value": 0.7271234815100346, "lo": 0.6603601636403151, "hi": 0.7940729111718893, "n": 474}
+{"type": "metric", "t": 1789987409.166895, "name": "nnconv.all.rprec.macro", "value": 0.5800411184532701, "lo": 0.5025685580759109, "hi": 0.6655787664058077, "n": 474}
+{"type": "metric", "t": 1789987409.188808, "name": "nnconv.test.hit@5.macro", "value": 0.5259848484848485, "lo": 0.4155113636363637, "hi": 0.6273863636363634, "n": 84}
+{"type": "metric", "t": 1789987409.190815, "name": "nnconv.test.ndcg@5.macro", "value": 0.3619250623172998, "lo": 0.2646725357503503, "hi": 0.46008247083346826, "n": 84}
+{"type": "metric", "t": 1789987409.190815, "name": "nnconv.test.hit@10.macro", "value": 0.6318181818181817, "lo": 0.520435606060606, "hi": 0.7303030303030301, "n": 84}
+{"type": "metric", "t": 1789987409.190815, "name": "nnconv.test.ndcg@10.macro", "value": 0.3983271264603225, "lo": 0.30312358048894733, "hi": 0.49781740384998674, "n": 84}
+{"type": "metric", "t": 1789987409.190815, "name": "nnconv.test.mrr.macro", "value": 0.43052949877719865, "lo": 0.33709292576251165, "hi": 0.5297336383026571, "n": 84}
+{"type": "metric", "t": 1789987409.190815, "name": "nnconv.test.rprec.macro", "value": 0.3281660560399197, "lo": 0.23656873456404706, "hi": 0.42739936791743594, "n": 84}
+{"type": "metric", "t": 1789987427.5636532, "name": "nnconv_res.seed0.dev_ndcg10", "value": 0.5079150352647223, "epoch": 120}
+{"type": "metric", "t": 1789987427.564659, "name": "nnconv_res.seed0.test_ndcg10_macro", "value": 0.41387060710837625}
+{"type": "metric", "t": 1789987434.362027, "name": "nnconv_res.seed1.dev_ndcg10", "value": 0.5206746191820675, "epoch": 10}
+{"type": "metric", "t": 1789987434.362027, "name": "nnconv_res.seed1.test_ndcg10_macro", "value": 0.3953380859725444}
+{"type": "metric", "t": 1789987459.9966888, "name": "nnconv_res.seed2.dev_ndcg10", "value": 0.555258775248355, "epoch": 210}
+{"type": "metric", "t": 1789987459.9966888, "name": "nnconv_res.seed2.test_ndcg10_macro", "value": 0.41820312720553243}
+{"type": "metric", "t": 1789987484.3605502, "name": "nnconv_res.seed3.dev_ndcg10", "value": 0.5514631537190622, "epoch": 190}
+{"type": "metric", "t": 1789987484.3605502, "name": "nnconv_res.seed3.test_ndcg10_macro", "value": 0.3363386110667323}
+{"type": "metric", "t": 1789987500.704588, "name": "nnconv_res.seed4.dev_ndcg10", "value": 0.534732315424303, "epoch": 100}
+{"type": "metric", "t": 1789987500.7050915, "name": "nnconv_res.seed4.test_ndcg10_macro", "value": 0.4307917095983596}
+{"type": "metric", "t": 1789987500.8072941, "name": "nnconv_res.all.hit@5.macro", "value": 0.7661470367867426, "lo": 0.6879236896069617, "hi": 0.8285764782603018, "n": 474}
+{"type": "metric", "t": 1789987500.8082938, "name": "nnconv_res.all.ndcg@5.macro", "value": 0.6428358583442285, "lo": 0.5706802668526567, "hi": 0.7146137274345719, "n": 474}
+{"type": "metric", "t": 1789987500.8082938, "name": "nnconv_res.all.hit@10.macro", "value": 0.8091415512591983, "lo": 0.7545144880650395, "hi": 0.8688205970908176, "n": 474}
+{"type": "metric", "t": 1789987500.8082938, "name": "nnconv_res.all.ndcg@10.macro", "value": 0.6515332894677283, "lo": 0.5796372414346316, "hi": 0.7197904798649056, "n": 474}
+{"type": "metric", "t": 1789987500.8082938, "name": "nnconv_res.all.mrr.macro", "value": 0.7216798079238557, "lo": 0.6535762018906566, "hi": 0.7869888598614172, "n": 474}
+{"type": "metric", "t": 1789987500.8092985, "name": "nnconv_res.all.rprec.macro", "value": 0.56838136626875, "lo": 0.4941177926938473, "hi": 0.6480075894371367, "n": 474}
+{"type": "metric", "t": 1789987500.841791, "name": "nnconv_res.test.hit@5.macro", "value": 0.5466666666666667, "lo": 0.439310606060606, "hi": 0.6534886363636363, "n": 84}
+{"type": "metric", "t": 1789987500.8423245, "name": "nnconv_res.test.ndcg@5.macro", "value": 0.3800395614731379, "lo": 0.281899869121966, "hi": 0.48020945338724813, "n": 84}
+{"type": "metric", "t": 1789987500.8428607, "name": "nnconv_res.test.hit@10.macro", "value": 0.6046212121212122, "lo": 0.49263068181818187, "hi": 0.7004545454545454, "n": 84}
+{"type": "metric", "t": 1789987500.8428607, "name": "nnconv_res.test.ndcg@10.macro", "value": 0.398908428190309, "lo": 0.30010845990868923, "hi": 0.49981361430446847, "n": 84}
+{"type": "metric", "t": 1789987500.8428607, "name": "nnconv_res.test.mrr.macro", "value": 0.4578999293733215, "lo": 0.362145303360828, "hi": 0.5599062137330941, "n": 84}
+{"type": "metric", "t": 1789987500.8428607, "name": "nnconv_res.test.rprec.macro", "value": 0.3332366412627776, "lo": 0.2436757549773459, "hi": 0.43090417172158646, "n": 84}
+{"type": "metric", "t": 1789987500.9352126, "name": "paired.nnconv_res-mlp.ndcg@10", "value": 0.07988976116810992, "lo": 0.024627219739502274, "hi": 0.13297325950756106}
+{"type": "metric", "t": 1789987500.9383903, "name": "paired.nnconv_res-mlp.hit@10", "value": 0.10287878787878788, "lo": 0.026886363636363632, "hi": 0.18789772727272716}
+{"type": "metric", "t": 1789987500.9413872, "name": "paired.nnconv_res-mlp.mrr", "value": 0.07943686557293128, "lo": 0.018371916549947735, "hi": 0.13627238570198735}
+{"type": "metric", "t": 1789987500.944448, "name": "paired.nnconv_res-bm25.ndcg@10", "value": -0.13504809384474517, "lo": -0.2218275024476577, "hi": -0.04835268996747844}
+{"type": "metric", "t": 1789987500.9474556, "name": "paired.nnconv_res-bm25.hit@10", "value": -0.25522727272727275, "lo": -0.3603825757575757, "hi": -0.16103219696969717}
+{"type": "metric", "t": 1789987500.9512312, "name": "paired.nnconv_res-bm25.mrr", "value": -0.194287585660388, "lo": -0.28657938788127574, "hi": -0.10202824381827533}
+{"type": "metric", "t": 1789987500.9614434, "name": "paired.nnconv-mlp.ndcg@10", "value": 0.07930845943812335, "lo": 0.021925622526811354, "hi": 0.1385233614295488}
+{"type": "metric", "t": 1789987500.9685166, "name": "paired.nnconv-mlp.hit@10", "value": 0.1300757575757576, "lo": 0.051662878787878785, "hi": 0.21834280303030293}
+{"type": "metric", "t": 1789987500.9740238, "name": "paired.nnconv-mlp.mrr", "value": 0.0520664349768084, "lo": -0.007654001734913255, "hi": 0.11301463282962668}
+{"type": "metric", "t": 1789987500.9785385, "name": "paired.nnconv_res-nnconv.ndcg@10", "value": 0.0005813017299865661, "lo": -0.038972030876444776, "hi": 0.03908249977037129}
+{"type": "metric", "t": 1789987500.983539, "name": "paired.nnconv_res-nnconv.hit@10", "value": -0.0271969696969697, "lo": -0.08333712121212121, "hi": 0.027126893939393912}
+{"type": "metric", "t": 1789987500.9895723, "name": "paired.nnconv_res-nnconv.mrr", "value": 0.0273704305961229, "lo": -0.013679407050962825, "hi": 0.06660640613327558}
+{"type": "metric", "t": 1789987500.9945884, "name": "paired.mlp-bm25.ndcg@10", "value": -0.21493785501285503, "lo": -0.31357474803397295, "hi": -0.12188390953925358}
+{"type": "metric", "t": 1789987500.9996047, "name": "paired.mlp-bm25.hit@10", "value": -0.3581060606060606, "lo": -0.47387121212121214, "hi": -0.24770075757575774}
+{"type": "metric", "t": 1789987501.0054622, "name": "paired.mlp-bm25.mrr", "value": -0.2737244512333193, "lo": -0.3685495778779594, "hi": -0.1801004371390871}

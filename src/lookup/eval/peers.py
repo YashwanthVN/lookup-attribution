@@ -32,18 +32,25 @@ def per_target_metrics(order: np.ndarray, gold: np.ndarray, ks=(5, 10)) -> dict:
     return out
 
 
-def evaluate(S: np.ndarray, groups: np.ndarray, seeds=(0, 1, 2, 3, 4), ks=(5, 10)) -> pd.DataFrame:
+def evaluate(S: np.ndarray, groups: np.ndarray, seeds=(0, 1, 2, 3, 4), ks=(5, 10),
+             targets=None, cand_mask=None) -> pd.DataFrame:
     """S[i, j] = score of candidate j for target i. Gold = same group. Singletons skipped.
-    Metrics averaged over tie-breaking seeds."""
+    targets: optional indices to evaluate (default all). cand_mask: optional bool array restricting the
+    CANDIDATE pool (e.g. exclude test companies when validating on dev). Targets with no gold peer in the
+    pool are skipped. Metrics averaged over tie-breaking seeds."""
     S = np.nan_to_num(np.asarray(S, dtype=float), nan=-1e9)
     n = len(groups)
     sizes = pd.Series(groups).map(pd.Series(groups).value_counts()).to_numpy()
     rows = []
-    for i in range(n):
+    for i in (range(n) if targets is None else targets):
         if sizes[i] < 2:
             continue
         cand = np.delete(np.arange(n), i)
+        if cand_mask is not None:
+            cand = cand[np.asarray(cand_mask)[cand]]
         gold = groups[cand] == groups[i]
+        if gold.sum() == 0:
+            continue
         acc = None
         for sd in seeds:
             rng = np.random.default_rng(sd * 100003 + i)
@@ -52,7 +59,8 @@ def evaluate(S: np.ndarray, groups: np.ndarray, seeds=(0, 1, 2, 3, 4), ks=(5, 10
         row = {k: v / len(seeds) for k, v in acc.items()}
         row.update(idx=i, group_size=int(sizes[i]))
         rows.append(row)
-    return pd.DataFrame(rows)
+    cols = [f"{m}@{k}" for k in ks for m in ("hit", "ndcg")] + ["mrr", "rprec", "idx", "group_size"]
+    return pd.DataFrame(rows, columns=cols) if not rows else pd.DataFrame(rows)
 
 
 def _ci(v: np.ndarray, n_boot: int, rng: np.random.Generator):
@@ -72,3 +80,23 @@ def summarize(df: pd.DataFrame, cols, n_boot: int = 2000, seed: int = 0) -> pd.D
         rows.append({"metric": c, "macro": ma[0], "macro_lo": ma[1], "macro_hi": ma[2],
                      "micro": mi[0], "micro_lo": mi[1], "micro_hi": mi[2]})
     return pd.DataFrame(rows)
+
+
+def paired_diff(a: pd.DataFrame, b: pd.DataFrame, col: str, n_boot: int = 2000, seed: int = 0):
+    """Macro (per-industry) paired difference a - b on the SAME targets; bootstrap over industries.
+    Returns (mean, lo, hi)."""
+    ma = a.groupby("industry")[col].mean()
+    mb = b.groupby("industry")[col].mean()
+    d = (ma - mb.reindex(ma.index)).dropna().to_numpy()
+    return _ci(d, n_boot, np.random.default_rng(seed))
+
+
+def homophily_chance_and_ceiling(groups: np.ndarray, k: int):
+    """For kNN graphs with out-degree k: expected same-group share under RANDOM edges, and the maximum
+    achievable share given group sizes (a company in a group of size g can have at most g-1 same-group
+    neighbours)."""
+    g = pd.Series(groups)
+    sizes = g.map(g.value_counts()).to_numpy()
+    chance = float(((sizes - 1) / (len(g) - 1)).mean())
+    ceiling = float((np.minimum(k, sizes - 1) / k).mean())
+    return chance, ceiling

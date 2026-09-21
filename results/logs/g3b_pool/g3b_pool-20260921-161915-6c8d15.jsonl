@@ -1,0 +1,16 @@
+{"type": "meta", "run_id": "g3b_pool-20260921-161915-6c8d15", "experiment": "g3b_pool", "seed": 42, "config": {"min_events": 100, "windows": ["overnight", "h72", "d7"]}, "config_hash": "b780a506296b", "git_sha": "6196f5e267c838fca225ea90f63e6b85fdde87d4-dirty", "python": "3.11.16", "started": 1789987755.825141}
+{"type": "metric", "t": 1789987779.7530186, "name": "dev.overnight.own_ge1", "value": 128.0}
+{"type": "metric", "t": 1789987779.7540183, "name": "dev.overnight.own_ge2", "value": 67.0}
+{"type": "metric", "t": 1789987779.7550206, "name": "dev.h72.own_ge1", "value": 185.0}
+{"type": "metric", "t": 1789987779.7550206, "name": "dev.h72.own_ge2", "value": 104.0}
+{"type": "metric", "t": 1789987779.7572646, "name": "dev.d7.own_ge1", "value": 268.0}
+{"type": "metric", "t": 1789987779.7572646, "name": "dev.d7.own_ge2", "value": 154.0}
+{"type": "metric", "t": 1789987779.771299, "name": "test.overnight.own_ge1", "value": 163.0}
+{"type": "metric", "t": 1789987779.771299, "name": "test.overnight.own_ge2", "value": 84.0}
+{"type": "metric", "t": 1789987779.773307, "name": "test.h72.own_ge1", "value": 250.0}
+{"type": "metric", "t": 1789987779.773307, "name": "test.h72.own_ge2", "value": 130.0}
+{"type": "metric", "t": 1789987779.774309, "name": "test.d7.own_ge1", "value": 368.0}
+{"type": "metric", "t": 1789987779.7753055, "name": "test.d7.own_ge2", "value": 204.0}
+{"type": "w_star", "t": 1789987779.7753055, "w": "h72", "n_test": 130, "n_dev": 104}
+{"type": "metric", "t": 1789987780.0563889, "name": "dev.events", "value": 104.0}
+{"type": "metric", "t": 1789987780.0573914, "name": "test.events", "value": 130.0}

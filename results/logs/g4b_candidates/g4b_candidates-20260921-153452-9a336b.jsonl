@@ -1,0 +1,22 @@
+{"type": "meta", "run_id": "g4b_candidates-20260921-153452-9a336b", "experiment": "g4b_candidates", "seed": 42, "config": {"text_knn": 10, "corr_knn": 10, "corr_window": 250, "corr_min_periods": 120, "news_ttl_days": 7, "news_scope": "primary", "embed_model": "sentence-transformers/all-MiniLM-L6-v2"}, "config_hash": "08a394d696cd", "git_sha": "6196f5e267c838fca225ea90f63e6b85fdde87d4-dirty", "python": "3.11.16", "started": 1789985092.4102523}
+{"type": "metric", "t": 1789985115.0836139, "name": "train.own>=1", "value": 0.16791338582677165, "n": 5080}
+{"type": "metric", "t": 1789985115.084614, "name": "train.own>=2", "value": 0.08602362204724409, "n": 5080}
+{"type": "metric", "t": 1789985115.084614, "name": "train.pool>=1", "value": 0.9364173228346456, "n": 5080}
+{"type": "metric", "t": 1789985115.0856154, "name": "train.pool>=2", "value": 0.8507874015748031, "n": 5080}
+{"type": "metric", "t": 1789985115.0856154, "name": "train.own_night>=1", "value": 0.07165354330708662, "n": 5080}
+{"type": "metric", "t": 1789985115.0856154, "name": "train.pool_median", "value": 7.0, "n": 5080}
+{"type": "metric", "t": 1789985115.0866168, "name": "train.n_own_ge2", "value": 437.0, "n": 5080}
+{"type": "metric", "t": 1789985115.0890179, "name": "dev.own>=1", "value": 0.1386445938954992, "n": 1933}
+{"type": "metric", "t": 1789985115.0890179, "name": "dev.own>=2", "value": 0.07966890843248836, "n": 1933}
+{"type": "metric", "t": 1789985115.0890179, "name": "dev.pool>=1", "value": 0.9192964304190377, "n": 1933}
+{"type": "metric", "t": 1789985115.0890179, "name": "dev.pool>=2", "value": 0.8230729436109674, "n": 1933}
+{"type": "metric", "t": 1789985115.0900183, "name": "dev.own_night>=1", "value": 0.06621831350232799, "n": 1933}
+{"type": "metric", "t": 1789985115.0900183, "name": "dev.pool_median", "value": 6.0, "n": 1933}
+{"type": "metric", "t": 1789985115.0900183, "name": "dev.n_own_ge2", "value": 154.0, "n": 1933}
+{"type": "metric", "t": 1789985115.0931795, "name": "test.own>=1", "value": 0.1759923481587757, "n": 2091}
+{"type": "metric", "t": 1789985115.0931795, "name": "test.own>=2", "value": 0.0975609756097561, "n": 2091}
+{"type": "metric", "t": 1789985115.0931795, "name": "test.pool>=1", "value": 0.9263510282161646, "n": 2091}
+{"type": "metric", "t": 1789985115.0931795, "name": "test.pool>=2", "value": 0.8378766140602583, "n": 2091}
+{"type": "metric", "t": 1789985115.0931795, "name": "test.own_night>=1", "value": 0.0779531324725012, "n": 2091}
+{"type": "metric", "t": 1789985115.0941765, "name": "test.pool_median", "value": 6.0, "n": 2091}
+{"type": "metric", "t": 1789985115.0941765, "name": "test.n_own_ge2", "value": 204.0, "n": 2091}

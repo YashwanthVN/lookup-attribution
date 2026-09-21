@@ -43,6 +43,20 @@
 - Topic-agnostic: salaries, governance, legal, brokerage views count as 1 if specific to the company. Materiality for price moves is judged later (G3b), not here.
 - Non-English: label by content if readable, else `?`. `?` is used sparingly (excluded from precision).
 - The second annotator uses identical rules.
+## G5 pre-registration (fixed before running)
+- Inputs: one snapshot at the first trading day after train_end (prices/edges from the train window only); no labels as inputs.
+- Train on TRAIN companies only (SHA-256(ISIN) split); early stop on DEV micro nDCG@10 with candidates excluding test companies; evaluate TEST once.
+- Systems: mlp (no graph); nnconv (plain, 2x NNConv, mean aggregation); nnconv_res (same with skip connections). Same features, loss, seeds. Baselines from G3a on the same test targets (supervised vs unsupervised, labeled as such).
+- Primary graph model = nnconv_res, chosen from a SYNTHETIC-graph diagnostic before any real G5 run (plain NNConv collapses on noisy graphs when trained on few nodes). Primary contrasts: nnconv_res-mlp and nnconv_res-bm25 (paired bootstrap over industries, 95% CI). Secondary: nnconv-mlp, nnconv_res-nnconv, mlp-bm25.
+## G3b pre-registration (fixed before any system is run or any article is judged)
+- Task: for an eligible event (company, trading day t; cluster-day and news-gap-day events excluded), rank the candidate headlines available before open_t by how likely they explain the move.
+- Candidates: primary-corpus links timestamped in (open_t - W, open_t]. P1 = the company's own links (primary pool). P2 = P1 plus links about its kNN neighbours (distractors; secondary). W = the shortest of {overnight, 72h, 7d} with >=100 TEST events having >=2 own candidates, else 7d.
+- Eval set: test events with >=2 own candidates in W. Dev events (same rule) are used only to develop the judge prompt.
+- Query (identical text for BM25, dense, cross-encoder): "{company name}. {first 300 characters of business summary}". No outcome information in any query.
+- Systems: random (floor), recency (newest first), BM25, dense (all-MiniLM-L6-v2), cross-encoder (cross-encoder/ms-marco-MiniLM-L-6-v2). Default settings, no tuning.
+- Relevance is JUDGED, not inferred from linking. Pool = union of each system's top-3 (P1). Judge = Gemini with a prompt frozen on dev events before any test pair is judged; it sees company, headline, source, hours before open, and the move's sign and size (systems never see these). You label 100 random judged test pairs blind; report raw agreement and kappa; if kappa < 0.6 the judge is not used.
+- Metrics on P1: nDCG@3 (primary), MRR, Hit@1; P2 secondary. Paired bootstrap over events, 95% CI. Ties broken randomly.
+- No change to window, query, candidate sets, or judge prompt after any test-event judgment is seen.
 
 ## Deviations
 - G3b-0 rule v1 FAILED its pre-registered decision rule: population-weighted kept precision 0.256 (< 0.80); kept, all 15/60 (95% CI 0.16-0.37); true links retained 65%. Cause: body-level GKG org matches vs. headline-only retrieval, plus global-namesake aliases. Revising ONCE to v2 (title-mention linking). If v2 fails, no further rule tweaks: change method instead of tuning on audit labels.
@@ -53,6 +67,8 @@
 - G3b-0 date-window coverage is superseded by G4's leakage-safe figures (primary news, eligible events): overnight window test 163/2091 (7.8%), dev 128/1933 (6.6%), train 364/5080 (7.2%); 72h pre-open test 250 (12.0%). ~45-46% of events counted as covered under the date window relied on same-day news only.
 - G3b will judge ALL eligible test events with overnight news (n=163); the 72h pre-open window (n=250) is a sensitivity analysis. Same-day intraday news is a separately labeled, contamination-prone sensitivity analysis.
 - Attribution claims are restricted to events with >=2 candidate news items (counts from G4b).
+- G5 design revised BEFORE the first real run: added nnconv_res and made it the primary graph model after a synthetic edge-noise diagnostic (plain NNConv 0.42 vs skip 0.73 dev nDCG@10 at 60% random edges).
+- G3b plan changed from "judge all 163 test events with overnight news" to the rule above, because events with a single candidate cannot discriminate rankers (G4b: median own-company candidates = 0; own>=2 in 7d for 204 test events).
 
 ## G4 design (fixed before building)
 - Snapshot(t) contains only information available before day t's market open (09:15 IST = 03:45 UTC): price features from closes strictly before t; correlation edges refreshed monthly from returns strictly before the refresh date; news timestamped in (open_t - 7d, open_t].
@@ -74,3 +90,4 @@
 - News linked by exact GKG organization-name match against aliases (precision-first; recall limited by alias coverage; ambiguous aliases, e.g. "acc" also = Asian Cricket Council, are flagged, not dropped). Headlines only; GDELT is a third-party corpus, so store titles+URLs for research only and cite GDELT.
 - Yahoo industry is derived from business descriptions; text baselines share provenance with the gold label.
 - India-context proxy is crude; it flags some Indian companies (e.g., TVS Motor Company, Piramal Pharma) as global namesakes.
+- G5: 84 evaluable test targets in 44 industries (wide CIs); supervised models vs unsupervised baselines; the Yahoo industry gold label is derived from business descriptions, so text baselines share its provenance. Skip connections made no difference on the real graph (nnconv_res - nnconv = +0.001).
