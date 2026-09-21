@@ -312,9 +312,9 @@
     "bytes": 3825432
   },
   "data/processed/news_linked.parquet": {
-    "source": "derived: GKG headlines linked by exact org-name alias match + pre-registered keep rule",
-    "retrieved": "2026-09-20",
-    "sha256": "9f14736fe366e3fa8aa9d4a10266ca0c84d6083d256f4863801d5961e89087b5",
-    "bytes": 175554102
+    "source": "derived: GKG headlines, rule v2 (title-mention linking + pre-registered keep rule)",
+    "retrieved": "2026-09-21",
+    "sha256": "955160e924a9b0df953412fbeb41c2457d6456312826f8906dc7d841defe92dc",
+    "bytes": 175186536
   }
 }

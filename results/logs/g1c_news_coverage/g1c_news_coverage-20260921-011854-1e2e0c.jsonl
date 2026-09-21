@@ -1,0 +1,5 @@
+{"type": "meta", "run_id": "g1c_news_coverage-20260921-011854-1e2e0c", "experiment": "g1c_news_coverage", "seed": 42, "config": {"gap_frac": 0.1, "window": 181}, "config_hash": "b64632974a33", "git_sha": "efeadb0e19137e7428ac70caa02a0a26a0d6a537-dirty", "python": "3.11.16", "started": 1789933734.452961}
+{"type": "metric", "t": 1789933738.2624884, "name": "days", "value": 1339.0}
+{"type": "metric", "t": 1789933738.2624884, "name": "gap_days", "value": 17.0}
+{"type": "metric", "t": 1789933738.2635076, "name": "articles", "value": 998938.0}
+{"type": "gap_ranges", "t": 1789933738.2635076, "ranges": [["2025-06-15", "2025-07-01", 0]]}

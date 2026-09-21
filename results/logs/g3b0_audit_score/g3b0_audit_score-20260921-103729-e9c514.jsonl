@@ -1,0 +1,13 @@
+{"type": "meta", "run_id": "g3b0_audit_score-20260921-103729-e9c514", "experiment": "g3b0_audit_score", "seed": 42, "config": {"audit": 2}, "config_hash": "c16c447c47a9", "git_sha": "efeadb0e19137e7428ac70caa02a0a26a0d6a537-dirty", "python": "3.11.16", "started": 1789967249.9306798}
+{"type": "metric", "t": 1789967250.7063673, "name": "precision.title-mention, restricted=False", "value": 0.8367346938775511, "n": 98, "lo": 0.7511323869612639, "hi": 0.8969328437499583}
+{"type": "metric", "t": 1789967250.7063673, "name": "precision.kept, restricted=False", "value": 0.8072289156626506, "n": 83, "lo": 0.7095641358590259, "hi": 0.8777120082930856}
+{"type": "metric", "t": 1789967250.707861, "name": "precision.title-mention, restricted=True", "value": 0.27472527472527475, "n": 91, "lo": 0.19355049670786545, "hi": 0.3741497529716002}
+{"type": "metric", "t": 1789967250.707861, "name": "precision.kept, restricted=True", "value": 0.6, "n": 15, "lo": 0.357464427565077, "hi": 0.8017577191740534}
+{"type": "metric", "t": 1789967250.707861, "name": "precision.kept, all (equal-weight strata)", "value": 0.7755102040816326, "n": 98, "lo": 0.6834165090713727, "hi": 0.8468186796923545}
+{"type": "metric", "t": 1789967250.70906, "name": "precision.dropped by filter", "value": 0.34065934065934067, "n": 91, "lo": 0.25151222788130057, "hi": 0.442714777989541}
+{"type": "metric", "t": 1789967250.70906, "name": "precision_population_title", "value": 0.4996047981133771}
+{"type": "metric", "t": 1789967250.70906, "name": "precision_population_kept", "value": 0.7688008793782178}
+{"type": "metric", "t": 1789967250.70906, "name": "true_links_retained", "value": 0.7102803738317757}
+{"type": "metric", "t": 1789967250.70906, "name": "group_share", "value": 0.010582010582010581}
+{"type": "metric", "t": 1789967250.70906, "name": "agreement", "value": 0.9453125, "n": 128}
+{"type": "metric", "t": 1789967250.70906, "name": "kappa", "value": 0.8915779283639884, "n": 128}

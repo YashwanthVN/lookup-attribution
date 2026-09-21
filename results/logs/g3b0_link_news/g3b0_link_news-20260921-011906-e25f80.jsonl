@@ -1,0 +1,16 @@
+{"type": "meta", "run_id": "g3b0_link_news-20260921-011906-e25f80", "experiment": "g3b0_link_news", "seed": 42, "config": {"rule_version": 2, "dup_days": 3, "multi_thresh": 5, "global_rate": 0.25, "global_min_n": 100, "audit_per_stratum": 100, "audit_seed": 2026}, "config_hash": "f2bca77073c4", "git_sha": "efeadb0e19137e7428ac70caa02a0a26a0d6a537-dirty", "python": "3.11.16", "started": 1789933746.6221101}
+{"type": "metric", "t": 1789933804.0307298, "name": "fail_not_english", "value": 0.03923480102780737}
+{"type": "metric", "t": 1789933804.0319579, "name": "fail_duplicate", "value": 0.2201361182820934}
+{"type": "metric", "t": 1789933804.0329587, "name": "fail_roundup", "value": 0.00018654583310767306}
+{"type": "metric", "t": 1789933804.0349576, "name": "fail_restricted_no_india_ctx", "value": 0.510395416990113}
+{"type": "metric", "t": 1789933804.0349576, "name": "candidate_links", "value": 1279020.0}
+{"type": "metric", "t": 1789933804.0349576, "name": "title_links", "value": 166179.0}
+{"type": "metric", "t": 1789933804.0359592, "name": "kept_links", "value": 65731.0}
+{"type": "metric", "t": 1789933804.0912256, "name": "companies_with_kept_links", "value": 362.0}
+{"type": "metric", "t": 1789933804.0936294, "name": "median_kept_links_per_company", "value": 12.5}
+{"type": "metric", "t": 1789933804.3926644, "name": "coverage.dev.all", "value": 0.12313937753721245, "n": 2217}
+{"type": "metric", "t": 1789933804.3926644, "name": "coverage.dev.eligible", "value": 0.13605794102431454, "n": 1933}
+{"type": "metric", "t": 1789933804.3951278, "name": "coverage.test.all", "value": 0.15480132450331127, "n": 2416}
+{"type": "metric", "t": 1789933804.3951278, "name": "coverage.test.eligible", "value": 0.16164514586322334, "n": 2091}
+{"type": "metric", "t": 1789933804.3964472, "name": "coverage.train.all", "value": 0.14198369565217392, "n": 5888}
+{"type": "metric", "t": 1789933804.3979468, "name": "coverage.train.eligible", "value": 0.14901574803149606, "n": 5080}

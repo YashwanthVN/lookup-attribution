@@ -35,6 +35,15 @@
 - Same decision rule: population-weighted kept precision >= 0.80 AND retention of label-1 links >= 0.50.
 - Report event coverage (share of events with a kept link dated t-1..t), excluding cluster days (>=30 events/day) and news-gap days.
 
+## Labeling clarifications for audit 2 (written during labeling, before scoring; no outcomes consulted)
+- Label relative to the sheet's `company` column only, from the title alone.
+- 1 = the headline makes a claim specific to that company as a business (event, result, action, number, ranking, statement, opinion, or a transaction it is party to). Substitution test: if swapping in a random other company leaves the headline equally true/meaningful, it is NOT specific.
+- 0 = list/wrap/movers/"stocks to buy/watch/in focus" headlines with no company-specific claim; sector-move headlines naming the company as one example; company named only as source (e.g. brokerage) or background; sports/culture/person/product namesakes; foreign parent or namesake.
+- g = group/parent/founder-level headline not specific to this company.
+- Topic-agnostic: salaries, governance, legal, brokerage views count as 1 if specific to the company. Materiality for price moves is judged later (G3b), not here.
+- Non-English: label by content if readable, else `?`. `?` is used sparingly (excluded from precision).
+- The second annotator uses identical rules.
+
 ## Deviations
 - G3b-0 rule v1 FAILED its pre-registered decision rule: population-weighted kept precision 0.256 (< 0.80); kept, all 15/60 (95% CI 0.16-0.37); true links retained 65%. Cause: body-level GKG org matches vs. headline-only retrieval, plus global-namesake aliases. Revising ONCE to v2 (title-mention linking). If v2 fails, no further rule tweaks: change method instead of tuning on audit labels.
 - news-gap detector (29-day median) missed the June 2025 outage; replaced with 181-day baseline, threshold 0.1. Events on gap days are excluded from news-based evaluation.
