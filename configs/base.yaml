@@ -43,3 +43,9 @@ struct:
   eval_every: 10
   patience: 6
   seeds: [0, 1, 2, 3, 4]
+g3b:
+  embed_model: "sentence-transformers/all-MiniLM-L6-v2"
+  cross_model: "cross-encoder/ms-marco-MiniLM-L-6-v2"
+  pool_depth: 3
+  query_chars: 300
+  seed: 7
