@@ -1,0 +1,6 @@
+{
+  "hash": "a3ba2498998fcbd8",
+  "version": 3,
+  "model": "gemini-3.1-flash-lite",
+  "batch_size": 30
+}
