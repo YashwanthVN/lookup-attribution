@@ -1,0 +1,14 @@
+{
+  "params": {
+    "window": 250,
+    "gap": 30,
+    "min_periods": 120,
+    "z_thresh": 2.5,
+    "train_end": "2024-12-31",
+    "dev_end": "2025-12-31",
+    "test_end": "2026-08-31"
+  },
+  "test_hash": "b70aef53c494c2319eb2fc7c25bf069cd829b128a8c20de2c015ff5d9fd5bf57",
+  "n_test_events": 2416,
+  "frozen_on": "2026-09-24"
+}
