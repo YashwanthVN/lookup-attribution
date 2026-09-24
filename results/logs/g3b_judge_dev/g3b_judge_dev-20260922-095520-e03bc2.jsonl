@@ -1,0 +1,1 @@
+{"type": "meta", "run_id": "g3b_judge_dev-20260922-095520-e03bc2", "experiment": "g3b_judge_dev", "seed": 42, "config": {"model": "gemini-2.5-flash", "dev_sample": 60, "audit_n": 100, "kappa_gate": 0.6, "pool_depth": 3}, "config_hash": "9dded3808544", "git_sha": "f3ca00e4dde917dfa0198cbf57ebfc4560cb739d-dirty", "python": "3.11.16", "started": 1790051120.2911508}

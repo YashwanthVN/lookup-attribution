@@ -91,3 +91,14 @@
 - Yahoo industry is derived from business descriptions; text baselines share provenance with the gold label.
 - India-context proxy is crude; it flags some Indian companies (e.g., TVS Motor Company, Piramal Pharma) as global namesakes.
 - G5: 84 evaluable test targets in 44 industries (wide CIs); supervised models vs unsupervised baselines; the Yahoo industry gold label is derived from business descriptions, so text baselines share its provenance. Skip connections made no difference on the real graph (nnconv_res - nnconv = +0.001).
+- Alias matching can over-link when one company's full name is a substring of another's (e.g. "X Bank"
+  inside "South X Bank"). Observed once in the test judge output (Indian Bank / South Indian Bank); the
+  judge caught it downstream (relevant=0), so no reported number was affected. Not urgent to fix.
+- G3b P1-pool saturation: eligible test events require >=2 own candidates in the 72h window, and pool_depth=3
+  covers nearly all of them (median n_own=3). 89.2% of the 130 scored test events have >=2 of their (<=3)
+  candidates independently judged relevant (mean n_pos=2.33), typically because a company's genuine news
+  day is covered by multiple outlets. This compresses ALL systems' scores toward a ceiling (random hit@1
+  = 0.892) and makes P1 nDCG@3/MRR/Hit@1 a weak discriminator between BM25/dense/cross-encoder (every
+  pairwise CI among them straddles zero). The one robust finding from P1 is content-based ranking > recency
+  (bm25/cross_encoder vs recency: CIs clear of zero on all 3 metrics). P1 numbers should be reported with
+  this ceiling effect stated explicitly, not as evidence of ranker quality.

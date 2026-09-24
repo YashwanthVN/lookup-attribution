@@ -1,0 +1,15 @@
+{"type": "meta", "run_id": "g3b_score-20260924-105719-9213b8", "experiment": "g3b_score", "seed": 42, "config": {"kappa_gate": 0.6}, "config_hash": "6c47131b685f", "git_sha": "a56094ba5f563f0560b5c07e1a54c19ec546895f-dirty", "python": "3.11.16", "started": 1790227639.5459206}
+{"type": "metric", "t": 1790227639.6693323, "name": "agreement", "value": 0.93, "n": 100}
+{"type": "metric", "t": 1790227639.6693323, "name": "kappa", "value": 0.8605577689243028, "n": 100}
+{"type": "metric", "t": 1790227640.5052364, "name": "paired.cross_encoder-bm25.ndcg@3", "value": 0.013482182614473889, "lo": -0.001148734394654768, "hi": 0.029372459259299207}
+{"type": "metric", "t": 1790227640.5167158, "name": "paired.cross_encoder-bm25.mrr", "value": 0.015384615384615385, "lo": -0.007692307692307693, "hi": 0.038461538461538464}
+{"type": "metric", "t": 1790227640.5297277, "name": "paired.cross_encoder-bm25.hit@1", "value": 0.03076923076923077, "lo": -0.015384615384615385, "hi": 0.07692307692307693}
+{"type": "metric", "t": 1790227640.542456, "name": "paired.cross_encoder-recency.ndcg@3", "value": 0.07277842742005018, "lo": 0.04470902725533718, "hi": 0.10315866157485705}
+{"type": "metric", "t": 1790227640.5518813, "name": "paired.cross_encoder-recency.mrr", "value": 0.09743589743589745, "lo": 0.0576923076923077, "hi": 0.13974358974358975}
+{"type": "metric", "t": 1790227640.5653918, "name": "paired.cross_encoder-recency.hit@1", "value": 0.16923076923076924, "lo": 0.1, "hi": 0.24615384615384617}
+{"type": "metric", "t": 1790227640.6119156, "name": "paired.bm25-recency.ndcg@3", "value": 0.059296244805576284, "lo": 0.03223107191145872, "hi": 0.09015774110298523}
+{"type": "metric", "t": 1790227640.651363, "name": "paired.bm25-recency.mrr", "value": 0.08205128205128207, "lo": 0.04230769230769232, "hi": 0.12435897435897436}
+{"type": "metric", "t": 1790227640.6590354, "name": "paired.bm25-recency.hit@1", "value": 0.13846153846153847, "lo": 0.06923076923076923, "hi": 0.2076923076923077}
+{"type": "metric", "t": 1790227640.6629384, "name": "paired.dense-bm25.ndcg@3", "value": 0.0010982758530586594, "lo": -0.02417861865321366, "hi": 0.022505472506454318}
+{"type": "metric", "t": 1790227640.6776702, "name": "paired.dense-bm25.mrr", "value": 0.0038461538461538464, "lo": -0.026923076923076925, "hi": 0.03461538461538462}
+{"type": "metric", "t": 1790227640.6819336, "name": "paired.dense-bm25.hit@1", "value": 0.015384615384615385, "lo": -0.038461538461538464, "hi": 0.06923076923076923}

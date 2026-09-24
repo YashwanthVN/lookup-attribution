@@ -331,14 +331,14 @@
   },
   "data/processed/g3b_rankings.parquet": {
     "source": "derived: G3b system rankings (no outcomes)",
-    "retrieved": "2026-09-21",
+    "retrieved": "2026-09-22",
     "sha256": "91dcce526a59b907202cc71a126de43e37c000b610b540746746e5689216d65b",
     "bytes": 374297
   },
   "data/processed/g3b_pairs.parquet": {
     "source": "derived: G3b blind pooled judging pairs (no outcomes, no system identity)",
-    "retrieved": "2026-09-21",
-    "sha256": "f5134b669ca0c1aaf4a7ee180dd505d7116313d836ed0eed4628209a62ca5523",
-    "bytes": 240125
+    "retrieved": "2026-09-22",
+    "sha256": "0bb42be16ae454e7046ff8adaa46ee04f92237308b53fb7447f6673457f179e0",
+    "bytes": 247124
   }
 }

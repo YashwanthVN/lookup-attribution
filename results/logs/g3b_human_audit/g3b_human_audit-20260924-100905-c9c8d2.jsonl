@@ -1,0 +1,2 @@
+{"type": "meta", "run_id": "g3b_human_audit-20260924-100905-c9c8d2", "experiment": "g3b_human_audit", "seed": 42, "config": {"n": 100}, "config_hash": "6315485ec72c", "git_sha": "a56094ba5f563f0560b5c07e1a54c19ec546895f-dirty", "python": "3.11.16", "started": 1790224745.361534}
+{"type": "metric", "t": 1790224745.410673, "name": "n_sampled", "value": 100.0}

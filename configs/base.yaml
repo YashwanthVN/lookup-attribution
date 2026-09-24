@@ -49,3 +49,14 @@ g3b:
   pool_depth: 3
   query_chars: 300
   seed: 7
+judge:
+  model: "gemini-3.1-flash-lite"
+  batch_size: 30
+  dev_sample: 90          # 3 batches; cheap now, gives a better read on prompt quality
+  audit_n: 100
+  kappa_gate: 0.6
+  pool_depth: 3
+  retries: 5
+  sleep_s: 2.0
+  rate_limit_base_s: 5.0
+  min_interval_s: 4.1     # 60/15 RPM + small buffer

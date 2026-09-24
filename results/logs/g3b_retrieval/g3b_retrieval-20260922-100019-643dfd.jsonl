@@ -1,0 +1,7 @@
+{"type": "meta", "run_id": "g3b_retrieval-20260922-100019-643dfd", "experiment": "g3b_retrieval", "seed": 42, "config": {"embed_model": "sentence-transformers/all-MiniLM-L6-v2", "cross_model": "cross-encoder/ms-marco-MiniLM-L-6-v2", "pool_depth": 3, "query_chars": 300, "seed": 7}, "config_hash": "50c5f6ef0d65", "git_sha": "f3ca00e4dde917dfa0198cbf57ebfc4560cb739d-dirty", "python": "3.11.16", "started": 1790051419.3620317}
+{"type": "metric", "t": 1790051492.7486691, "name": "dev.p1_pairs", "value": 474.0}
+{"type": "metric", "t": 1790051492.7486691, "name": "dev.p2_pairs", "value": 364.0}
+{"type": "metric", "t": 1790051492.7496684, "name": "dev.p1_share_of_own", "value": 0.6475409836065574}
+{"type": "metric", "t": 1790051492.7530963, "name": "test.p1_pairs", "value": 548.0}
+{"type": "metric", "t": 1790051492.7530963, "name": "test.p2_pairs", "value": 354.0}
+{"type": "metric", "t": 1790051492.7540958, "name": "test.p1_share_of_own", "value": 0.7930535455861071}

@@ -57,8 +57,9 @@ rankings.to_parquet("data/processed/g3b_rankings.parquet", index=False)
 pairs_src = {p: pool_pairs(rankings[rankings["pool"] == p], bc["pool_depth"]) for p in ("P1", "P2")}
 pairs = pd.concat(pairs_src.values()).drop_duplicates().reset_index(drop=True)
 meta = pool.drop_duplicates(["event_id", "url", "link_isin"])[
-    ["event_id", "url", "link_isin", "target_isin", "title", "domain", "hours_before_open"]]
+    ["event_id", "url", "link_isin", "target_isin", "title", "domain", "hours_before_open", "open_ts"]]
 pairs = pairs.merge(meta, on=["event_id", "url", "link_isin"], how="left")
+pairs["date"] = pairs["open_ts"]
 pairs["target_company"] = pairs["target_isin"].map(name)
 pairs["link_company"] = pairs["link_isin"].map(name)
 pairs["in_P1"] = pairs["kind"] == "own"
