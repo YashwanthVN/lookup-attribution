@@ -1,0 +1,6 @@
+system,nbr,own,n_picks
+bm25,0.1943,0.8057,386
+cross_encoder,0.1218,0.8782,386
+dense,0.1477,0.8523,386
+random,0.4793,0.5207,386
+recency,0.4663,0.5337,386

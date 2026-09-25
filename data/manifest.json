@@ -37,13 +37,13 @@
   },
   "data/processed/abnormal_returns.parquet": {
     "source": "derived from prices (Yahoo, dev only)",
-    "retrieved": "2026-09-20",
+    "retrieved": "2026-09-24",
     "sha256": "dbebda6215caad1e7fcdec685390e7056169cd8839a144806c5df8e2c5c88f11",
     "bytes": 15361689
   },
   "data/processed/events.csv": {
     "source": "derived: |z| threshold events",
-    "retrieved": "2026-09-20",
+    "retrieved": "2026-09-24",
     "sha256": "3a6a490a9175f5876f6f588617c28c434dc963c3736c59cc05906a23e6dcca87",
     "bytes": 1675066
   },

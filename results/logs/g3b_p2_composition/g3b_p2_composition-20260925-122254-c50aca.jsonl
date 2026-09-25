@@ -1,0 +1,11 @@
+{"type": "meta", "run_id": "g3b_p2_composition-20260925-122254-c50aca", "experiment": "g3b_p2_composition", "seed": 42, "config": {}, "config_hash": "44136fa355b3", "git_sha": "d53f8765bc2a13bfedb8b2dc023c0ae4b164d779-dirty", "python": "3.11.16", "started": 1790319175.100701}
+{"type": "metric", "t": 1790319175.9339094, "name": "bm25.own_share", "value": 0.805699481865285}
+{"type": "metric", "t": 1790319175.9339094, "name": "bm25.nbr_share", "value": 0.19430051813471502}
+{"type": "metric", "t": 1790319175.9339094, "name": "cross_encoder.own_share", "value": 0.8782383419689119}
+{"type": "metric", "t": 1790319175.9349084, "name": "cross_encoder.nbr_share", "value": 0.12176165803108809}
+{"type": "metric", "t": 1790319175.9359086, "name": "dense.own_share", "value": 0.8523316062176166}
+{"type": "metric", "t": 1790319175.9359086, "name": "dense.nbr_share", "value": 0.14766839378238342}
+{"type": "metric", "t": 1790319175.9369097, "name": "random.own_share", "value": 0.5207253886010362}
+{"type": "metric", "t": 1790319175.9379125, "name": "random.nbr_share", "value": 0.4792746113989637}
+{"type": "metric", "t": 1790319175.9389071, "name": "recency.own_share", "value": 0.533678756476684}
+{"type": "metric", "t": 1790319175.9389071, "name": "recency.nbr_share", "value": 0.46632124352331605}

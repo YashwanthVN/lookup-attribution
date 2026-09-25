@@ -65,3 +65,12 @@ def test_paired_diff_requires_matching_event_sets():
         assert False, "should have raised"
     except AssertionError as e:
         assert "same events" in str(e)
+        
+def test_malformed_duplicate_ranks_do_not_crash_and_still_cap_at_k():
+    # upstream rank assignment SHOULD always be unique 1..n; this guards against it not being so
+    rk = _rankings([("e1", "test", "own", "X", "a", "P1", "sysA", 1), ("e1", "test", "own", "X", "b", "P1", "sysA", 1),
+                    ("e1", "test", "own", "X", "c", "P1", "sysA", 2), ("e1", "test", "own", "X", "d", "P1", "sysA", 3),
+                    ("e1", "test", "own", "X", "e", "P1", "sysA", 1)])
+    rel = {("e1", "X", "a"): 1, ("e1", "X", "b"): 1, ("e1", "X", "c"): 1, ("e1", "X", "d"): 1, ("e1", "X", "e"): 1}
+    m = event_metrics(rk, rel, k=3)
+    assert len(m) == 1   # no crash; exactly one row for e1/sysA

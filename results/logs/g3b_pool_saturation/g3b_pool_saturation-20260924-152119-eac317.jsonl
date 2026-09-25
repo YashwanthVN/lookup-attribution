@@ -1,0 +1,5 @@
+{"type": "meta", "run_id": "g3b_pool_saturation-20260924-152119-eac317", "experiment": "g3b_pool_saturation", "seed": 42, "config": {"reference_system": "bm25"}, "config_hash": "86f5d2561f3c", "git_sha": "d53f8765bc2a13bfedb8b2dc023c0ae4b164d779-dirty", "python": "3.11.16", "started": 1790243479.9387393}
+{"type": "metric", "t": 1790243479.958487, "name": "n_events", "value": 130.0}
+{"type": "metric", "t": 1790243479.958487, "name": "mean_n_pos", "value": 2.330769230769231}
+{"type": "metric", "t": 1790243479.958487, "name": "frac_n_pos_zero", "value": 0.023076923076923078}
+{"type": "metric", "t": 1790243479.958487, "name": "frac_n_pos_ge2", "value": 0.8923076923076924}

@@ -102,3 +102,5 @@
   pairwise CI among them straddles zero). The one robust finding from P1 is content-based ranking > recency
   (bm25/cross_encoder vs recency: CIs clear of zero on all 3 metrics). P1 numbers should be reported with
   this ceiling effect stated explicitly, not as evidence of ranker quality.
+
+- the P1-vs-P2 n_pos interpretation caveat above (that pool coverage assumption only holds for P1), and the P2 composition finding once you have real numbers.

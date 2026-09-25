@@ -87,12 +87,17 @@ sat_dist = read_csv("results/tables/g3b_pool_saturation_dist.csv")
 if sat_dist is not None:
     sections["G3b_pool_saturation_dist"] = sat_dist
 
-g3b = read_csv("results/tables/g3b_summary.csv")
-if g3b is not None:
-    sections["G3b_retrieval_test"] = g3b
-g3bp = read_csv("results/tables/g3b_paired.csv")
-if g3bp is not None:
-    sections["G3b_paired_diffs"] = g3bp
+for pool in ("P1", "P2"):
+    g3b = read_csv(f"results/tables/g3b_summary_{pool}.csv")
+    if g3b is not None:
+        sections[f"G3b_retrieval_test_{pool}"] = g3b
+    g3bp = read_csv(f"results/tables/g3b_paired_{pool}.csv")
+    if g3bp is not None:
+        sections[f"G3b_paired_diffs_{pool}"] = g3bp
+
+p2_comp = read_csv("results/tables/g3b_p2_composition.csv")
+if p2_comp is not None:
+    sections["G3b_p2_top3_composition"] = p2_comp
 
 meta = {"generated": date.today().isoformat(), "git_sha": git_sha(), "seed": cfg["seed"]}
 payload = {"meta": meta, "sections": {k: v.to_dict(orient="records") for k, v in sections.items()}}

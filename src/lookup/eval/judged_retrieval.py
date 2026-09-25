@@ -14,7 +14,7 @@ def event_metrics(rankings: pd.DataFrame, relevance: dict, pool: str = "P1", k: 
     disc = 1.0 / np.log2(np.arange(2, k + 2))
     rows = []
     for (eid, sys), g in r.groupby(["event_id", "system"]):
-        g = g.sort_values("rank")
+        g = g.sort_values("rank").head(k) 
         rel = g["rel"].to_numpy()
         idcg = np.sort(rel)[::-1][:k] @ disc[: min(k, len(rel))] if rel.sum() > 0 else 0.0
         ndcg = float((rel * disc[: len(rel)]).sum() / idcg) if idcg > 0 else 0.0
