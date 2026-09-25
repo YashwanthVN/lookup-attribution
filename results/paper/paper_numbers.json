@@ -1,7 +1,7 @@
 {
   "meta": {
     "generated": "2026-09-25",
-    "git_sha": "e2b13ca7c77803e4f1e4a3f185e17a6bce669dff",
+    "git_sha": "66d6d93fd66e10218ccb7ff0d91f2839d8b57e1a",
     "seed": 42
   },
   "sections": {
@@ -1314,6 +1314,43 @@
         "nbr": 0.4663,
         "own": 0.5337,
         "n_picks": 386
+      }
+    ],
+    "G3b_p2_top3_composition_ci": [
+      {
+        "system": "cross_encoder",
+        "own_share_mean": 0.8794871794871795,
+        "lo": 0.8538461538461538,
+        "hi": 0.9076923076923076,
+        "n_events": 130
+      },
+      {
+        "system": "dense",
+        "own_share_mean": 0.8538461538461538,
+        "lo": 0.8204487179487179,
+        "hi": 0.8846153846153846,
+        "n_events": 130
+      },
+      {
+        "system": "bm25",
+        "own_share_mean": 0.8076923076923077,
+        "lo": 0.7691666666666666,
+        "hi": 0.8487179487179488,
+        "n_events": 130
+      },
+      {
+        "system": "recency",
+        "own_share_mean": 0.5384615384615384,
+        "lo": 0.4742948717948717,
+        "hi": 0.6,
+        "n_events": 130
+      },
+      {
+        "system": "random",
+        "own_share_mean": 0.5256410256410255,
+        "lo": 0.4692307692307692,
+        "hi": 0.582051282051282,
+        "n_events": 130
       }
     ]
   }

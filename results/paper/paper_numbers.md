@@ -1,6 +1,6 @@
 # Paper reference numbers
 
-Generated 2026-09-25 from commit `e2b13ca7c778` (seed 42). Regenerate with `experiments/paper_snapshot.py`; do not hand-edit.
+Generated 2026-09-25 from commit `66d6d93fd66e` (seed 42). Regenerate with `experiments/paper_snapshot.py`; do not hand-edit.
 
 ## G2_events
 
@@ -230,3 +230,13 @@ Generated 2026-09-25 from commit `e2b13ca7c778` (seed 42). Regenerate with `expe
 | dense | 0.1477 | 0.8523 | 386 |
 | random | 0.4793 | 0.5207 | 386 |
 | recency | 0.4663 | 0.5337 | 386 |
+
+## G3b_p2_top3_composition_ci
+
+| system | own_share_mean | lo | hi | n_events |
+| --- | --- | --- | --- | --- |
+| cross_encoder | 0.8795 | 0.8538 | 0.9077 | 130 |
+| dense | 0.8538 | 0.8204 | 0.8846 | 130 |
+| bm25 | 0.8077 | 0.7692 | 0.8487 | 130 |
+| recency | 0.5385 | 0.4743 | 0.6000 | 130 |
+| random | 0.5256 | 0.4692 | 0.5821 | 130 |
