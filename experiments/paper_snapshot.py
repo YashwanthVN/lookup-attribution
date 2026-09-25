@@ -98,6 +98,10 @@ for pool in ("P1", "P2"):
 p2_comp = read_csv("results/tables/g3b_p2_composition.csv")
 if p2_comp is not None:
     sections["G3b_p2_top3_composition"] = p2_comp
+    
+p2_comp_ci = read_csv("results/tables/g3b_p2_composition_ci.csv")
+if p2_comp_ci is not None:
+    sections["G3b_p2_top3_composition_ci"] = p2_comp_ci
 
 meta = {"generated": date.today().isoformat(), "git_sha": git_sha(), "seed": cfg["seed"]}
 payload = {"meta": meta, "sections": {k: v.to_dict(orient="records") for k, v in sections.items()}}

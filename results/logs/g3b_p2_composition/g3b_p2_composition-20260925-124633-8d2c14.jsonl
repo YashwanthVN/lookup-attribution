@@ -1,0 +1,16 @@
+{"type": "meta", "run_id": "g3b_p2_composition-20260925-124633-8d2c14", "experiment": "g3b_p2_composition", "seed": 42, "config": {}, "config_hash": "44136fa355b3", "git_sha": "3b5f2082245f10dcdd3658b999a11fbae2a20403-dirty", "python": "3.11.16", "started": 1790320593.6503298}
+{"type": "metric", "t": 1790320593.7363153, "name": "bm25.own_share", "value": 0.805699481865285}
+{"type": "metric", "t": 1790320593.7363153, "name": "bm25.nbr_share", "value": 0.19430051813471502}
+{"type": "metric", "t": 1790320593.7363153, "name": "cross_encoder.own_share", "value": 0.8782383419689119}
+{"type": "metric", "t": 1790320593.7363153, "name": "cross_encoder.nbr_share", "value": 0.12176165803108809}
+{"type": "metric", "t": 1790320593.7404234, "name": "dense.own_share", "value": 0.8523316062176166}
+{"type": "metric", "t": 1790320593.7404234, "name": "dense.nbr_share", "value": 0.14766839378238342}
+{"type": "metric", "t": 1790320593.7404234, "name": "random.own_share", "value": 0.5207253886010362}
+{"type": "metric", "t": 1790320593.7404234, "name": "random.nbr_share", "value": 0.4792746113989637}
+{"type": "metric", "t": 1790320593.7404234, "name": "recency.own_share", "value": 0.533678756476684}
+{"type": "metric", "t": 1790320593.7404234, "name": "recency.nbr_share", "value": 0.46632124352331605}
+{"type": "metric", "t": 1790320593.97144, "name": "bm25.own_share_boot_mean", "value": 0.8076923076923077, "lo": 0.7691666666666666, "hi": 0.8487179487179488}
+{"type": "metric", "t": 1790320593.9793212, "name": "cross_encoder.own_share_boot_mean", "value": 0.8794871794871795, "lo": 0.8538461538461538, "hi": 0.9076923076923077}
+{"type": "metric", "t": 1790320593.9862607, "name": "dense.own_share_boot_mean", "value": 0.8538461538461538, "lo": 0.8204487179487179, "hi": 0.8846153846153846}
+{"type": "metric", "t": 1790320593.9877875, "name": "random.own_share_boot_mean", "value": 0.5256410256410255, "lo": 0.46923076923076923, "hi": 0.582051282051282}
+{"type": "metric", "t": 1790320593.994329, "name": "recency.own_share_boot_mean", "value": 0.5384615384615384, "lo": 0.47429487179487173, "hi": 0.6}

@@ -104,3 +104,4 @@
   this ceiling effect stated explicitly, not as evidence of ranker quality.
 
 - the P1-vs-P2 n_pos interpretation caveat above (that pool coverage assumption only holds for P1), and the P2 composition finding once you have real numbers.
+- G3b_p2_top3_composition pools 3 picks/event as if independent (descriptive only); a formal CI would bootstrap over events, consistent with every other reported metric.
