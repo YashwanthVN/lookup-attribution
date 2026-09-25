@@ -1,6 +1,6 @@
 # Paper reference numbers
 
-Generated 2026-09-24 from commit `a56094ba5f56` (seed 42). Regenerate with `experiments/paper_snapshot.py`; do not hand-edit.
+Generated 2026-09-25 from commit `e2b13ca7c778` (seed 42). Regenerate with `experiments/paper_snapshot.py`; do not hand-edit.
 
 ## G2_events
 
@@ -140,14 +140,14 @@ Generated 2026-09-24 from commit `a56094ba5f56` (seed 42). Regenerate with `expe
 
 ## G3b_pool_saturation_dist
 
-| n_pos | events | share |
-| --- | --- | --- |
-| 0.0000 | 3.0000 | 0.0231 |
-| 1.0000 | 11.0000 | 0.0846 |
-| 2.0000 | 56.0000 | 0.4308 |
-| 3.0000 | 60.0000 | 0.4615 |
+| n_pos | events |
+| --- | --- |
+| 0 | 3 |
+| 1 | 11 |
+| 2 | 56 |
+| 3 | 60 |
 
-## G3b_retrieval_test
+## G3b_retrieval_test_P1
 
 | system | metric | mean | lo | hi | n_events |
 | --- | --- | --- | --- | --- | --- |
@@ -167,7 +167,7 @@ Generated 2026-09-24 from commit `a56094ba5f56` (seed 42). Regenerate with `expe
 | recency | mrr | 0.8641 | 0.8179 | 0.9051 | 130 |
 | recency | hit@1 | 0.7769 | 0.7077 | 0.8387 | 130 |
 
-## G3b_paired_diffs
+## G3b_paired_diffs_P1
 
 | A | B | metric | diff | lo | hi |
 | --- | --- | --- | --- | --- | --- |
@@ -183,3 +183,50 @@ Generated 2026-09-24 from commit `a56094ba5f56` (seed 42). Regenerate with `expe
 | dense | bm25 | ndcg@3 | 0.0011 | -0.0242 | 0.0225 |
 | dense | bm25 | mrr | 0.0038 | -0.0269 | 0.0346 |
 | dense | bm25 | hit@1 | 0.0154 | -0.0385 | 0.0692 |
+
+## G3b_retrieval_test_P2
+
+| system | metric | mean | lo | hi | n_events |
+| --- | --- | --- | --- | --- | --- |
+| bm25 | ndcg@3 | 0.8891 | 0.8407 | 0.9304 | 130 |
+| bm25 | mrr | 0.8718 | 0.8205 | 0.9192 | 130 |
+| bm25 | hit@1 | 0.8154 | 0.7462 | 0.8769 | 130 |
+| cross_encoder | ndcg@3 | 0.9664 | 0.9367 | 0.9899 | 130 |
+| cross_encoder | mrr | 0.9615 | 0.9308 | 0.9885 | 130 |
+| cross_encoder | hit@1 | 0.9462 | 0.9077 | 0.9846 | 130 |
+| dense | ndcg@3 | 0.9519 | 0.9172 | 0.9818 | 130 |
+| dense | mrr | 0.9487 | 0.9128 | 0.9770 | 130 |
+| dense | hit@1 | 0.9308 | 0.8846 | 0.9692 | 130 |
+| random | ndcg@3 | 0.6503 | 0.5828 | 0.7124 | 130 |
+| random | mrr | 0.6077 | 0.5346 | 0.6731 | 130 |
+| random | hit@1 | 0.4615 | 0.3769 | 0.5538 | 130 |
+| recency | ndcg@3 | 0.5867 | 0.5135 | 0.6545 | 130 |
+| recency | mrr | 0.5487 | 0.4807 | 0.6231 | 130 |
+| recency | hit@1 | 0.4308 | 0.3462 | 0.5154 | 130 |
+
+## G3b_paired_diffs_P2
+
+| A | B | metric | diff | lo | hi |
+| --- | --- | --- | --- | --- | --- |
+| cross_encoder | bm25 | ndcg@3 | 0.0772 | 0.0422 | 0.1162 |
+| cross_encoder | bm25 | mrr | 0.0897 | 0.0474 | 0.1334 |
+| cross_encoder | bm25 | hit@1 | 0.1308 | 0.0692 | 0.2000 |
+| cross_encoder | recency | ndcg@3 | 0.3797 | 0.3111 | 0.4490 |
+| cross_encoder | recency | mrr | 0.4128 | 0.3397 | 0.4859 |
+| cross_encoder | recency | hit@1 | 0.5154 | 0.4231 | 0.6000 |
+| bm25 | recency | ndcg@3 | 0.3025 | 0.2318 | 0.3739 |
+| bm25 | recency | mrr | 0.3231 | 0.2474 | 0.3987 |
+| bm25 | recency | hit@1 | 0.3846 | 0.2923 | 0.4846 |
+| dense | bm25 | ndcg@3 | 0.0628 | 0.0232 | 0.1060 |
+| dense | bm25 | mrr | 0.0769 | 0.0307 | 0.1269 |
+| dense | bm25 | hit@1 | 0.1154 | 0.0462 | 0.1846 |
+
+## G3b_p2_top3_composition
+
+| system | nbr | own | n_picks |
+| --- | --- | --- | --- |
+| bm25 | 0.1943 | 0.8057 | 386 |
+| cross_encoder | 0.1218 | 0.8782 | 386 |
+| dense | 0.1477 | 0.8523 | 386 |
+| random | 0.4793 | 0.5207 | 386 |
+| recency | 0.4663 | 0.5337 | 386 |
