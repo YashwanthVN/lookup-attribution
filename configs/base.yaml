@@ -60,3 +60,10 @@ judge:
   sleep_s: 2.0
   rate_limit_base_s: 5.0
   min_interval_s: 4.1     # 60/15 RPM + small buffer
+
+g6:
+  window: "h72"
+  min_own: 2
+  cluster_thresh: 30
+  decision_min_train_events: 150
+  balance_tol_pts: 10
