@@ -58,6 +58,154 @@
 - Metrics on P1: nDCG@3 (primary), MRR, Hit@1; P2 secondary. Paired bootstrap over events, 95% CI. Ties broken randomly.
 - No change to window, query, candidate sets, or judge prompt after any test-event judgment is seen.
 
+## G6 + G10 pre-registration (fixed before any model code)
+
+### Task framing
+G6 is ATTRIBUTION, not forecasting: given a company c and a day t already known to be an event day
+(|z| >= 2.5, from the frozen G2 split), predict the SIGN of that day's abnormal return (sign(ar), equivalently
+sign(z)) from the pre-open P2 candidate pool (own + same-industry-neighbor headlines, the same pool built and
+judged in G3b). This is NOT return-magnitude forecasting and NOT event detection -- both were considered and
+rejected: magnitude regression from a handful of headlines is a near-impossible task in the literature and
+would produce near-random attention by construction, poisoning G10 before it starts; event detection doesn't
+match the project's "explain a known move" framing established since the interview-prep discussion.
+
+### Prerequisites (infrastructure, run before any model training)
+- G5 must be re-fit ONE more time with IDENTICAL hyperparameters/seeds to what is already reported, this time
+  persisting the trained model weights (torch.save) so G6 can forward-pass nnconv_res at arbitrary snapshot
+  dates. This does not change any already-reported G5 number.
+- Train-split P2 candidate pools must be built using the exact G3b pool-building logic, applied to TRAIN dates,
+  using the FROZEN W*=h72 window (not re-derived from train-event counts). The resulting train-eligible-event
+  count (own >= 2 in h72) will be reported before any model is trained.
+- DECISION RULE: if train-eligible-event count < 150, this is logged as a Known Limitation on the model's
+  data-constrained parameter budget; we proceed with an even smaller attention head (fewer hidden units) rather
+  than loosen the eligibility criterion post-hoc.
+
+### Data and splits
+- Eligible event set = IDENTICAL definition to G3b: events with >= 2 "own" candidates in the h72 pre-open
+  window, on non-cluster-day, non-gap-day dates.
+- Split = the event's date under G2's FROZEN split (data/splits.json), i.e. temporal, not the company-level
+  SHA256(ISIN) split used in G5. Test set = the SAME 130 events already judged in G3b (no new judging needed
+  for the alignment check or G7 reuse below).
+- Company query embeddings: G5's frozen nnconv_res weights, forward-passed on G4's snapshot(t) for the EVENT'S
+  OWN date t. Never a single static snapshot (leakage-unsafe, see above).
+- Candidate item embeddings: G4/G3b's existing MiniLM title embeddings, reused (not retrained).
+- Permitted input features per candidate: title embedding, hours-before-open (normalized). FORBIDDEN:
+  own/nbr pool membership as an explicit feature -- this would let attention trivially learn "always attend to
+  own, ignore nbr" without learning anything about genuine content relevance, making the G10 validity claim
+  circular. The model must infer relevance from content and timing alone.
+
+### Model
+- GATv2-style scoring: score_i = a^T LeakyReLU(W_q q_c + W_k [emb_i ; hours_i]), softmax over the event's
+  candidate set -> attention-weighted sum -> small MLP -> sigmoid -> P(positive return).
+- Text and structural encoders stay FROZEN (reused from G4/G5); only the attention scorer + head are trained.
+  Hidden width kept small (<=16) given the train-set size constraint above.
+- Class balance (train/dev/test) is reported before training. If it deviates from 50/50 by more than 10 points,
+  class-weighted BCE loss is used and BALANCED accuracy becomes the primary metric instead of raw accuracy --
+  decided now, not after seeing results.
+- Training: Adam, full-batch (given small N), early stopping on DEV balanced/accuracy, 5 seeds, patience and
+  LR fixed in configs/base.yaml before any test-set evaluation.
+
+### G6 baselines (the ablation line from the original plan: "random and gradient baselines")
+- mean-pool (no attention): uniform averaging of candidate embeddings instead of learned attention -- isolates
+  whether ATTENTION specifically adds value, vs. just having the candidates as input at all.
+- random-attention: attention weights drawn randomly (untrained) -- establishes the floor.
+- majority-class: always predict the majority class.
+- PRIMARY metric: balanced accuracy (or accuracy, per the class-balance rule above) on TEST events, bootstrap
+  95% CI over events, 5 seeds. PRIMARY contrast: trained-attention vs. mean-pool, paired bootstrap. Secondary:
+  vs. random-attention, vs. majority-class.
+
+### G7 reuse (no new pipeline)
+Rank each test event's P2 candidates by the trained model's attention weight; score with the EXISTING
+event_metrics() against the EXISTING G3b judged relevance labels, on the SAME 130 test events. Compare against
+G3b's already-reported bm25/dense/cross_encoder/recency/random via the SAME paired_diff_events() machinery.
+PRIMARY contrast: attention-ranking vs. cross_encoder (strongest text baseline) and vs. dense (closest
+architecturally). This is descriptive of retrieval quality, not of attribution validity (see G10 below for why
+these are different claims).
+
+### G10: attribution validity (two independent checks -- neither alone is sufficient)
+
+**Check 1 -- functional (counterfactual masking).** For each test event, using the trained model:
+- Fidelity+ (sufficiency): keep ONLY the top-K attended candidates (others replaced with the batch-mean
+  embedding, not zero, to avoid a trivial distributional-shift artifact), re-run, measure accuracy retained
+  vs. the full-candidate-set accuracy. Compare against keeping RANDOM-K candidates (same K, averaged over 20
+  independent random draws per event).
+- Fidelity- (necessity): mask ONLY the top-K attended candidates (mean-substituted), keep the rest, measure
+  the accuracy DROP vs. full-candidate-set accuracy. Compare against masking RANDOM-K (same averaging).
+- K=1 is PRIMARY (cleanest interpretation); K=2 is a secondary check.
+- Also computed for a GRADIENT-SALIENCY ranking (input-gradient magnitude on the trained model) instead of
+  attention, to test whether attention-based and gradient-based rankings agree and whether either carries real
+  information -- this is the direct empirical answer to the "attention is not explanation" critique (Jain &
+  Wallace) raised in this project's interview-prep discussion, rather than an assertion either way.
+- Statistics: paired bootstrap over test events, 95% CI, across the same 5 trained-model seeds from G6.
+
+**Check 2 -- alignment (independent judgment).** AUC of attention weight as a predictor of the G3b judge's
+binary relevance label, pooled over (event, candidate) test pairs. Compared against the same AUC computed from
+BM25/dense/cross-encoder scores. NOTE: this substantially overlaps with G7's retrieval-quality evaluation above
+-- it is not a fully independent test. The functionally distinct, more important evidence for "attribution
+validity" specifically is Check 1, because a model could rank judge-relevant items highly via attention while
+that attention does nothing functionally different from uniform pooling for the model's OWN prediction --
+Check 1 is what would catch that; Check 2 alone would not.
+
+### Claims this goal will and will not make
+- WILL claim, if supported: attention is functionally load-bearing for the model's own prediction (Check 1),
+  and/or attention correlates with independently judged relevance (Check 2) -- each reported and stood on its
+  own regardless of the other's outcome.
+- WILL NOT claim: that attention "causally identifies" the true driver of a price move. Attention remains
+  correlational; the defensible claim is "evidence-weighted attribution, validated functionally and against
+  independent judgment," not causal identification.
+- Null or negative results (masking shows no difference from random; accuracy barely above chance) are
+  reported as legitimate findings, not hidden or re-run until they look better.
+
+## G6 + G10 pre-registration (fixed before any model code)
+
+### Task framing
+G6 is ATTRIBUTION, not forecasting: given a company c and a day t already known to be an event day
+(|z| >= 2.5, from the frozen G2 split), predict the SIGN of that day's abnormal return (sign(ar), equivalently
+sign(z)) from the pre-open P2 candidate pool (own + same-industry-neighbor headlines, the same pool built and
+judged in G3b). This is NOT return-magnitude forecasting and NOT event detection.
+
+### Prerequisites (infrastructure, run before any model training)
+- G5 must be re-fit ONE more time with IDENTICAL hyperparameters/seeds to what is already reported, this time
+  persisting the trained model weights (torch.save) so G6 can forward-pass nnconv_res at arbitrary snapshot
+  dates. This does not change any already-reported G5 number.
+- Train-split P2 candidate pools must be built using the exact G3b pool-building logic, applied to TRAIN dates,
+  using the FROZEN W*=h72 window. The resulting train-eligible-event count (own >= 2 in h72) will be reported
+  before any model is trained.
+- DECISION RULE: if train-eligible-event count < 150, this is logged as a Known Limitation on the model's
+  data-constrained parameter budget; we proceed with an even smaller attention head (fewer hidden units) rather
+  than loosen the eligibility criterion post-hoc.
+
+### Data and splits
+- Eligible event set = IDENTICAL definition to G3b: events with >= 2 "own" candidates in the h72 pre-open
+  window, on non-cluster-day, non-gap-day dates.
+- Split = the event's date under G2's FROZEN split (data/splits.json). Test set = the SAME 130 events already
+  judged in G3b.
+- Company query embeddings: G5's frozen nnconv_res weights, forward-passed on G4's snapshot(t) for the EVENT'S
+  OWN date t.
+- Candidate item embeddings: G4/G3b's existing MiniLM title embeddings, reused (not retrained).
+- Permitted input features per candidate: title embedding, hours-before-open (normalized). FORBIDDEN:
+  own/nbr pool membership as an explicit feature.
+
+### Model
+- GATv2-style scoring: score_i = a^T LeakyReLU(W_q q_c + W_k [emb_i ; hours_i]), softmax over candidate set ->
+  attention-weighted sum -> small MLP -> sigmoid -> P(positive return).
+- Text and structural encoders stay FROZEN; only the attention scorer + head are trained.
+- Class balance is reported before training. If deviation > 10% from 50/50, class-weighted BCE is used.
+- Training: Adam, full-batch, early stopping on DEV, 5 seeds.
+
+### G6 baselines
+- mean-pool (no attention)
+- random-attention
+- majority-class
+
+### G7 reuse
+Rank P2 candidates by attention weight; score with event_metrics() against G3b test ground truth.
+
+### G10: attribution validity
+- Check 1 (Functional / Counterfactual Masking): Fidelity+ (sufficiency) and Fidelity- (necessity) with
+  mean-substituted ablations at K=1 and K=2 vs. random masking and gradient saliency.
+- Check 2 (Alignment): AUC of attention weight predicting binary judge relevance.
+
 ## Deviations
 - G3b-0 rule v1 FAILED its pre-registered decision rule: population-weighted kept precision 0.256 (< 0.80); kept, all 15/60 (95% CI 0.16-0.37); true links retained 65%. Cause: body-level GKG org matches vs. headline-only retrieval, plus global-namesake aliases. Revising ONCE to v2 (title-mention linking). If v2 fails, no further rule tweaks: change method instead of tuning on audit labels.
 - news-gap detector (29-day median) missed the June 2025 outage; replaced with 181-day baseline, threshold 0.1. Events on gap days are excluded from news-based evaluation.
