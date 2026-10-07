@@ -340,5 +340,17 @@
     "retrieved": "2026-09-22",
     "sha256": "0bb42be16ae454e7046ff8adaa46ee04f92237308b53fb7447f6673457f179e0",
     "bytes": 247124
+  },
+  "data/processed/g6_events.parquet": {
+    "source": "derived: G6 eligible events + sign labels, FROZEN window h72",
+    "retrieved": "2026-09-29",
+    "sha256": "da620e4f96840cc90e0d10c739de338c3a216e698002a20a52ed4092a09fb3bb",
+    "bytes": 25876
+  },
+  "data/processed/g6_pool.parquet": {
+    "source": "derived: G6 candidate pools (own+nbr), FROZEN window h72",
+    "retrieved": "2026-09-29",
+    "sha256": "06792fca688f4891744f387533c83ed5c327dfa1763a96777982d9ded002fb9b",
+    "bytes": 914050
   }
 }

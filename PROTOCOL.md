@@ -217,6 +217,12 @@ Rank P2 candidates by attention weight; score with event_metrics() against G3b t
 - Attribution claims are restricted to events with >=2 candidate news items (counts from G4b).
 - G5 design revised BEFORE the first real run: added nnconv_res and made it the primary graph model after a synthetic edge-noise diagnostic (plain NNConv 0.42 vs skip 0.73 dev nDCG@10 at 60% random edges).
 - G3b plan changed from "judge all 163 test events with overnight news" to the rule above, because events with a single candidate cannot discriminate rankers (G4b: median own-company candidates = 0; own>=2 in 7d for 204 test events).
+- G6 balance rule extended beyond its literal text: dev also exceeds the +/-10pt threshold (12.5pts, not just
+  train's 18.0pts). Decision: balanced accuracy / class-weighted BCE applied consistently across ALL splits
+  (train loss weighting, dev model-selection metric, test primary metric), not just gated on train.
+- G6 pool-size distribution is heavily right-skewed (median pool ~8-11, p90 27-46, max 144). Decision: no
+  artificial cap on the P2 pool; attention runs over the full own+nbr set per event; training loop is
+  per-event/unbatched (N=275 train events makes padding/batching unnecessary complexity).
 
 ## G4 design (fixed before building)
 - Snapshot(t) contains only information available before day t's market open (09:15 IST = 03:45 UTC): price features from closes strictly before t; correlation edges refreshed monthly from returns strictly before the refresh date; news timestamped in (open_t - 7d, open_t].
@@ -253,3 +259,8 @@ Rank P2 candidates by attention weight; score with event_metrics() against G3b t
 
 - the P1-vs-P2 n_pos interpretation caveat above (that pool coverage assumption only holds for P1), and the P2 composition finding once you have real numbers.
 - G3b_p2_top3_composition pools 3 picks/event as if independent (descriptive only); a formal CI would bootstrap over events, consistent with every other reported metric.
+- The raw |z|>=2.5 event population is skewed positive (pos_rate 0.76/0.71/0.67 across train/dev/test, before
+  any news-coverage filtering); cause not investigated. News coverage itself correlates with return direction
+  (negative-return events are ~1.6x more likely to have enough own-company coverage to be eligible), which
+  pulls the eligible/covered subset back toward balance by test (0.500). This selection effect means the
+  eligible set is not a random sample of all events -- it's the subset of events well-covered enough to explain.

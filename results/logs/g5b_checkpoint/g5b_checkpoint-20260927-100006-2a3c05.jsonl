@@ -1,0 +1,5 @@
+{"type": "meta", "run_id": "g5b_checkpoint-20260927-100006-2a3c05", "experiment": "g5b_checkpoint", "seed": 42, "config": {"hidden": 32, "out_dim": 32, "dropout": 0.2, "lr": 0.005, "wd": 0.0001, "tau": 0.1, "epochs": 400, "eval_every": 10, "patience": 6, "seeds": [0, 1, 2, 3, 4], "train_end": "2024-12-31", "seed_used": 0}, "config_hash": "d8627641ce2b", "git_sha": "b957fd2d9c9dfd9d383574e36102dc4a13f68932-dirty", "python": "3.11.16", "started": 1790483406.7480083}
+{"type": "metric", "t": 1790483425.0970955, "name": "dev_ndcg10_micro", "value": 0.5079150352647223, "epoch": 120}
+{"type": "metric", "t": 1790483425.0970955, "name": "test_ndcg10_macro", "value": 0.41387060710837625}
+{"type": "metric", "t": 1790483425.1198492, "name": "reproduction_match", "value": 1.0}
+{"type": "checkpoint", "t": 1790483425.1559901, "path": "results\\checkpoints\\g5_nnconv_res_seed0.pt", "sha256": "bf5389207dc575bd", "size_kb": 204.3076171875}
