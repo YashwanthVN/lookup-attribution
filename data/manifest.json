@@ -352,5 +352,11 @@
     "retrieved": "2026-09-29",
     "sha256": "06792fca688f4891744f387533c83ed5c327dfa1763a96777982d9ded002fb9b",
     "bytes": 914050
+  },
+  "data/processed/g6_dataset.pt": {
+    "source": "derived: G6 model-ready records (frozen G5 queries per event date + MiniLM items)",
+    "retrieved": "2026-10-07",
+    "sha256": "ee541d25070e872a8fe63731a15ccc6d9a8ba00a3cb5a74d6b07d6be1b0f8d13",
+    "bytes": 15682589
   }
 }

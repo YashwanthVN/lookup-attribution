@@ -1,0 +1,4 @@
+split,events,items_total,items_median,items_max,item_dim,q_dim,pos_rate
+train,275,4975,10.0,144,385,32,0.68
+dev,104,2143,13.5,126,385,32,0.625
+test,130,1649,9.0,60,385,32,0.5
