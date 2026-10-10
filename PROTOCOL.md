@@ -299,3 +299,10 @@ Rank P2 candidates by attention weight; score with event_metrics() against G3b t
 - Random-attention draws its attention weights at evaluation time, with a fixed per-seed RNG (1000 + training seed) so every evaluation is reproducible. Its early-stopping epoch is chosen on noisy dev scores by construction; it is a floor baseline, not a tuned model.
 - Evaluation-only dev diagnostic: mean attention mass on own items versus the own share of items, computed on DEV events only and reported descriptively. Own/nbr membership remains forbidden as a model input.
 - There is ONE a-priori full training run. The script refuses a second one; re-running after seeing dev scores requires a logged Deviation. A one-seed 20-epoch smoke run on dev (logged as g6_train_smoke) validates the wiring first and is not used for any decision.
+
+## G6 test evaluation clarifications (recorded before the test set is evaluated)
+- The test set is evaluated ONCE by experiments/g6_test.py, from a clean git tree, after a rehearsal of the identical pipeline on DEV (--rehearse, which never loads test records). The script refuses a second real run.
+- Contrasts reported (same bootstrap resamples; resampling seed = the global seed 42): PRIMARY attention minus mean-pool at hidden 8; SECONDARY attention minus random-attention and attention minus majority at hidden 8; the same three at hidden 16 are SENSITIVITY. No other contrasts are pre-registered.
+- A resample lacking either class would be NaN and excluded from the percentiles; the count is reported.
+- Per-event test probabilities for every checkpoint are saved (results/tables/g6_test_predictions.csv) so G7 and G10 reuse the same trained models without retraining.
+- Whatever the outcome, results are reported as-is: no retraining, reconfiguration, or seed selection follows the test evaluation.
