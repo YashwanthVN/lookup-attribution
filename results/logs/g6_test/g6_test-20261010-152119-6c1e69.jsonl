@@ -1,0 +1,14 @@
+{"type": "meta", "run_id": "g6_test-20261010-152119-6c1e69", "experiment": "g6_test", "seed": 42, "config": {"seeds": [0, 1, 2, 3, 4], "hidden": 8, "sensitivity_hidden": 16, "dropout": 0.0, "lr": 0.01, "wd": 0.001, "epochs": 300, "eval_every": 5, "patience": 10, "n_boot": 2000, "split": "test"}, "config_hash": "f0ff6c2ace4c", "git_sha": "6528c9ca8bf543035c5330821a7c48a6eca44e85", "python": "3.11.16", "started": 1791625879.7956316}
+{"type": "metric", "t": 1791625879.797889, "name": "test.attention.h8.bal_acc", "value": 0.6030769230769232, "ci_lo": 0.5276617647058823, "ci_hi": 0.6810288131381584}
+{"type": "metric", "t": 1791625879.797889, "name": "test.attention.h16.bal_acc", "value": 0.5876923076923077, "ci_lo": 0.5052668318455917, "ci_hi": 0.6689816542288556}
+{"type": "metric", "t": 1791625879.8197591, "name": "test.mean_pool.h8.bal_acc", "value": 0.643076923076923, "ci_lo": 0.5628532461290212, "ci_hi": 0.7210012437810945}
+{"type": "metric", "t": 1791625879.8197591, "name": "test.mean_pool.h16.bal_acc", "value": 0.6461538461538461, "ci_lo": 0.5700541369620687, "ci_hi": 0.7222282014860139}
+{"type": "metric", "t": 1791625879.8207772, "name": "test.random_attention.h8.bal_acc", "value": 0.6123076923076923, "ci_lo": 0.5438738455896474, "ci_hi": 0.6802915246549601}
+{"type": "metric", "t": 1791625879.8207772, "name": "test.random_attention.h16.bal_acc", "value": 0.6261538461538462, "ci_lo": 0.5569230769230769, "ci_hi": 0.6954250564267046}
+{"type": "metric", "t": 1791625879.8207772, "name": "test.majority.h0.bal_acc", "value": 0.5, "ci_lo": 0.5, "ci_hi": 0.5}
+{"type": "metric", "t": 1791625879.8218849, "name": "test.contrast.attention - mean_pool (h8)", "value": -0.039999999999999813, "ci_lo": -0.11303330115830114, "ci_hi": 0.032928064269679314, "role": "primary"}
+{"type": "metric", "t": 1791625879.8218849, "name": "test.contrast.attention - random_attention (h8)", "value": -0.009230769230769154, "ci_lo": -0.07748366143832694, "ci_hi": 0.05922748579872373, "role": "secondary"}
+{"type": "metric", "t": 1791625879.822967, "name": "test.contrast.attention - majority (h8)", "value": 0.10307692307692318, "ci_lo": 0.027661764705882344, "ci_hi": 0.18102881313815847, "role": "secondary"}
+{"type": "metric", "t": 1791625879.822967, "name": "test.contrast.attention - mean_pool (h16)", "value": -0.05846153846153834, "ci_lo": -0.13434398105738418, "ci_hi": 0.01847339035400311, "role": "sensitivity"}
+{"type": "metric", "t": 1791625879.822967, "name": "test.contrast.attention - random_attention (h16)", "value": -0.038461538461538436, "ci_lo": -0.11506820607641878, "ci_hi": 0.038772266316305384, "role": "sensitivity"}
+{"type": "metric", "t": 1791625879.822967, "name": "test.contrast.attention - majority (h16)", "value": 0.08769230769230774, "ci_lo": 0.005266831845591703, "ci_hi": 0.16898165422885555, "role": "sensitivity"}
