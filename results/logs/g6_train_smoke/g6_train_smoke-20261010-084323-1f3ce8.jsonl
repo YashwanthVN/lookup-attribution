@@ -1,0 +1,6 @@
+{"type": "meta", "run_id": "g6_train_smoke-20261010-084323-1f3ce8", "experiment": "g6_train_smoke", "seed": 42, "config": {"seeds": [0, 1, 2, 3, 4], "hidden": 8, "sensitivity_hidden": 16, "dropout": 0.0, "lr": 0.01, "wd": 0.001, "epochs": 300, "eval_every": 5, "patience": 10, "n_boot": 2000, "smoke": true}, "config_hash": "29c2bdcc73c5", "git_sha": "d8353462b1996ed4360c91d357985d4670c1bd25", "python": "3.11.16", "started": 1791602003.296008}
+{"type": "metric", "t": 1791602003.296008, "name": "majority_dev_balanced_accuracy", "value": 0.5}
+{"type": "metric", "t": 1791602009.1939611, "name": "attention.h8.s0.e20.dev_bal_acc", "value": 0.5871794871794872, "epoch": 20}
+{"type": "metric", "t": 1791602011.5323722, "name": "mean_pool.h8.s0.e20.dev_bal_acc", "value": 0.5564102564102564, "epoch": 15}
+{"type": "metric", "t": 1791602014.0414958, "name": "random_attention.h8.s0.e20.dev_bal_acc", "value": 0.5435897435897435, "epoch": 20}
+{"type": "convergence", "t": 1791602014.0432425, "triggered": true, "n_runs_hit": 2, "epochs": 20}
