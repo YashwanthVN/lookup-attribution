@@ -293,3 +293,9 @@ Rank P2 candidates by attention weight; score with event_metrics() against G3b t
 - G6: pool membership (own vs nbr) is not a model input, but title embeddings together with a company query could let attention rediscover it. Attention mass on own versus nbr items will be reported descriptively and the G10 results read with this in mind.
 - G6: with 130 test events the 95% half-width of a single accuracy near 50% is about 8.6 points, so only fairly large effects are separable from chance or from mean-pool.
 - G6: the frozen-encoder query embeddings are nearly static across event dates (same-company cosine 0.970), so they act mostly as company-identity embeddings; per-date forward-passing guarantees leakage-safety more than it adds time-varying information.
+
+## G6 training clarifications (recorded before any training run)
+- If the pre-registered convergence rule fires, the run with the doubled epoch budget is the FINAL run (the one the one-shot test script evaluates); the first run is reported alongside. This clarifies the rule and does not change it.
+- Random-attention draws its attention weights at evaluation time, with a fixed per-seed RNG (1000 + training seed) so every evaluation is reproducible. Its early-stopping epoch is chosen on noisy dev scores by construction; it is a floor baseline, not a tuned model.
+- Evaluation-only dev diagnostic: mean attention mass on own items versus the own share of items, computed on DEV events only and reported descriptively. Own/nbr membership remains forbidden as a model input.
+- There is ONE a-priori full training run. The script refuses a second one; re-running after seeing dev scores requires a logged Deviation. A one-seed 20-epoch smoke run on dev (logged as g6_train_smoke) validates the wiring first and is not used for any decision.
