@@ -306,3 +306,20 @@ Rank P2 candidates by attention weight; score with event_metrics() against G3b t
 - A resample lacking either class would be NaN and excluded from the percentiles; the count is reported.
 - Per-event test probabilities for every checkpoint are saved (results/tables/g6_test_predictions.csv) so G7 and G10 reuse the same trained models without retraining.
 - Whatever the outcome, results are reported as-is: no retraining, reconfiguration, or seed selection follows the test evaluation.
+
+## G10 definitions (fixed before any G10 code; confirms and pins the registered text)
+- Models: the 5 final hidden-8 attention checkpoints (primary); hidden 16 sensitivity. Metric: balanced accuracy at threshold 0.5, seed-mean, same event-level paired bootstrap as G6.
+- Mean substitution: a masked item's full feature vector (title embedding and standardized hours) is replaced by the mean item vector over TRAIN items (fixed, train-only). The model is re-run on the modified item set, so attention is recomputed.
+- Ranking sources for "top-K": trained attention weight; gradient saliency = L2 norm over feature dimensions of d(logit)/d(item_i) on the unmodified input; random.
+- K=1 primary, K=2 secondary. Fidelity+ keeps the top-K items (others substituted); Fidelity- masks the top-K. For Fidelity- the effective K is min(K, n_items - 1) so at least one item remains; the number of affected events is reported.
+- Random-K: 20 draws per event per seed (fixed RNG), balanced accuracy computed per draw and averaged.
+- Reported: Fidelity+ gap = bal(keep top-K) - bal(keep random-K); Fidelity- gap = bal(mask random-K) - bal(mask top-K). Positive = the ranking is functionally load-bearing. Contrasts: attention vs random, saliency vs random, attention vs saliency, plus descriptive attention-saliency rank agreement.
+- Check 2 (alignment AUC vs judge labels): definition pending inspection of how the G3b P2 candidates were judged.
+
+## G7 clarifications (recorded before any trained-attention ranking is scored)
+- G7 is scored after the G6 test evaluation is recorded. It uses the same trained checkpoints (no retraining) and the existing G3b judged test labels; no new judging.
+- Pool P2 is primary (weights from the P2 forward pass); P1 is secondary (own candidates re-ranked by the same weights). Ties are broken by original item order. Per-event metrics are averaged over the 5 seeds and then bootstrapped over events (2000 resamples, seed 42) with the existing summarize/paired_diff_events.
+- Primary contrasts: attention (hidden 8) minus cross_encoder and minus dense, on P2 nDCG@3. Every other contrast (mrr, hit@1, bm25, recency, random, hidden 16) is secondary or sensitivity.
+- Pooling bias: attention is not part of the judged pool, so some of its top-3 picks were never judged and count as not relevant. This is the same rule applied to every system, but it penalises a system that was not pooled. We therefore also report (a) the judged share of its top-3, (b) a control, random_unpooled (seeded random weights scored identically), and (c) a sensitivity analysis with condensed lists (never-judged candidates dropped, then re-ranked).
+- The existing baselines are recomputed and must reproduce g3b_summary_P1.csv and g3b_summary_P2.csv exactly before any attention number is reported.
+- Descriptive: the own-company share of the attention top-3, versus the existing systems.
