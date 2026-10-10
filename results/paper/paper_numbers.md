@@ -1,6 +1,6 @@
 # Paper reference numbers
 
-Generated 2026-09-25 from commit `66d6d93fd66e` (seed 42). Regenerate with `experiments/paper_snapshot.py`; do not hand-edit.
+Generated 2026-10-10 from commit `5f76c47e3233` (seed 42). Regenerate with `experiments/paper_snapshot.py`; do not hand-edit.
 
 ## G2_events
 
@@ -240,3 +240,73 @@ Generated 2026-09-25 from commit `66d6d93fd66e` (seed 42). Regenerate with `expe
 | bm25 | 0.8077 | 0.7692 | 0.8487 | 130 |
 | recency | 0.5385 | 0.4743 | 0.6000 | 130 |
 | random | 0.5256 | 0.4692 | 0.5821 | 130 |
+
+## G6_pool_summary
+
+| split | considered | eligible | eligible_frac | pos_rate_considered | pos_rate_eligible | ci_lo | ci_hi | dev_pts | exceeds_10pt | exceeds_5pt | majority_class_acc | median_n_own | median_n_nbr | p90_pool | max_pool | frac_no_nbr | n_companies | top5_company_share | pool_rows | unique_urls | url_overlap_with_train |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| train | 5080 | 275 | 0.0541 | 0.7642 | 0.6800 | 0.6227 | 0.7323 | 18.0000 | True | True | 0.6800 | 3.0000 | 5.0000 | 45.0000 | 144 | 0.1055 | 99 | 0.1709 | 4975 | 3856 | nan |
+| dev | 1933 | 104 | 0.0538 | 0.7046 | 0.6250 | 0.5291 | 0.7120 | 12.5000 | True | True | 0.6250 | 3.0000 | 8.0000 | 45.7000 | 126 | 0.0769 | 57 | 0.2692 | 2143 | 1693 | 0.0000 |
+| test | 2091 | 130 | 0.0622 | 0.6652 | 0.5000 | 0.4153 | 0.5847 | 0.0000 | False | False | 0.5000 | 3.0000 | 5.0000 | 27.0000 | 60 | 0.1000 | 74 | 0.2077 | 1649 | 1328 | 0.0000 |
+
+## G6_events_by_quarter
+
+| quarter | dev | test | train |
+| --- | --- | --- | --- |
+| 2023Q1 | 0 | 0 | 4 |
+| 2023Q2 | 0 | 0 | 38 |
+| 2023Q3 | 0 | 0 | 37 |
+| 2023Q4 | 0 | 0 | 37 |
+| 2024Q1 | 0 | 0 | 37 |
+| 2024Q2 | 0 | 0 | 41 |
+| 2024Q3 | 0 | 0 | 32 |
+| 2024Q4 | 0 | 0 | 49 |
+| 2025Q1 | 26 | 0 | 0 |
+| 2025Q2 | 29 | 0 | 0 |
+| 2025Q3 | 26 | 0 | 0 |
+| 2025Q4 | 23 | 0 | 0 |
+| 2026Q1 | 0 | 46 | 0 |
+| 2026Q2 | 0 | 48 | 0 |
+| 2026Q3 | 0 | 36 | 0 |
+
+## G6_dataset_summary
+
+| split | events | items_total | items_median | items_max | item_dim | q_dim | pos_rate |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| train | 275 | 4975 | 10.0000 | 144 | 385 | 32 | 0.6800 |
+| dev | 104 | 2143 | 13.5000 | 126 | 385 | 32 | 0.6250 |
+| test | 130 | 1649 | 9.0000 | 60 | 385 | 32 | 0.5000 |
+
+## G6_train_summary_dev
+
+| epochs_budget | system | hidden | n | dev_bal_mean | dev_bal_min | dev_bal_max | best_epoch_mean | n_hit_budget | dev_pred_pos_rate_mean | dev_own_attention_mass_mean | dev_own_item_share_mean |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 300 | attention | 8 | 5 | 0.5954 | 0.5744 | 0.6128 | 66.0000 | 0 | 0.4423 | 0.5195 | 0.4174 |
+| 300 | attention | 16 | 5 | 0.5903 | 0.5846 | 0.5974 | 41.0000 | 0 | 0.4000 | 0.5140 | 0.4174 |
+| 300 | mean_pool | 8 | 5 | 0.5667 | 0.5564 | 0.5692 | 26.0000 | 0 | 0.3962 | nan | nan |
+| 300 | mean_pool | 16 | 5 | 0.5682 | 0.5538 | 0.5795 | 13.0000 | 0 | 0.3827 | nan | nan |
+| 300 | random_attention | 8 | 5 | 0.5641 | 0.5282 | 0.6026 | 65.0000 | 0 | 0.4135 | nan | nan |
+| 300 | random_attention | 16 | 5 | 0.5754 | 0.5590 | 0.6103 | 27.0000 | 0 | 0.4019 | nan | nan |
+
+## G6_test_results
+
+| system | hidden | n_seeds | bal_acc | ci_lo | ci_hi | seed_min | seed_max | accuracy | tpr | tnr | pred_pos_rate | n_boot | n_boot_nan | own_attention_mass | own_item_share |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| attention | 8 | 5 | 0.6031 | 0.5277 | 0.6810 | 0.5846 | 0.6308 | 0.6031 | 0.6246 | 0.5815 | 0.5215 | 2000 | 0 | 0.5608 | 0.4923 |
+| attention | 16 | 5 | 0.5877 | 0.5053 | 0.6690 | 0.5769 | 0.6000 | 0.5877 | 0.5662 | 0.6092 | 0.4785 | 2000 | 0 | 0.5611 | 0.4923 |
+| mean_pool | 8 | 5 | 0.6431 | 0.5629 | 0.7210 | 0.6308 | 0.6538 | 0.6431 | 0.7231 | 0.5631 | 0.5800 | 2000 | 0 | nan | nan |
+| mean_pool | 16 | 5 | 0.6462 | 0.5701 | 0.7222 | 0.6308 | 0.6769 | 0.6462 | 0.7015 | 0.5908 | 0.5554 | 2000 | 0 | nan | nan |
+| random_attention | 8 | 5 | 0.6123 | 0.5439 | 0.6803 | 0.5769 | 0.6385 | 0.6123 | 0.7015 | 0.5231 | 0.5892 | 2000 | 0 | nan | nan |
+| random_attention | 16 | 5 | 0.6262 | 0.5569 | 0.6954 | 0.5923 | 0.6769 | 0.6262 | 0.6738 | 0.5785 | 0.5477 | 2000 | 0 | nan | nan |
+| majority | 0 | 1 | 0.5000 | 0.5000 | 0.5000 | 0.5000 | 0.5000 | 0.5000 | 1.0000 | 0.0000 | 1.0000 | 2000 | 0 | nan | nan |
+
+## G6_test_contrasts
+
+| contrast | role | diff | ci_lo | ci_hi | frac_boot_gt0 | frac_boot_eq0 | n_boot |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| attention - mean_pool (h8) | primary | -0.0400 | -0.1130 | 0.0329 | 0.1495 | 0.0010 | 2000 |
+| attention - random_attention (h8) | secondary | -0.0092 | -0.0775 | 0.0592 | 0.3910 | 0.0015 | 2000 |
+| attention - majority (h8) | secondary | 0.1031 | 0.0277 | 0.1810 | 0.9955 | 0.0000 | 2000 |
+| attention - mean_pool (h16) | sensitivity | -0.0585 | -0.1343 | 0.0185 | 0.0685 | 0.0000 | 2000 |
+| attention - random_attention (h16) | sensitivity | -0.0385 | -0.1151 | 0.0388 | 0.1505 | 0.0010 | 2000 |
+| attention - majority (h16) | sensitivity | 0.0877 | 0.0053 | 0.1690 | 0.9820 | 0.0005 | 2000 |
