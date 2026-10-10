@@ -1,0 +1,33 @@
+{"type": "meta", "run_id": "g6_train-20261010-084434-31bc5a", "experiment": "g6_train", "seed": 42, "config": {"seeds": [0, 1, 2, 3, 4], "hidden": 8, "sensitivity_hidden": 16, "dropout": 0.0, "lr": 0.01, "wd": 0.001, "epochs": 300, "eval_every": 5, "patience": 10, "n_boot": 2000, "smoke": false}, "config_hash": "69df9b8f7c19", "git_sha": "02f49a0f460be8c544fcc528dce2b23ef16f5feb", "python": "3.11.16", "started": 1791602074.1788454}
+{"type": "metric", "t": 1791602074.1788454, "name": "majority_dev_balanced_accuracy", "value": 0.5}
+{"type": "metric", "t": 1791602097.3586838, "name": "attention.h8.s0.e300.dev_bal_acc", "value": 0.6051282051282052, "epoch": 60}
+{"type": "metric", "t": 1791602119.8121533, "name": "attention.h8.s1.e300.dev_bal_acc", "value": 0.5923076923076923, "epoch": 65}
+{"type": "metric", "t": 1791602140.584065, "name": "attention.h8.s2.e300.dev_bal_acc", "value": 0.6128205128205129, "epoch": 55}
+{"type": "metric", "t": 1791602164.6275423, "name": "attention.h8.s3.e300.dev_bal_acc", "value": 0.5923076923076923, "epoch": 70}
+{"type": "metric", "t": 1791602190.7190583, "name": "attention.h8.s4.e300.dev_bal_acc", "value": 0.5743589743589743, "epoch": 80}
+{"type": "metric", "t": 1791602199.42184, "name": "mean_pool.h8.s0.e300.dev_bal_acc", "value": 0.5564102564102564, "epoch": 15}
+{"type": "metric", "t": 1791602209.774995, "name": "mean_pool.h8.s1.e300.dev_bal_acc", "value": 0.5692307692307692, "epoch": 45}
+{"type": "metric", "t": 1791602217.9828026, "name": "mean_pool.h8.s2.e300.dev_bal_acc", "value": 0.5692307692307692, "epoch": 25}
+{"type": "metric", "t": 1791602226.7111466, "name": "mean_pool.h8.s3.e300.dev_bal_acc", "value": 0.5692307692307692, "epoch": 25}
+{"type": "metric", "t": 1791602234.2030766, "name": "mean_pool.h8.s4.e300.dev_bal_acc", "value": 0.5692307692307692, "epoch": 20}
+{"type": "metric", "t": 1791602254.7462354, "name": "random_attention.h8.s0.e300.dev_bal_acc", "value": 0.5692307692307692, "epoch": 100}
+{"type": "metric", "t": 1791602264.6607704, "name": "random_attention.h8.s1.e300.dev_bal_acc", "value": 0.5282051282051282, "epoch": 25}
+{"type": "metric", "t": 1791602284.387994, "name": "random_attention.h8.s2.e300.dev_bal_acc", "value": 0.558974358974359, "epoch": 100}
+{"type": "metric", "t": 1791602299.6591902, "name": "random_attention.h8.s3.e300.dev_bal_acc", "value": 0.6025641025641026, "epoch": 70}
+{"type": "metric", "t": 1791602309.9290986, "name": "random_attention.h8.s4.e300.dev_bal_acc", "value": 0.5615384615384615, "epoch": 30}
+{"type": "metric", "t": 1791602332.7630386, "name": "attention.h16.s0.e300.dev_bal_acc", "value": 0.5897435897435898, "epoch": 45}
+{"type": "metric", "t": 1791602353.6128204, "name": "attention.h16.s1.e300.dev_bal_acc", "value": 0.5897435897435898, "epoch": 40}
+{"type": "metric", "t": 1791602374.2316103, "name": "attention.h16.s2.e300.dev_bal_acc", "value": 0.5846153846153846, "epoch": 40}
+{"type": "metric", "t": 1791602395.0331388, "name": "attention.h16.s3.e300.dev_bal_acc", "value": 0.5897435897435898, "epoch": 40}
+{"type": "metric", "t": 1791602415.8234973, "name": "attention.h16.s4.e300.dev_bal_acc", "value": 0.5974358974358974, "epoch": 40}
+{"type": "metric", "t": 1791602423.5861273, "name": "mean_pool.h16.s0.e300.dev_bal_acc", "value": 0.5538461538461539, "epoch": 15}
+{"type": "metric", "t": 1791602431.1479743, "name": "mean_pool.h16.s1.e300.dev_bal_acc", "value": 0.5692307692307692, "epoch": 15}
+{"type": "metric", "t": 1791602437.687483, "name": "mean_pool.h16.s2.e300.dev_bal_acc", "value": 0.5794871794871795, "epoch": 5}
+{"type": "metric", "t": 1791602445.2037227, "name": "mean_pool.h16.s3.e300.dev_bal_acc", "value": 0.5692307692307692, "epoch": 15}
+{"type": "metric", "t": 1791602452.9227262, "name": "mean_pool.h16.s4.e300.dev_bal_acc", "value": 0.5692307692307692, "epoch": 15}
+{"type": "metric", "t": 1791602461.6368868, "name": "random_attention.h16.s0.e300.dev_bal_acc", "value": 0.558974358974359, "epoch": 20}
+{"type": "metric", "t": 1791602469.4737475, "name": "random_attention.h16.s1.e300.dev_bal_acc", "value": 0.5666666666666667, "epoch": 10}
+{"type": "metric", "t": 1791602476.8332303, "name": "random_attention.h16.s2.e300.dev_bal_acc", "value": 0.5769230769230769, "epoch": 10}
+{"type": "metric", "t": 1791602493.3394132, "name": "random_attention.h16.s3.e300.dev_bal_acc", "value": 0.6102564102564103, "epoch": 85}
+{"type": "metric", "t": 1791602500.9120843, "name": "random_attention.h16.s4.e300.dev_bal_acc", "value": 0.5641025641025641, "epoch": 10}
+{"type": "convergence", "t": 1791602500.9150844, "triggered": false, "n_runs_hit": 0, "epochs": 300}
