@@ -67,3 +67,15 @@ g6:
   cluster_thresh: 30
   decision_min_train_events: 150
   balance_tol_pts: 10
+
+g6_train:               # fixed before any G6 training run -- see PROTOCOL.md "G6 training configuration"
+  seeds: [0, 1, 2, 3, 4]
+  hidden: 8               # primary width
+  sensitivity_hidden: 16   # pre-declared sensitivity analysis only; never used for selection
+  dropout: 0.0
+  lr: 0.01
+  wd: 0.001
+  epochs: 300
+  eval_every: 5
+  patience: 10             # in evaluations (x eval_every epochs)
+  n_boot: 2000

@@ -206,6 +206,29 @@ Rank P2 candidates by attention weight; score with event_metrics() against G3b t
   mean-substituted ablations at K=1 and K=2 vs. random masking and gradient saliency.
 - Check 2 (Alignment): AUC of attention weight predicting binary judge relevance.
 
+## G6 pool build: results and decisions (recorded after the run, before any model code)
+- Source: results/logs/g6_pools/g6_pools-20260929-130223-9b6c20.jsonl and results/tables/g6_pool_summary.csv. Frozen window h72; the dev/test pools reproduced the frozen G3b pools exactly (reproduction gate passed).
+- Eligible events: train 275, dev 104, test 130 (test = the same 130 events judged in G3b).
+- Size rule (train-eligible < 150): NOT triggered.
+- Balance rule: TRIGGERED. Positive rate among eligible events: train 0.680 (18.0 pts from 50/50), dev 0.625 (12.5 pts), test 0.500. Read as absolute percentage points; under the relative reading (5 pts) it also triggers, so both readings agree. Class-weighted BCE; balanced accuracy primary (extension to all splits is recorded under Deviations).
+- Selection check: the share of considered events that are eligible is 0.078 for negative-sign and 0.048 for positive-sign events.
+- Headline overlap between the train pools and the dev/test pools: 0.000.
+
+## G6 dataset assembly: results (recorded after the run, before any training)
+- Source: results/logs/g6_dataset/g6_dataset-20261007-100655-b5d7c9.jsonl and results/tables/g6_dataset_summary.csv; code in experiments/g6_dataset.py and src/lookup/models/narrative_data.py (commit 0458693, tag g6-dataset).
+- Gates passed on real data: (1) the checkpoint sha256 matches the one logged by the verified g5b run; (2) the checkpoint, forwarded on its own snapshot, reproduces the logged G5 dev nDCG@10; (3) all 8,767 pool rows map to a cached MiniLM embedding of the identical title; (4) counts, labels, own/nbr bookkeeping, absence of post-open headlines, and train-only normalization all check out.
+- 509 events (275/104/130). Items = [384-d title embedding ; standardized hours_before_open] (385-d); q = 32-d. The hours normalization is fit on train rows only (mean 36.937 h, std 21.156 h). own/nbr membership, tone and domain are not model inputs.
+- Frozen-encoder queries: 341 snapshots (one per unique event date). Mean cosine between one company's query embeddings at different event dates is 0.970, versus 0.029 between different companies: the structural query is nearly static over time.
+
+## G6 training configuration (fixed before any training run; the commit introducing this section together with the `g6_train` block in configs/base.yaml is the lock)
+- Policy: ONE a-priori configuration; no hyperparameter search, no tuning on dev or test. The values were chosen before any model was trained on this data. The attention model and both baselines (mean-pool, random-attention) use identical values, so contrasts isolate the scoring mechanism.
+- Values (configs/base.yaml, `g6_train`): seeds 0, 1, 2, 3, 4; hidden 8; dropout 0.0; Adam lr 0.01, weight decay 0.001; max epochs 300; evaluation every 5 epochs; patience 10 evaluations; 2000 bootstrap resamples.
+- Width: the primary hidden width is 8 (about 6.4k trainable parameters in the attention model and about 3.1k in each baseline head), chosen because N_train = 275. hidden = 16 (about 12.9k / 6.2k parameters) is a pre-declared sensitivity analysis, reported alongside and never used for selection. No dropout: attention-weight dropout exists only in the attention model and would confound its contrast with the baselines.
+- Training: Adam, full-batch, class-weighted BCE (pos_weight = n_negative / n_positive on the train events), early stopping on DEV balanced accuracy (threshold 0.5 on the sigmoid), the earliest best epoch kept. Dev scores of the selected epoch are optimistic by construction and are labeled as such.
+- Convergence rule (pre-declared): if any model/seed has its best epoch at the maximum epoch (not converged), ALL models and seeds are re-run once with the maximum epoch doubled; both runs are reported and nothing else changes.
+- Statistics: per system, the seed-mean TEST balanced accuracy, with a 95% percentile-bootstrap CI over TEST events. Each resample draws events once, applies the same draw to every seed's predictions, and averages over seeds. Paired contrasts (primary: attention minus mean-pool; secondary: versus random-attention and versus majority-class) use the SAME resamples. Seed-to-seed spread is reported separately. The majority-class baseline predicts the train majority class (positive), so its balanced accuracy is exactly 0.5.
+- Test discipline: the training script reads only train and dev records and saves best-dev-epoch weights; TEST is evaluated by a separate script, once, after those weights are saved. No configuration change after that point.
+
 ## Deviations
 - G3b-0 rule v1 FAILED its pre-registered decision rule: population-weighted kept precision 0.256 (< 0.80); kept, all 15/60 (95% CI 0.16-0.37); true links retained 65%. Cause: body-level GKG org matches vs. headline-only retrieval, plus global-namesake aliases. Revising ONCE to v2 (title-mention linking). If v2 fails, no further rule tweaks: change method instead of tuning on audit labels.
 - news-gap detector (29-day median) missed the June 2025 outage; replaced with 181-day baseline, threshold 0.1. Events on gap days are excluded from news-based evaluation.
@@ -220,9 +243,10 @@ Rank P2 candidates by attention weight; score with event_metrics() against G3b t
 - G6 balance rule extended beyond its literal text: dev also exceeds the +/-10pt threshold (12.5pts, not just
   train's 18.0pts). Decision: balanced accuracy / class-weighted BCE applied consistently across ALL splits
   (train loss weighting, dev model-selection metric, test primary metric), not just gated on train.
-- G6 pool-size distribution is heavily right-skewed (median pool ~8-11, p90 27-46, max 144). Decision: no
+- G6 pool-size distribution is heavily right-skewed (median pool 9-13.5 events per split, p90 27-46, max 144; an earlier draft of this entry said ~8-11 before the dataset table existed -- figures from results/tables/g6_dataset_summary.csv and g6_pool_summary.csv). Decision: no
   artificial cap on the P2 pool; attention runs over the full own+nbr set per event; training loop is
   per-event/unbatched (N=275 train events makes padding/batching unnecessary complexity).
+- PROTOCOL.md contains two blocks titled "G6 + G10 pre-registration"; both were committed together in b7f21d3 before any model code. The FULL version governs. The condensed copy's "deviation > 10% from 50/50" is read as 10 percentage points, as in the full version and the balance-rule entry above. Both blocks are left unedited.
 
 ## G4 design (fixed before building)
 - Snapshot(t) contains only information available before day t's market open (09:15 IST = 03:45 UTC): price features from closes strictly before t; correlation edges refreshed monthly from returns strictly before the refresh date; news timestamped in (open_t - 7d, open_t].
@@ -257,10 +281,15 @@ Rank P2 candidates by attention weight; score with event_metrics() against G3b t
   (bm25/cross_encoder vs recency: CIs clear of zero on all 3 metrics). P1 numbers should be reported with
   this ceiling effect stated explicitly, not as evidence of ranker quality.
 
-- the P1-vs-P2 n_pos interpretation caveat above (that pool coverage assumption only holds for P1), and the P2 composition finding once you have real numbers.
+- The P1 saturation caveat above (many relevant items per event because pool coverage is high) applies to P1 only. P2 adds same-industry neighbor distractors and is not saturated, so P2 is the informative retrieval benchmark; see the g3b_p2 composition tables in results/tables/.
 - G3b_p2_top3_composition pools 3 picks/event as if independent (descriptive only); a formal CI would bootstrap over events, consistent with every other reported metric.
 - The raw |z|>=2.5 event population is skewed positive (pos_rate 0.76/0.71/0.67 across train/dev/test, before
   any news-coverage filtering); cause not investigated. News coverage itself correlates with return direction
   (negative-return events are ~1.6x more likely to have enough own-company coverage to be eligible), which
   pulls the eligible/covered subset back toward balance by test (0.500). This selection effect means the
   eligible set is not a random sample of all events -- it's the subset of events well-covered enough to explain.
+- The G5 encoder was fit on the 2025-01-01 snapshot, but it is applied to snapshots from 2023 onward. For 2023–24 train events its weights were fit on later data. The G5 training signal was industry labels, not returns, so this shouldn't leak event outcomes. Dev and test events are unaffected.
+- The g6_pools run log records -dirty, because the code was committed after the run. That code is in 9535aab unchanged.
+- G6: pool membership (own vs nbr) is not a model input, but title embeddings together with a company query could let attention rediscover it. Attention mass on own versus nbr items will be reported descriptively and the G10 results read with this in mind.
+- G6: with 130 test events the 95% half-width of a single accuracy near 50% is about 8.6 points, so only fairly large effects are separable from chance or from mean-pool.
+- G6: the frozen-encoder query embeddings are nearly static across event dates (same-company cosine 0.970), so they act mostly as company-identity embeddings; per-date forward-passing guarantees leakage-safety more than it adds time-varying information.
