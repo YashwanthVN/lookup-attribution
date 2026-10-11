@@ -335,3 +335,12 @@ Rank P2 candidates by attention weight; score with event_metrics() against G3b t
 
 ## G7 results note (recorded after the run)
 - Attention-ranked retrieval is far below cross_encoder and dense on P2 nDCG@3 (primary contrasts, CIs well below zero). Against the random_unpooled control it is indistinguishable under the primary scoring and worse under the condensed sensitivity; the two conventions bias in opposite directions because attention's top-3 is judged far more often (0.92) than random's (0.72). The defensible reading is no evidence of better-than-random relevance ranking.
+
+## G6 test and G10 results note (recorded after the runs; numbers in results/tables/g6_test_*.csv and g10_*.csv)
+- G6 (one-shot test, 130 events): the primary contrast, attention minus mean-pool at hidden 8, is -0.040 [-0.113, +0.033]: the pre-registered hypothesis that learned attention adds value over uniform pooling is NOT supported. All trained variants beat majority class (attention minus majority +0.103 [+0.028, +0.181]); mean-pool, random-attention and learned attention are statistically tied.
+- G10: the pre-registered attribution-validity claims are NOT supported. Check 1: all attention-vs-random fidelity gaps have CIs that include zero. Check 2: pooled AUC against the judge is about 0.50 versus 0.86 to 0.95 for the content-based systems. Reported as a null result.
+
+## Known limitations (G6 / G10 additions)
+- Check 1 has low sensitivity because the trained model is only about 0.60 balanced accuracy; single-item masking barely changes its predictions.
+- Attention and input-gradient saliency rankings agree closely (Spearman about 0.98). This is partly mechanical: the gradient of the logit w.r.t. item i contains a direct term w_i * J with J shared across items, so the two are not independent attributions.
+- Dev-selected fidelity gaps (positive on dev) did not replicate on test.
