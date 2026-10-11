@@ -86,3 +86,4 @@ g8:
   k: 3
   dev_events: 15
   seed: 8
+  judge_batch: 5

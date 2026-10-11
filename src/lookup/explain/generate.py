@@ -4,14 +4,14 @@ import json
 import re
 import time
 
-from lookup.explain.prompt import MAX_SENTENCES, Explanation
+from lookup.explain.prompt import MAX_SENTENCES, Explanation, ForcedExplanation
 from lookup.judge.client import is_rate_limit, next_sleep
 
 _FENCE = re.compile(r"^```(?:json)?\s*|\s*```$", re.MULTILINE)
 _last_call_t = [0.0]
 
 
-def parse_explanation(text, n_evidence: int) -> dict:
+def parse_explanation(text, n_evidence: int, forced: bool = False) -> dict:
     """-> {ok, abstain, sentences:[{text, cites, n_invalid_cites}], error}. Cites must be evidence numbers 1..n_evidence (duplicates
     removed, out-of-range ones dropped and COUNTED -- an invalid citation is a measurable defect, not a parse failure). Failures:
     unparseable JSON, abstain together with sentences, no sentences without abstaining, more than MAX_SENTENCES, empty text."""
@@ -30,7 +30,11 @@ def parse_explanation(text, n_evidence: int) -> dict:
         except json.JSONDecodeError:
             return bad("not_json")
     try:
-        exp = Explanation.model_validate(obj)
+        if forced:                                         # no abstain field exists in this condition
+            f = ForcedExplanation.model_validate({"sentences": obj.get("sentences") if isinstance(obj, dict) else None})
+            exp = Explanation(abstain=False, sentences=f.sentences)
+        else:
+            exp = Explanation.model_validate(obj)
     except Exception as e:  # noqa: BLE001
         return bad(f"schema: {str(e)[:120]}")
     if exp.abstain and exp.sentences:
@@ -48,18 +52,18 @@ def parse_explanation(text, n_evidence: int) -> dict:
     return {"ok": True, "abstain": bool(exp.abstain), "sentences": sents, "error": None}
 
 
-def _config():
+def _config(forced: bool = False):
     from google.genai import types
     return types.GenerateContentConfig(
         temperature=0,
         response_mime_type="application/json",
-        response_schema=Explanation,
+        response_schema=ForcedExplanation if forced else Explanation,
         automatic_function_calling=types.AutomaticFunctionCallingConfig(disable=True),
     )
 
 
 def generate_explanation(client, model: str, prompt: str, n_evidence: int, retries: int = 5, sleep_s: float = 2.0,
-                         rate_limit_base_s: float = 5.0, min_interval_s: float = 0.0) -> dict:
+                         rate_limit_base_s: float = 5.0, min_interval_s: float = 0.0, forced: bool = False) -> dict:
     """-> {ok, abstain, sentences, raw, attempts, error}."""
     last_err, raw, parsed, attempt = None, None, None, 0
     for attempt in range(retries):
@@ -69,9 +73,9 @@ def generate_explanation(client, model: str, prompt: str, n_evidence: int, retri
                 time.sleep(wait)
         try:
             _last_call_t[0] = time.monotonic()
-            resp = client.models.generate_content(model=model, contents=prompt, config=_config())
+            resp = client.models.generate_content(model=model, contents=prompt, config=_config(forced))
             raw = getattr(resp, "text", None)
-            parsed = parse_explanation(raw, n_evidence)
+            parsed = parse_explanation(raw, n_evidence, forced)
             if parsed["ok"]:
                 break
             last_err = f"invalid_response: {parsed['error']}"

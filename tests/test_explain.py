@@ -176,3 +176,36 @@ def test_events_table_validations():
         events_table(g6.assign(ar=[4.0, -6.0]), {"A": "Acme", "B": "Beta"})        # looks like percent
     with pytest.raises(ValueError):
         events_table(g6.assign(ar=[0.0, -0.06]), {"A": "Acme", "B": "Beta"})
+
+
+# ---------------- ungrounded_forced ----------------
+def test_forced_prompt_has_no_abstain_option_and_same_header():
+    f, u, g = (build_prompt("Acme Ltd", "2026-03-04", 0.0371, None, forced=True), build_prompt("Acme Ltd", "2026-03-04", 0.0371, None),
+               build_prompt("Acme Ltd", "2026-03-04", 0.0371, EV))
+    assert "You MUST give your best explanation" in f and "abstain" not in f.lower() and 'Return JSON: {"sentences"' in f
+    head = lambda s: s.split("Task:")[0]
+    assert head(f) == head(u) == head(g)
+    assert "abstain" in u.lower()                                                  # the abstaining variant is unchanged
+    with pytest.raises(ValueError):
+        build_prompt("A", "2026-01-01", 0.03, EV, forced=True)                     # forced is only for the ungrounded condition
+
+
+def test_forced_parse_ignores_abstain_and_requires_sentences():
+    ok = parse_explanation(json.dumps({"sentences": [{"text": "Acme won a contract.", "cites": []}]}), 0, forced=True)
+    assert ok["ok"] and ok["abstain"] is False and ok["sentences"][0]["text"].startswith("Acme")
+    assert parse_explanation(json.dumps({"abstain": True, "sentences": [{"text": "x", "cites": []}]}), 0, forced=True)["ok"]   # stray key ignored
+    for bad in (json.dumps({"sentences": []}), json.dumps({"abstain": True}), json.dumps({"sentences": [{"text": "a", "cites": []}] * 4})):
+        assert not parse_explanation(bad, 0, forced=True)["ok"]
+
+
+def test_forced_generation_passes_forced_schema(sleeps):
+    c = FakeClient([json.dumps({"sentences": [{"text": "x claim", "cites": []}]})])
+    r = generate_explanation(c, "m", "p", 0, forced=True)
+    assert r["ok"] and r["abstain"] is False
+
+
+def test_prompt_hash_changes_with_forced_template(monkeypatch):
+    import lookup.explain.prompt as pr
+    h = pr.prompt_hash()
+    monkeypatch.setattr(pr, "FORCED_RULES", pr.FORCED_RULES + " x")
+    assert pr.prompt_hash() != h
