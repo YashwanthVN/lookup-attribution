@@ -79,3 +79,10 @@ g6_train:               # fixed before any G6 training run -- see PROTOCOL.md "G
   eval_every: 5
   patience: 10             # in evaluations (x eval_every epochs)
   n_boot: 2000
+
+g8:
+  gen_model: "gemini-3.1-flash-lite"
+  judge_model: "gemini-2.5-flash"
+  k: 3
+  dev_events: 15
+  seed: 8
