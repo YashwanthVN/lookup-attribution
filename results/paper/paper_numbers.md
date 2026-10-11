@@ -1,6 +1,6 @@
 # Paper reference numbers
 
-Generated 2026-10-10 from commit `5f76c47e3233` (seed 42). Regenerate with `experiments/paper_snapshot.py`; do not hand-edit.
+Generated 2026-10-11 from commit `aca25da24ba6` (seed 42). Regenerate with `experiments/paper_snapshot.py`; do not hand-edit.
 
 ## G2_events
 
@@ -310,3 +310,302 @@ Generated 2026-10-10 from commit `5f76c47e3233` (seed 42). Regenerate with `expe
 | attention - mean_pool (h16) | sensitivity | -0.0585 | -0.1343 | 0.0185 | 0.0685 | 0.0000 | 2000 |
 | attention - random_attention (h16) | sensitivity | -0.0385 | -0.1151 | 0.0388 | 0.1505 | 0.0010 | 2000 |
 | attention - majority (h16) | sensitivity | 0.0877 | 0.0053 | 0.1690 | 0.9820 | 0.0005 | 2000 |
+
+## G7_retrieval_test_P1
+
+| system | metric | mean | lo | hi | n_events |
+| --- | --- | --- | --- | --- | --- |
+| bm25 | ndcg@3 | 0.9535 | 0.9212 | 0.9793 | 130 |
+| bm25 | mrr | 0.9462 | 0.9115 | 0.9769 | 130 |
+| bm25 | hit@1 | 0.9154 | 0.8692 | 0.9615 | 130 |
+| cross_encoder | ndcg@3 | 0.9670 | 0.9381 | 0.9901 | 130 |
+| cross_encoder | mrr | 0.9615 | 0.9308 | 0.9885 | 130 |
+| cross_encoder | hit@1 | 0.9462 | 0.9077 | 0.9846 | 130 |
+| dense | ndcg@3 | 0.9546 | 0.9204 | 0.9840 | 130 |
+| dense | mrr | 0.9500 | 0.9154 | 0.9808 | 130 |
+| dense | hit@1 | 0.9308 | 0.8846 | 0.9692 | 130 |
+| random | ndcg@3 | 0.9363 | 0.8998 | 0.9661 | 130 |
+| random | mrr | 0.9295 | 0.8885 | 0.9628 | 130 |
+| random | hit@1 | 0.8923 | 0.8308 | 0.9385 | 130 |
+| recency | ndcg@3 | 0.8942 | 0.8539 | 0.9305 | 130 |
+| recency | mrr | 0.8641 | 0.8179 | 0.9051 | 130 |
+| recency | hit@1 | 0.7769 | 0.7077 | 0.8387 | 130 |
+| attention_h16 | ndcg@3 | 0.8825 | 0.8425 | 0.9205 | 130 |
+| attention_h16 | mrr | 0.8500 | 0.8026 | 0.8946 | 130 |
+| attention_h16 | hit@1 | 0.7538 | 0.6800 | 0.8262 | 130 |
+| attention_h8 | ndcg@3 | 0.8778 | 0.8388 | 0.9171 | 130 |
+| attention_h8 | mrr | 0.8446 | 0.7949 | 0.8910 | 130 |
+| attention_h8 | hit@1 | 0.7477 | 0.6723 | 0.8154 | 130 |
+| random_unpooled | ndcg@3 | 0.8910 | 0.8531 | 0.9269 | 130 |
+| random_unpooled | mrr | 0.8721 | 0.8303 | 0.9092 | 130 |
+| random_unpooled | hit@1 | 0.8046 | 0.7508 | 0.8569 | 130 |
+
+## G7_paired_diffs_P1
+
+| pool | A | B | metric | diff | lo | hi | role |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| P1 | attention_h8 | cross_encoder | ndcg@3 | -0.0892 | -0.1238 | -0.0576 | primary |
+| P1 | attention_h8 | cross_encoder | mrr | -0.1169 | -0.1597 | -0.0767 | secondary |
+| P1 | attention_h8 | cross_encoder | hit@1 | -0.1985 | -0.2723 | -0.1308 | secondary |
+| P1 | attention_h8 | dense | ndcg@3 | -0.0768 | -0.1107 | -0.0458 | primary |
+| P1 | attention_h8 | dense | mrr | -0.1054 | -0.1485 | -0.0654 | secondary |
+| P1 | attention_h8 | dense | hit@1 | -0.1831 | -0.2554 | -0.1154 | secondary |
+| P1 | attention_h8 | bm25 | ndcg@3 | -0.0757 | -0.1089 | -0.0441 | secondary |
+| P1 | attention_h8 | bm25 | mrr | -0.1015 | -0.1428 | -0.0600 | secondary |
+| P1 | attention_h8 | bm25 | hit@1 | -0.1677 | -0.2369 | -0.1000 | secondary |
+| P1 | attention_h8 | recency | ndcg@3 | -0.0164 | -0.0299 | -0.0054 | secondary |
+| P1 | attention_h8 | recency | mrr | -0.0195 | -0.0367 | -0.0046 | secondary |
+| P1 | attention_h8 | recency | hit@1 | -0.0292 | -0.0585 | -0.0031 | secondary |
+| P1 | attention_h8 | random | ndcg@3 | -0.0585 | -0.0900 | -0.0316 | secondary |
+| P1 | attention_h8 | random | mrr | -0.0849 | -0.1272 | -0.0469 | secondary |
+| P1 | attention_h8 | random | hit@1 | -0.1446 | -0.2139 | -0.0800 | secondary |
+| P1 | attention_h8 | random_unpooled | ndcg@3 | -0.0132 | -0.0402 | 0.0165 | secondary |
+| P1 | attention_h8 | random_unpooled | mrr | -0.0274 | -0.0621 | 0.0085 | secondary |
+| P1 | attention_h8 | random_unpooled | hit@1 | -0.0569 | -0.1154 | -0.0015 | secondary |
+| P1 | attention_h16 | cross_encoder | ndcg@3 | -0.0845 | -0.1181 | -0.0539 | sensitivity |
+| P1 | attention_h16 | cross_encoder | mrr | -0.1115 | -0.1546 | -0.0708 | sensitivity |
+| P1 | attention_h16 | cross_encoder | hit@1 | -0.1923 | -0.2692 | -0.1231 | sensitivity |
+| P1 | attention_h16 | dense | ndcg@3 | -0.0721 | -0.1067 | -0.0403 | sensitivity |
+| P1 | attention_h16 | dense | mrr | -0.1000 | -0.1441 | -0.0595 | sensitivity |
+| P1 | attention_h16 | dense | hit@1 | -0.1769 | -0.2493 | -0.1092 | sensitivity |
+| P1 | attention_h16 | bm25 | ndcg@3 | -0.0710 | -0.1030 | -0.0408 | sensitivity |
+| P1 | attention_h16 | bm25 | mrr | -0.0962 | -0.1390 | -0.0559 | sensitivity |
+| P1 | attention_h16 | bm25 | hit@1 | -0.1615 | -0.2354 | -0.0908 | sensitivity |
+| P1 | attention_h16 | recency | ndcg@3 | -0.0117 | -0.0264 | 0.0009 | sensitivity |
+| P1 | attention_h16 | recency | mrr | -0.0141 | -0.0339 | 0.0041 | sensitivity |
+| P1 | attention_h16 | recency | hit@1 | -0.0231 | -0.0600 | 0.0092 | sensitivity |
+| P1 | attention_h16 | random | ndcg@3 | -0.0539 | -0.0830 | -0.0284 | sensitivity |
+| P1 | attention_h16 | random | mrr | -0.0795 | -0.1213 | -0.0420 | sensitivity |
+| P1 | attention_h16 | random | hit@1 | -0.1385 | -0.2092 | -0.0723 | sensitivity |
+| P1 | attention_h16 | random_unpooled | ndcg@3 | -0.0085 | -0.0374 | 0.0212 | sensitivity |
+| P1 | attention_h16 | random_unpooled | mrr | -0.0221 | -0.0579 | 0.0131 | sensitivity |
+| P1 | attention_h16 | random_unpooled | hit@1 | -0.0508 | -0.1092 | 0.0077 | sensitivity |
+
+## G7_retrieval_test_P2
+
+| system | metric | mean | lo | hi | n_events |
+| --- | --- | --- | --- | --- | --- |
+| bm25 | ndcg@3 | 0.8891 | 0.8407 | 0.9304 | 130 |
+| bm25 | mrr | 0.8718 | 0.8205 | 0.9192 | 130 |
+| bm25 | hit@1 | 0.8154 | 0.7462 | 0.8769 | 130 |
+| cross_encoder | ndcg@3 | 0.9664 | 0.9367 | 0.9899 | 130 |
+| cross_encoder | mrr | 0.9615 | 0.9308 | 0.9885 | 130 |
+| cross_encoder | hit@1 | 0.9462 | 0.9077 | 0.9846 | 130 |
+| dense | ndcg@3 | 0.9519 | 0.9172 | 0.9818 | 130 |
+| dense | mrr | 0.9487 | 0.9128 | 0.9770 | 130 |
+| dense | hit@1 | 0.9308 | 0.8846 | 0.9692 | 130 |
+| random | ndcg@3 | 0.6503 | 0.5828 | 0.7124 | 130 |
+| random | mrr | 0.6077 | 0.5346 | 0.6731 | 130 |
+| random | hit@1 | 0.4615 | 0.3769 | 0.5538 | 130 |
+| recency | ndcg@3 | 0.5867 | 0.5135 | 0.6545 | 130 |
+| recency | mrr | 0.5487 | 0.4807 | 0.6231 | 130 |
+| recency | hit@1 | 0.4308 | 0.3462 | 0.5154 | 130 |
+| attention_h16 | ndcg@3 | 0.5990 | 0.5343 | 0.6659 | 130 |
+| attention_h16 | mrr | 0.5510 | 0.4836 | 0.6213 | 130 |
+| attention_h16 | hit@1 | 0.4138 | 0.3308 | 0.4938 | 130 |
+| attention_h8 | ndcg@3 | 0.5952 | 0.5288 | 0.6608 | 130 |
+| attention_h8 | mrr | 0.5492 | 0.4774 | 0.6141 | 130 |
+| attention_h8 | hit@1 | 0.4138 | 0.3369 | 0.5000 | 130 |
+| random_unpooled | ndcg@3 | 0.5775 | 0.5280 | 0.6279 | 130 |
+| random_unpooled | mrr | 0.5259 | 0.4782 | 0.5726 | 130 |
+| random_unpooled | hit@1 | 0.3754 | 0.3246 | 0.4308 | 130 |
+
+## G7_paired_diffs_P2
+
+| pool | A | B | metric | diff | lo | hi | role |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| P2 | attention_h8 | cross_encoder | ndcg@3 | -0.3712 | -0.4341 | -0.3046 | primary |
+| P2 | attention_h8 | cross_encoder | mrr | -0.4123 | -0.4787 | -0.3413 | secondary |
+| P2 | attention_h8 | cross_encoder | hit@1 | -0.5323 | -0.6185 | -0.4431 | secondary |
+| P2 | attention_h8 | dense | ndcg@3 | -0.3567 | -0.4209 | -0.2917 | primary |
+| P2 | attention_h8 | dense | mrr | -0.3995 | -0.4677 | -0.3302 | secondary |
+| P2 | attention_h8 | dense | hit@1 | -0.5169 | -0.6016 | -0.4246 | secondary |
+| P2 | attention_h8 | bm25 | ndcg@3 | -0.2940 | -0.3587 | -0.2268 | secondary |
+| P2 | attention_h8 | bm25 | mrr | -0.3226 | -0.3938 | -0.2472 | secondary |
+| P2 | attention_h8 | bm25 | hit@1 | -0.4015 | -0.4938 | -0.3046 | secondary |
+| P2 | attention_h8 | recency | ndcg@3 | 0.0085 | -0.0217 | 0.0417 | secondary |
+| P2 | attention_h8 | recency | mrr | 0.0005 | -0.0308 | 0.0331 | secondary |
+| P2 | attention_h8 | recency | hit@1 | -0.0169 | -0.0615 | 0.0247 | secondary |
+| P2 | attention_h8 | random | ndcg@3 | -0.0551 | -0.1311 | 0.0254 | secondary |
+| P2 | attention_h8 | random | mrr | -0.0585 | -0.1421 | 0.0305 | secondary |
+| P2 | attention_h8 | random | hit@1 | -0.0477 | -0.1554 | 0.0585 | secondary |
+| P2 | attention_h8 | random_unpooled | ndcg@3 | 0.0177 | -0.0385 | 0.0745 | secondary |
+| P2 | attention_h8 | random_unpooled | mrr | 0.0233 | -0.0351 | 0.0828 | secondary |
+| P2 | attention_h8 | random_unpooled | hit@1 | 0.0385 | -0.0323 | 0.1108 | secondary |
+| P2 | attention_h16 | cross_encoder | ndcg@3 | -0.3673 | -0.4311 | -0.3016 | sensitivity |
+| P2 | attention_h16 | cross_encoder | mrr | -0.4105 | -0.4769 | -0.3379 | sensitivity |
+| P2 | attention_h16 | cross_encoder | hit@1 | -0.5323 | -0.6170 | -0.4400 | sensitivity |
+| P2 | attention_h16 | dense | ndcg@3 | -0.3529 | -0.4169 | -0.2872 | sensitivity |
+| P2 | attention_h16 | dense | mrr | -0.3977 | -0.4664 | -0.3267 | sensitivity |
+| P2 | attention_h16 | dense | hit@1 | -0.5169 | -0.6062 | -0.4246 | sensitivity |
+| P2 | attention_h16 | bm25 | ndcg@3 | -0.2901 | -0.3563 | -0.2221 | sensitivity |
+| P2 | attention_h16 | bm25 | mrr | -0.3208 | -0.3931 | -0.2448 | sensitivity |
+| P2 | attention_h16 | bm25 | hit@1 | -0.4015 | -0.4954 | -0.2985 | sensitivity |
+| P2 | attention_h16 | recency | ndcg@3 | 0.0124 | -0.0169 | 0.0420 | sensitivity |
+| P2 | attention_h16 | recency | mrr | 0.0023 | -0.0272 | 0.0323 | sensitivity |
+| P2 | attention_h16 | recency | hit@1 | -0.0169 | -0.0600 | 0.0246 | sensitivity |
+| P2 | attention_h16 | random | ndcg@3 | -0.0512 | -0.1282 | 0.0309 | sensitivity |
+| P2 | attention_h16 | random | mrr | -0.0567 | -0.1390 | 0.0318 | sensitivity |
+| P2 | attention_h16 | random | hit@1 | -0.0477 | -0.1539 | 0.0600 | sensitivity |
+| P2 | attention_h16 | random_unpooled | ndcg@3 | 0.0216 | -0.0340 | 0.0807 | sensitivity |
+| P2 | attention_h16 | random_unpooled | mrr | 0.0251 | -0.0331 | 0.0872 | sensitivity |
+| P2 | attention_h16 | random_unpooled | hit@1 | 0.0385 | -0.0354 | 0.1154 | sensitivity |
+
+## G7_condensed_paired_P2
+
+| pool | A | B | metric | diff | lo | hi | role |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| P2-condensed | attention_h8 | cross_encoder | ndcg@3 | -0.3421 | -0.4062 | -0.2794 | primary |
+| P2-condensed | attention_h8 | cross_encoder | mrr | -0.3879 | -0.4562 | -0.3203 | secondary |
+| P2-condensed | attention_h8 | cross_encoder | hit@1 | -0.5138 | -0.6000 | -0.4231 | secondary |
+| P2-condensed | attention_h8 | dense | ndcg@3 | -0.3276 | -0.3913 | -0.2658 | primary |
+| P2-condensed | attention_h8 | dense | mrr | -0.3751 | -0.4446 | -0.3082 | secondary |
+| P2-condensed | attention_h8 | dense | hit@1 | -0.4985 | -0.5847 | -0.4046 | secondary |
+| P2-condensed | attention_h8 | bm25 | ndcg@3 | -0.2648 | -0.3302 | -0.1998 | secondary |
+| P2-condensed | attention_h8 | bm25 | mrr | -0.2982 | -0.3675 | -0.2277 | secondary |
+| P2-condensed | attention_h8 | bm25 | hit@1 | -0.3831 | -0.4739 | -0.2877 | secondary |
+| P2-condensed | attention_h8 | recency | ndcg@3 | 0.0377 | 0.0100 | 0.0687 | secondary |
+| P2-condensed | attention_h8 | recency | mrr | 0.0249 | -0.0041 | 0.0572 | secondary |
+| P2-condensed | attention_h8 | recency | hit@1 | 0.0015 | -0.0385 | 0.0415 | secondary |
+| P2-condensed | attention_h8 | random | ndcg@3 | -0.0259 | -0.1053 | 0.0557 | secondary |
+| P2-condensed | attention_h8 | random | mrr | -0.0341 | -0.1205 | 0.0572 | secondary |
+| P2-condensed | attention_h8 | random | hit@1 | -0.0292 | -0.1369 | 0.0785 | secondary |
+| P2-condensed | attention_h8 | random_unpooled | ndcg@3 | -0.1115 | -0.1664 | -0.0560 | secondary |
+| P2-condensed | attention_h8 | random_unpooled | mrr | -0.1108 | -0.1700 | -0.0520 | secondary |
+| P2-condensed | attention_h8 | random_unpooled | hit@1 | -0.0938 | -0.1693 | -0.0169 | secondary |
+| P2-condensed | attention_h16 | cross_encoder | ndcg@3 | -0.3412 | -0.4047 | -0.2789 | sensitivity |
+| P2-condensed | attention_h16 | cross_encoder | mrr | -0.3869 | -0.4533 | -0.3174 | sensitivity |
+| P2-condensed | attention_h16 | cross_encoder | hit@1 | -0.5138 | -0.6000 | -0.4215 | sensitivity |
+| P2-condensed | attention_h16 | dense | ndcg@3 | -0.3267 | -0.3895 | -0.2650 | sensitivity |
+| P2-condensed | attention_h16 | dense | mrr | -0.3741 | -0.4428 | -0.3054 | sensitivity |
+| P2-condensed | attention_h16 | dense | hit@1 | -0.4985 | -0.5847 | -0.4046 | sensitivity |
+| P2-condensed | attention_h16 | bm25 | ndcg@3 | -0.2639 | -0.3315 | -0.1969 | sensitivity |
+| P2-condensed | attention_h16 | bm25 | mrr | -0.2972 | -0.3708 | -0.2246 | sensitivity |
+| P2-condensed | attention_h16 | bm25 | hit@1 | -0.3831 | -0.4785 | -0.2831 | sensitivity |
+| P2-condensed | attention_h16 | recency | ndcg@3 | 0.0386 | 0.0134 | 0.0668 | sensitivity |
+| P2-condensed | attention_h16 | recency | mrr | 0.0259 | 0.0005 | 0.0536 | sensitivity |
+| P2-condensed | attention_h16 | recency | hit@1 | 0.0015 | -0.0339 | 0.0385 | sensitivity |
+| P2-condensed | attention_h16 | random | ndcg@3 | -0.0251 | -0.1028 | 0.0545 | sensitivity |
+| P2-condensed | attention_h16 | random | mrr | -0.0331 | -0.1167 | 0.0533 | sensitivity |
+| P2-condensed | attention_h16 | random | hit@1 | -0.0292 | -0.1369 | 0.0800 | sensitivity |
+| P2-condensed | attention_h16 | random_unpooled | ndcg@3 | -0.1107 | -0.1660 | -0.0559 | sensitivity |
+| P2-condensed | attention_h16 | random_unpooled | mrr | -0.1097 | -0.1695 | -0.0508 | sensitivity |
+| P2-condensed | attention_h16 | random_unpooled | hit@1 | -0.0938 | -0.1708 | -0.0154 | sensitivity |
+
+## G7_pooling_coverage
+
+| pool | system | judged_share | judged_share_nbr | judged_share_own |
+| --- | --- | --- | --- | --- |
+| P1 | attention_h8_s0 | 0.9708 | nan | 0.9708 |
+| P1 | random_unpooled_s0 | 0.9269 | nan | 0.9269 |
+| P2 | attention_h8_s0 | 0.9197 | 0.8531 | 0.9761 |
+| P2 | random_unpooled_s0 | 0.7202 | 0.5436 | 0.9005 |
+
+## G7_own_share_P2
+
+| system | metric | mean | lo | hi | n_events |
+| --- | --- | --- | --- | --- | --- |
+| attention_h16 | own_share | 0.5559 | 0.4985 | 0.6144 | 130 |
+| attention_h8 | own_share | 0.5528 | 0.4959 | 0.6118 | 130 |
+| random_unpooled | own_share | 0.4887 | 0.4426 | 0.5354 | 130 |
+
+## G10_fidelity_summary
+
+| hidden | K | source | bal_keep | keep_lo | keep_hi | bal_mask | mask_lo | mask_hi | gap_plus | gap_minus |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 8 | 0 | full | 0.6031 | 0.5277 | 0.6810 | nan | nan | nan | nan | nan |
+| 8 | 1 | attention | 0.5400 | 0.4631 | 0.6179 | 0.6031 | 0.5316 | 0.6745 | 0.0202 | -0.0208 |
+| 8 | 1 | saliency | 0.5415 | 0.4639 | 0.6137 | 0.6000 | 0.5297 | 0.6714 | 0.0218 | -0.0177 |
+| 8 | 1 | random | 0.5198 | 0.4840 | 0.5550 | 0.5823 | 0.5102 | 0.6546 | nan | nan |
+| 8 | 2 | attention | 0.5677 | 0.4892 | 0.6452 | 0.5677 | 0.5000 | 0.6391 | 0.0385 | 0.0165 |
+| 8 | 2 | saliency | 0.5738 | 0.4976 | 0.6481 | 0.5754 | 0.5070 | 0.6464 | 0.0447 | 0.0088 |
+| 8 | 2 | random | 0.5292 | 0.4841 | 0.5748 | 0.5842 | 0.5128 | 0.6545 | nan | nan |
+| 16 | 0 | full | 0.5877 | 0.5053 | 0.6690 | nan | nan | nan | nan | nan |
+| 16 | 1 | attention | 0.5262 | 0.4449 | 0.6048 | 0.6123 | 0.5372 | 0.6897 | 0.0048 | -0.0302 |
+| 16 | 1 | saliency | 0.5431 | 0.4648 | 0.6221 | 0.6108 | 0.5350 | 0.6889 | 0.0217 | -0.0287 |
+| 16 | 1 | random | 0.5214 | 0.4818 | 0.5609 | 0.5821 | 0.5061 | 0.6579 | nan | nan |
+| 16 | 2 | attention | 0.5585 | 0.4776 | 0.6400 | 0.5938 | 0.5202 | 0.6715 | 0.0278 | -0.0125 |
+| 16 | 2 | saliency | 0.5723 | 0.4904 | 0.6548 | 0.5923 | 0.5197 | 0.6712 | 0.0416 | -0.0110 |
+| 16 | 2 | random | 0.5307 | 0.4812 | 0.5793 | 0.5813 | 0.5063 | 0.6549 | nan | nan |
+
+## G10_fidelity_contrasts
+
+| hidden | K | contrast | role | diff | lo | hi | frac_boot_gt0 | n_boot |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 8 | 1 | attention: Fidelity+ gap vs random | primary | 0.0202 | -0.0449 | 0.0851 | 0.7145 | 2000 |
+| 8 | 1 | attention: Fidelity- gap vs random | primary | -0.0208 | -0.0637 | 0.0247 | 0.1850 | 2000 |
+| 8 | 1 | saliency: Fidelity+ gap vs random | secondary | 0.0218 | -0.0423 | 0.0825 | 0.7460 | 2000 |
+| 8 | 1 | saliency: Fidelity- gap vs random | secondary | -0.0177 | -0.0592 | 0.0252 | 0.2180 | 2000 |
+| 8 | 1 | attention - saliency: Fidelity+ gap | secondary | -0.0015 | -0.0202 | 0.0181 | 0.4330 | 2000 |
+| 8 | 1 | attention - saliency: Fidelity- gap | secondary | -0.0031 | -0.0160 | 0.0093 | 0.3085 | 2000 |
+| 8 | 2 | attention: Fidelity+ gap vs random | secondary | 0.0385 | -0.0155 | 0.0961 | 0.9105 | 2000 |
+| 8 | 2 | attention: Fidelity- gap vs random | secondary | 0.0165 | -0.0345 | 0.0669 | 0.7195 | 2000 |
+| 8 | 2 | saliency: Fidelity+ gap vs random | secondary | 0.0447 | -0.0074 | 0.0978 | 0.9525 | 2000 |
+| 8 | 2 | saliency: Fidelity- gap vs random | secondary | 0.0088 | -0.0386 | 0.0572 | 0.6250 | 2000 |
+| 8 | 2 | attention - saliency: Fidelity+ gap | secondary | -0.0062 | -0.0215 | 0.0066 | 0.1825 | 2000 |
+| 8 | 2 | attention - saliency: Fidelity- gap | secondary | 0.0077 | -0.0057 | 0.0227 | 0.8635 | 2000 |
+| 16 | 1 | attention: Fidelity+ gap vs random | sensitivity | 0.0048 | -0.0610 | 0.0709 | 0.5555 | 2000 |
+| 16 | 1 | attention: Fidelity- gap vs random | sensitivity | -0.0302 | -0.0786 | 0.0194 | 0.1245 | 2000 |
+| 16 | 1 | saliency: Fidelity+ gap vs random | sensitivity | 0.0217 | -0.0460 | 0.0874 | 0.7370 | 2000 |
+| 16 | 1 | saliency: Fidelity- gap vs random | sensitivity | -0.0287 | -0.0768 | 0.0204 | 0.1325 | 2000 |
+| 16 | 1 | attention - saliency: Fidelity+ gap | sensitivity | -0.0169 | -0.0333 | -0.0016 | 0.0140 | 2000 |
+| 16 | 1 | attention - saliency: Fidelity- gap | sensitivity | -0.0015 | -0.0105 | 0.0075 | 0.3770 | 2000 |
+| 16 | 2 | attention: Fidelity+ gap vs random | sensitivity | 0.0278 | -0.0313 | 0.0870 | 0.8110 | 2000 |
+| 16 | 2 | attention: Fidelity- gap vs random | sensitivity | -0.0125 | -0.0679 | 0.0426 | 0.3245 | 2000 |
+| 16 | 2 | saliency: Fidelity+ gap vs random | sensitivity | 0.0416 | -0.0186 | 0.1027 | 0.9080 | 2000 |
+| 16 | 2 | saliency: Fidelity- gap vs random | sensitivity | -0.0110 | -0.0666 | 0.0453 | 0.3495 | 2000 |
+| 16 | 2 | attention - saliency: Fidelity+ gap | sensitivity | -0.0138 | -0.0270 | -0.0032 | 0.0025 | 2000 |
+| 16 | 2 | attention - saliency: Fidelity- gap | sensitivity | -0.0015 | -0.0140 | 0.0078 | 0.3935 | 2000 |
+
+## G10_rank_agreement
+
+| hidden | n_events | spearman_mean | top1_agreement | top1_chance |
+| --- | --- | --- | --- | --- |
+| 8.0000 | 126.0000 | 0.9827 | 0.9048 | 0.1338 |
+| 16.0000 | 126.0000 | 0.9885 | 0.9460 | 0.1338 |
+
+## G10_alignment_auc
+
+| kind | system | auc | lo | hi |
+| --- | --- | --- | --- | --- |
+| pooled | bm25 | 0.8596 | 0.8249 | 0.8903 |
+| pooled | dense | 0.9274 | 0.9066 | 0.9459 |
+| pooled | cross_encoder | 0.9492 | 0.9324 | 0.9646 |
+| pooled | recency | 0.5028 | 0.4505 | 0.5568 |
+| pooled | random | 0.4493 | 0.4103 | 0.4890 |
+| pooled | attention_h8 | 0.5026 | 0.4500 | 0.5586 |
+| pooled | attention_h8_xn | 0.4994 | 0.4438 | 0.5553 |
+| pooled | attention_h16 | 0.5073 | 0.4539 | 0.5633 |
+| pooled | attention_h16_xn | 0.5033 | 0.4482 | 0.5590 |
+| within | bm25 | 0.8882 | 0.8519 | 0.9204 |
+| within | dense | 0.9335 | 0.9007 | 0.9604 |
+| within | cross_encoder | 0.9738 | 0.9564 | 0.9887 |
+| within | recency | 0.4700 | 0.3992 | 0.5366 |
+| within | random | 0.4324 | 0.3787 | 0.4845 |
+| within | attention_h8 | 0.4899 | 0.4221 | 0.5565 |
+| within | attention_h8_xn | 0.4899 | 0.4221 | 0.5565 |
+| within | attention_h16 | 0.4919 | 0.4238 | 0.5588 |
+| within | attention_h16_xn | 0.4919 | 0.4238 | 0.5588 |
+
+## G10_alignment_contrasts
+
+| kind | contrast | diff | lo | hi | frac_boot_gt0 | role |
+| --- | --- | --- | --- | --- | --- | --- |
+| pooled | attention_h8 - bm25 | -0.3569 | -0.4198 | -0.2944 | 0.0000 | primary |
+| pooled | attention_h8 - dense | -0.4247 | -0.4827 | -0.3658 | 0.0000 | primary |
+| pooled | attention_h8 - cross_encoder | -0.4466 | -0.5010 | -0.3899 | 0.0000 | primary |
+| within | attention_h8 - bm25 | -0.3982 | -0.4756 | -0.3235 | 0.0000 | primary |
+| within | attention_h8 - dense | -0.4435 | -0.5126 | -0.3685 | 0.0000 | primary |
+| within | attention_h8 - cross_encoder | -0.4838 | -0.5509 | -0.4168 | 0.0000 | primary |
+| pooled | attention_h16 - bm25 | -0.3523 | -0.4140 | -0.2904 | 0.0000 | sensitivity |
+| pooled | attention_h16 - dense | -0.4201 | -0.4790 | -0.3607 | 0.0000 | sensitivity |
+| pooled | attention_h16 - cross_encoder | -0.4419 | -0.4962 | -0.3847 | 0.0000 | sensitivity |
+| within | attention_h16 - bm25 | -0.3963 | -0.4724 | -0.3208 | 0.0000 | sensitivity |
+| within | attention_h16 - dense | -0.4416 | -0.5126 | -0.3676 | 0.0000 | sensitivity |
+| within | attention_h16 - cross_encoder | -0.4819 | -0.5503 | -0.4146 | 0.0000 | sensitivity |
+| pooled | attention_h8_xn - bm25 | -0.3602 | -0.4262 | -0.2943 | 0.0000 | sensitivity (weight x n_items) |
+| pooled | attention_h8_xn - dense | -0.4280 | -0.4887 | -0.3687 | 0.0000 | sensitivity (weight x n_items) |
+| pooled | attention_h8_xn - cross_encoder | -0.4498 | -0.5040 | -0.3929 | 0.0000 | sensitivity (weight x n_items) |
+| within | attention_h8_xn - bm25 | -0.3982 | -0.4756 | -0.3235 | 0.0000 | sensitivity (weight x n_items) |
+| within | attention_h8_xn - dense | -0.4435 | -0.5126 | -0.3685 | 0.0000 | sensitivity (weight x n_items) |
+| within | attention_h8_xn - cross_encoder | -0.4838 | -0.5509 | -0.4168 | 0.0000 | sensitivity (weight x n_items) |
