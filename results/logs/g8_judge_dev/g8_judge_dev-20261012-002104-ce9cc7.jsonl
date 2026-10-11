@@ -1,0 +1,7 @@
+{"type": "meta", "run_id": "g8_judge_dev-20261012-002104-ce9cc7", "experiment": "g8_judge_dev", "seed": 42, "config": {"gen_model": "gemini-3.1-flash-lite", "judge_model": "gemini-2.5-flash", "k": 3, "dev_events": 15, "seed": 8, "judge_batch": 5, "judge_hash": "a7e3eac506c0bfc7"}, "config_hash": "2787310452e0", "git_sha": "eba97867889a300694a4dc73f822466433a55ac9-dirty", "python": "3.11.16", "started": 1791744665.0173655}
+{"type": "metric", "t": 1791744803.9647658, "name": "dev.bm25.unsupported_share", "value": 0.05, "n": 20}
+{"type": "metric", "t": 1791744803.966107, "name": "dev.cross_encoder.unsupported_share", "value": 0.0, "n": 15}
+{"type": "metric", "t": 1791744803.966107, "name": "dev.random.unsupported_share", "value": 0.0, "n": 13}
+{"type": "metric", "t": 1791744803.967106, "name": "dev.ungrounded.unsupported_share", "value": 0.6666666666666666, "n": 3}
+{"type": "metric", "t": 1791744803.967106, "name": "dev.ungrounded_forced.unsupported_share", "value": 0.9777777777777777, "n": 45}
+{"type": "metric", "t": 1791744803.9873657, "name": "labels_changed_vs_previous_version", "value": 8.0, "of": 96}
