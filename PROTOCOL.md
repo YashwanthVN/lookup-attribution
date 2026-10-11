@@ -360,9 +360,17 @@ Rank P2 candidates by attention weight; score with event_metrics() against G3b t
 - Added condition ungrounded_forced (same prompt as ungrounded, no abstention option). The primary metrics are now a co-primary pair: mean unsupported-or-contradicted factual sentences per event and mean supported factual sentences per event. Primary contrast: cross_encoder vs ungrounded_forced; secondary: vs ungrounded, bm25, random, attention.
 - Added secondary analysis: abstention rate by whether the G3b judge found a relevant item in the evidence.
 - The pre-registered conditions, judge design, audit gate, statistics and limitations are otherwise unchanged.
+
 ## G8/G9 revisions after dev review (recorded before any test generation or judging)
 - Dev outputs (15 events x 4 conditions, results/logs/g8_generate_dev) showed the abstaining ungrounded baseline abstains on 14 of 15 events, so "unsupported sentences per event" alone would reward abstention rather than measure hallucination.
 - Added condition ungrounded_forced (same header as ungrounded, no abstention option: its output schema has no abstain field). The primary metrics are now a co-primary pair: mean unsupported-or-contradicted factual sentences per event, and mean supported factual sentences per event. Primary contrast: cross_encoder vs ungrounded_forced; secondary: vs ungrounded, bm25, random, attention.
 - Added secondary analysis: abstention rate by whether the G3b judge found a relevant item among the evidence shown.
 - The judge sees each explanation's citations, so it can tell grounded from ungrounded explanations (not which retriever produced them); stated as a limitation.
 - The pre-registered judge design, audit gate, statistics and remaining limitations are unchanged.
+
+## G8/G9 clarifications after the dev judge review (recorded before any test generation or judging)
+- Judge prompt v2 (stricter on inference, compound claims and causal links) replaces v1; developed on DEV explanations only.
+- Dev review showed grounded conditions are near-perfectly faithful (cross_encoder 15/15, random 13/13, bm25 19/20 factual sentences supported), so the primary contrast against ungrounded_forced is expected to be large; retriever differences are expected mainly in abstention and in explanatory relevance.
+- Added secondary metric: relevant supported yield = number of factual sentences labelled supported_by_cited whose cited headlines include at least one item the G3b judge labelled relevant (existing labels, no new judging).
+- Added audit reporting: within-label agreement (human vs judge for judge-supported and judge-unsupported sentences) alongside Cohen's kappa; the kappa >= 0.6 gate is unchanged.
+- The dev run contained 2 non_factual and 0 restates_move sentences, so those judge categories are not validated by dev review; the human audit is the check.

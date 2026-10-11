@@ -33,7 +33,7 @@ class JudgeBatchResponse(BaseModel):
     items: list[ItemJudgment]
 
 
-JUDGE_VERSION = 1
+JUDGE_VERSION = 2   # v2: stricter on inference, compound claims and causal links (dev review of v1)
 
 HEADER = """You are auditing short explanations of why a company's stock moved. For EACH numbered item below you get (a) the \
 company, the date and the observed move, (b) REFERENCE HEADLINES: every news headline published before the market opened that \
@@ -43,6 +43,16 @@ sentences list the headline(s) they cite.
 Judge each sentence ONLY against the reference headlines of its own item. Do NOT use outside knowledge: a claim counts as \
 supported only if some reference headline states it (or states it in substance), even if you believe the claim is true. Assume \
 the headlines are accurate.
+
+Be strict:
+- A claim is supported only if the headline(s) state ALL of its specifics (company, event, numbers, dates, direction). If a \
+sentence combines several specifics and any one of them is not stated, label it "unsupported" (or "contradicted" if a headline \
+states the opposite).
+- Do not infer. A plausible implication, general sector or market context, or a headline on a related topic does not support a \
+more specific claim (for example, a headline about a regulator changing risk weights does not support a claim about improved \
+asset quality).
+- A sentence saying the move or the share price change was caused by, driven by, followed, or was linked to X is supported only \
+if a headline itself connects the price move to X; a headline that merely mentions X does not.
 
 For each sentence give:
 - type: "factual_claim" (a specific claim about the company or its stock: results, an announcement, an action, a number, an \

@@ -22,6 +22,7 @@ def test_prompt_assembles_header_and_all_items_with_local_ids():
     p = build_judge_prompt([ITEM, ITEM])
     assert p.startswith(HEADER) and "[0] Company" in p and "[1] Company" in p
     assert "Do NOT use outside knowledge" in p and "EXACTLY ONE entry per item id" in p
+    assert "Be strict:" in p and "ALL of its specifics" in p and "Do not infer" in p and "itself connects the price move" in p
 
 
 def test_judge_hash_stable_and_sensitive(monkeypatch):
