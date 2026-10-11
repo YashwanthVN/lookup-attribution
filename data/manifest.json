@@ -358,5 +358,17 @@
     "retrieved": "2026-10-07",
     "sha256": "ee541d25070e872a8fe63731a15ccc6d9a8ba00a3cb5a74d6b07d6be1b0f8d13",
     "bytes": 15682589
+  },
+  "data/processed/g8_events.parquet": {
+    "source": "derived: G8 events (company, date, abnormal return), dev+test",
+    "retrieved": "2026-10-11",
+    "sha256": "644127e9aeda72266834f4351e10eb74846b30a48d940dd18132dc1cf9b22142",
+    "bytes": 15664
+  },
+  "data/processed/g8_evidence.parquet": {
+    "source": "derived: G8 top-3 P2 evidence per baseline condition (existing G3b rankings)",
+    "retrieved": "2026-10-11",
+    "sha256": "0c19c00905a4a408edaaee2ddccecf9ffb418f515e538f5f80396c0a3fe22d21",
+    "bytes": 162378
   }
 }

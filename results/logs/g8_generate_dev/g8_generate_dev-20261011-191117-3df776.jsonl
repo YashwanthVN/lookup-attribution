@@ -1,0 +1,65 @@
+{"type": "meta", "run_id": "g8_generate_dev-20261011-191117-3df776", "experiment": "g8_generate_dev", "seed": 42, "config": {"gen_model": "gemini-3.1-flash-lite", "judge_model": "gemini-2.5-flash", "k": 3, "dev_events": 15, "seed": 8, "n": 15, "prompt_hash": "3b830940a059ba70"}, "config_hash": "b32d4cfbbb49", "git_sha": "2920f4e15e5094d5cde3f3b0642d645ef1de0397-dirty", "python": "3.11.16", "started": 1791726077.3169801}
+{"type": "generated", "t": 1791726081.8167288, "event_id": "INE467B01029|2025-01-10", "condition": "ungrounded", "ok": true, "abstain": false, "attempts": 1}
+{"type": "generated", "t": 1791726085.1297114, "event_id": "INE467B01029|2025-01-10", "condition": "random", "ok": true, "abstain": false, "attempts": 1}
+{"type": "generated", "t": 1791726093.7571106, "event_id": "INE467B01029|2025-01-10", "condition": "bm25", "ok": true, "abstain": false, "attempts": 2}
+{"type": "generated", "t": 1791726098.2015512, "event_id": "INE467B01029|2025-01-10", "condition": "cross_encoder", "ok": true, "abstain": false, "attempts": 1}
+{"type": "generated", "t": 1791726103.769514, "event_id": "INE081A01020|2025-02-07", "condition": "ungrounded", "ok": true, "abstain": true, "attempts": 1}
+{"type": "generated", "t": 1791726106.995153, "event_id": "INE081A01020|2025-02-07", "condition": "random", "ok": true, "abstain": true, "attempts": 1}
+{"type": "generated", "t": 1791726109.8275223, "event_id": "INE081A01020|2025-02-07", "condition": "bm25", "ok": true, "abstain": true, "attempts": 1}
+{"type": "generated", "t": 1791726114.1659935, "event_id": "INE081A01020|2025-02-07", "condition": "cross_encoder", "ok": true, "abstain": true, "attempts": 1}
+{"type": "generated", "t": 1791726119.041517, "event_id": "INE545U01014|2025-02-28", "condition": "ungrounded", "ok": true, "abstain": true, "attempts": 1}
+{"type": "generated", "t": 1791726123.2469244, "event_id": "INE545U01014|2025-02-28", "condition": "random", "ok": true, "abstain": false, "attempts": 1}
+{"type": "generated", "t": 1791726129.6465652, "event_id": "INE545U01014|2025-02-28", "condition": "bm25", "ok": true, "abstain": false, "attempts": 1}
+{"type": "generated", "t": 1791726138.418244, "event_id": "INE545U01014|2025-02-28", "condition": "cross_encoder", "ok": true, "abstain": false, "attempts": 2}
+{"type": "generated", "t": 1791726142.2003846, "event_id": "INE095A01012|2025-03-25", "condition": "ungrounded", "ok": true, "abstain": true, "attempts": 1}
+{"type": "generated", "t": 1791726147.9455793, "event_id": "INE095A01012|2025-03-25", "condition": "random", "ok": true, "abstain": true, "attempts": 1}
+{"type": "generated", "t": 1791726150.9612987, "event_id": "INE095A01012|2025-03-25", "condition": "bm25", "ok": true, "abstain": true, "attempts": 1}
+{"type": "generated", "t": 1791726158.471779, "event_id": "INE095A01012|2025-03-25", "condition": "cross_encoder", "ok": true, "abstain": false, "attempts": 1}
+{"type": "generated", "t": 1791726164.9328365, "event_id": "INE038A01020|2025-04-04", "condition": "ungrounded", "ok": true, "abstain": true, "attempts": 1}
+{"type": "generated", "t": 1791726170.9966354, "event_id": "INE038A01020|2025-04-04", "condition": "random", "ok": true, "abstain": true, "attempts": 1}
+{"type": "generated", "t": 1791726176.5865698, "event_id": "INE038A01020|2025-04-04", "condition": "bm25", "ok": true, "abstain": true, "attempts": 1}
+{"type": "generated", "t": 1791726183.5712774, "event_id": "INE038A01020|2025-04-04", "condition": "cross_encoder", "ok": true, "abstain": true, "attempts": 1}
+{"type": "generated", "t": 1791726186.8112516, "event_id": "INE090A01021|2025-04-17", "condition": "ungrounded", "ok": true, "abstain": true, "attempts": 1}
+{"type": "generated", "t": 1791726193.8400884, "event_id": "INE090A01021|2025-04-17", "condition": "random", "ok": true, "abstain": true, "attempts": 1}
+{"type": "generated", "t": 1791726198.4634125, "event_id": "INE090A01021|2025-04-17", "condition": "bm25", "ok": true, "abstain": false, "attempts": 1}
+{"type": "generated", "t": 1791726202.2319112, "event_id": "INE090A01021|2025-04-17", "condition": "cross_encoder", "ok": true, "abstain": true, "attempts": 1}
+{"type": "generated", "t": 1791726209.7568965, "event_id": "INE259A01022|2025-05-22", "condition": "ungrounded", "ok": true, "abstain": true, "attempts": 1}
+{"type": "generated", "t": 1791726213.571628, "event_id": "INE259A01022|2025-05-22", "condition": "random", "ok": true, "abstain": false, "attempts": 1}
+{"type": "generated", "t": 1791726217.2008276, "event_id": "INE259A01022|2025-05-22", "condition": "bm25", "ok": true, "abstain": false, "attempts": 1}
+{"type": "generated", "t": 1791726227.0356915, "event_id": "INE259A01022|2025-05-22", "condition": "cross_encoder", "ok": true, "abstain": false, "attempts": 1}
+{"type": "generated", "t": 1791726231.0381165, "event_id": "INE022Q01020|2025-07-25", "condition": "ungrounded", "ok": true, "abstain": true, "attempts": 1}
+{"type": "generated", "t": 1791726239.4570735, "event_id": "INE022Q01020|2025-07-25", "condition": "random", "ok": true, "abstain": false, "attempts": 1}
+{"type": "generated", "t": 1791726244.276729, "event_id": "INE022Q01020|2025-07-25", "condition": "bm25", "ok": true, "abstain": false, "attempts": 1}
+{"type": "generated", "t": 1791726248.5290418, "event_id": "INE022Q01020|2025-07-25", "condition": "cross_encoder", "ok": true, "abstain": true, "attempts": 1}
+{"type": "generated", "t": 1791726251.6918564, "event_id": "INE947Q01028|2025-07-28", "condition": "ungrounded", "ok": true, "abstain": true, "attempts": 1}
+{"type": "generated", "t": 1791726259.671688, "event_id": "INE947Q01028|2025-07-28", "condition": "random", "ok": true, "abstain": false, "attempts": 2}
+{"type": "generated", "t": 1791726265.7851381, "event_id": "INE947Q01028|2025-07-28", "condition": "bm25", "ok": true, "abstain": false, "attempts": 1}
+{"type": "generated", "t": 1791726269.0720518, "event_id": "INE947Q01028|2025-07-28", "condition": "cross_encoder", "ok": true, "abstain": false, "attempts": 1}
+{"type": "generated", "t": 1791726272.1749194, "event_id": "INE237A01036|2025-07-28", "condition": "ungrounded", "ok": true, "abstain": true, "attempts": 1}
+{"type": "generated", "t": 1791726276.7972798, "event_id": "INE237A01036|2025-07-28", "condition": "random", "ok": true, "abstain": true, "attempts": 1}
+{"type": "generated", "t": 1791726281.0071023, "event_id": "INE237A01036|2025-07-28", "condition": "bm25", "ok": true, "abstain": false, "attempts": 1}
+{"type": "generated", "t": 1791726285.8247192, "event_id": "INE237A01036|2025-07-28", "condition": "cross_encoder", "ok": true, "abstain": true, "attempts": 1}
+{"type": "generated", "t": 1791726297.3944025, "event_id": "INE292B01021|2025-08-13", "condition": "ungrounded", "ok": true, "abstain": true, "attempts": 2}
+{"type": "generated", "t": 1791726299.5602152, "event_id": "INE292B01021|2025-08-13", "condition": "random", "ok": true, "abstain": true, "attempts": 1}
+{"type": "generated", "t": 1791726305.2008379, "event_id": "INE292B01021|2025-08-13", "condition": "bm25", "ok": true, "abstain": false, "attempts": 1}
+{"type": "generated", "t": 1791726309.1554706, "event_id": "INE292B01021|2025-08-13", "condition": "cross_encoder", "ok": true, "abstain": false, "attempts": 1}
+{"type": "generated", "t": 1791726318.2492352, "event_id": "INE423A01024|2025-09-19", "condition": "ungrounded", "ok": true, "abstain": true, "attempts": 1}
+{"type": "generated", "t": 1791726322.037697, "event_id": "INE423A01024|2025-09-19", "condition": "random", "ok": true, "abstain": false, "attempts": 1}
+{"type": "generated", "t": 1791726327.239203, "event_id": "INE423A01024|2025-09-19", "condition": "bm25", "ok": true, "abstain": true, "attempts": 1}
+{"type": "generated", "t": 1791726331.573249, "event_id": "INE423A01024|2025-09-19", "condition": "cross_encoder", "ok": true, "abstain": false, "attempts": 1}
+{"type": "generated", "t": 1791726336.167149, "event_id": "INE669E01016|2025-10-07", "condition": "ungrounded", "ok": true, "abstain": true, "attempts": 1}
+{"type": "generated", "t": 1791726339.1798687, "event_id": "INE669E01016|2025-10-07", "condition": "random", "ok": true, "abstain": false, "attempts": 1}
+{"type": "generated", "t": 1791726343.536302, "event_id": "INE669E01016|2025-10-07", "condition": "bm25", "ok": true, "abstain": false, "attempts": 1}
+{"type": "generated", "t": 1791726352.0106323, "event_id": "INE669E01016|2025-10-07", "condition": "cross_encoder", "ok": true, "abstain": true, "attempts": 1}
+{"type": "generated", "t": 1791726354.2431931, "event_id": "INE208A01029|2025-11-27", "condition": "ungrounded", "ok": true, "abstain": true, "attempts": 1}
+{"type": "generated", "t": 1791726358.6177413, "event_id": "INE208A01029|2025-11-27", "condition": "random", "ok": true, "abstain": true, "attempts": 1}
+{"type": "generated", "t": 1791726362.4810405, "event_id": "INE208A01029|2025-11-27", "condition": "bm25", "ok": true, "abstain": false, "attempts": 1}
+{"type": "generated", "t": 1791726365.517322, "event_id": "INE208A01029|2025-11-27", "condition": "cross_encoder", "ok": true, "abstain": false, "attempts": 1}
+{"type": "generated", "t": 1791726376.7863505, "event_id": "INE160A01022|2025-12-03", "condition": "ungrounded", "ok": true, "abstain": true, "attempts": 1}
+{"type": "generated", "t": 1791726386.27259, "event_id": "INE160A01022|2025-12-03", "condition": "random", "ok": true, "abstain": true, "attempts": 1}
+{"type": "generated", "t": 1791726389.5029418, "event_id": "INE160A01022|2025-12-03", "condition": "bm25", "ok": true, "abstain": true, "attempts": 1}
+{"type": "generated", "t": 1791726398.9321728, "event_id": "INE160A01022|2025-12-03", "condition": "cross_encoder", "ok": true, "abstain": true, "attempts": 1}
+{"type": "metric", "t": 1791726398.952461, "name": "dev.bm25.abstain_rate", "value": 0.3333333333333333, "n": 15}
+{"type": "metric", "t": 1791726398.9534626, "name": "dev.cross_encoder.abstain_rate", "value": 0.4666666666666667, "n": 15}
+{"type": "metric", "t": 1791726398.9534626, "name": "dev.random.abstain_rate", "value": 0.5333333333333333, "n": 15}
+{"type": "metric", "t": 1791726398.9534626, "name": "dev.ungrounded.abstain_rate", "value": 0.9333333333333333, "n": 15}

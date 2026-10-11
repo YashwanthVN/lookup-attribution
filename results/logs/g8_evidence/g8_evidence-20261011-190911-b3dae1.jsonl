@@ -1,0 +1,7 @@
+{"type": "meta", "run_id": "g8_evidence-20261011-190911-b3dae1", "experiment": "g8_evidence", "seed": 42, "config": {"gen_model": "gemini-3.1-flash-lite", "judge_model": "gemini-2.5-flash", "k": 3, "dev_events": 15, "seed": 8}, "config_hash": "427d472bfdcf", "git_sha": "2920f4e15e5094d5cde3f3b0642d645ef1de0397-dirty", "python": "3.11.16", "started": 1791725951.6984026}
+{"type": "metric", "t": 1791725952.3958197, "name": "dev.bm25.own_share", "value": 0.7766990291262136, "events": 104}
+{"type": "metric", "t": 1791725952.3958197, "name": "dev.cross_encoder.own_share", "value": 0.8770226537216829, "events": 104}
+{"type": "metric", "t": 1791725952.3958197, "name": "dev.random.own_share", "value": 0.43042071197411, "events": 104}
+{"type": "metric", "t": 1791725952.3958197, "name": "test.bm25.own_share", "value": 0.805699481865285, "events": 130}
+{"type": "metric", "t": 1791725952.3968184, "name": "test.cross_encoder.own_share", "value": 0.8782383419689119, "events": 130}
+{"type": "metric", "t": 1791725952.3968184, "name": "test.random.own_share", "value": 0.5207253886010362, "events": 130}
