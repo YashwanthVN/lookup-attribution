@@ -1,0 +1,9 @@
+hidden,mode,K,events_with_k_eff_below_K,events
+8,keep,1,0,130
+8,mask,1,0,130
+8,keep,2,0,130
+8,mask,2,4,130
+16,keep,1,0,130
+16,mask,1,0,130
+16,keep,2,0,130
+16,mask,2,4,130
