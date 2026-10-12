@@ -1,0 +1,2 @@
+{"type": "meta", "run_id": "g8_evidence_attention-20261012-081554-73dd8d", "experiment": "g8_evidence_attention", "seed": 42, "config": {"k": 3, "hidden": 8}, "config_hash": "dabb122807fc", "git_sha": "ca74fa2a64ce2a9925aa84582e66dd449b92f646-dirty", "python": "3.11.16", "started": 1791773154.2289782}
+{"type": "metric", "t": 1791773156.3362222, "name": "own_share", "value": 0.5492227979274611}

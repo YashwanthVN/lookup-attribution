@@ -370,5 +370,11 @@
     "retrieved": "2026-10-11",
     "sha256": "0c19c00905a4a408edaaee2ddccecf9ffb418f515e538f5f80396c0a3fe22d21",
     "bytes": 162378
+  },
+  "data/processed/g8_evidence_attention.parquet": {
+    "source": "derived: G8 top-3 P2 evidence for the attention condition (test only, seed-averaged hidden-8 weights)",
+    "retrieved": "2026-10-12",
+    "sha256": "71c383118258efc410edb94fa9ac0e5a21021660a7419961015795e7e12d7050",
+    "bytes": 53526
   }
 }
