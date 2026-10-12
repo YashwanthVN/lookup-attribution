@@ -1,0 +1,4 @@
+{"type": "meta", "run_id": "g8_generate_test-20261012-101713-5f71b6", "experiment": "g8_generate_test", "seed": 42, "config": {"gen_model": "gemini-3.1-flash-lite", "judge_model": "gemini-2.5-flash", "k": 3, "dev_events": 15, "seed": 8, "judge_batch": 5, "prompt_hash": "97d07eb295c93303"}, "config_hash": "f77fceffc05a", "git_sha": "cdfe1aa3fe987418a42500e52e2a91e20dadf258-dirty", "python": "3.11.16", "started": 1791780433.8553827}
+{"type": "generated", "t": 1791780861.8353024, "event_id": "INE545U01014|2026-04-29", "condition": "random", "ok": false, "abstain": null, "rounds": 1}
+{"type": "generated", "t": 1791781292.4909494, "event_id": "INE545U01014|2026-04-29", "condition": "bm25", "ok": false, "abstain": null, "rounds": 1}
+{"type": "generated", "t": 1791781723.1214247, "event_id": "INE545U01014|2026-04-29", "condition": "cross_encoder", "ok": false, "abstain": null, "rounds": 1}
