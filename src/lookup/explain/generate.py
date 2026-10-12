@@ -85,5 +85,6 @@ def generate_explanation(client, model: str, prompt: str, n_evidence: int, retri
             time.sleep(next_sleep(attempt, is_rate_limit(last_err), sleep_s, rate_limit_base_s))
     if parsed is not None and parsed["ok"]:
         return {"ok": True, "abstain": parsed["abstain"], "sentences": parsed["sentences"], "raw": raw,
-                "attempts": attempt + 1, "error": None}
-    return {"ok": False, "abstain": None, "sentences": [], "raw": raw, "attempts": attempt + 1, "error": last_err}
+                "attempts": attempt + 1, "error": None, "rate_limited": False}
+    return {"ok": False, "abstain": None, "sentences": [], "raw": raw, "attempts": attempt + 1, "error": last_err,
+            "rate_limited": is_rate_limit(last_err)}

@@ -121,3 +121,10 @@ def test_items_from_generations_resolves_cites_uses_full_pool_and_skips_abstenti
     assert ce["pool"] == [{"title": "t0", "hours_before_open": 1.0}, {"title": "t1", "hours_before_open": 2.0}, {"title": "t2", "hours_before_open": 3.0}]
     assert ce["sentences"][0]["cite_titles"] == ["t0"] and ce["sentences"][1]["cite_titles"] == [] and ce["ar"] == 0.05
     assert "cross_encoder" not in build_judge_prompt([ce]) and "condition" not in build_judge_prompt([ce]).lower().split("items:")[1]
+
+
+def test_judge_flags_rate_limit_failures(sleeps):
+    out = judge_explanations(FakeClient([RuntimeError("429 quota")] * 2), "m", [ITEM], retries=2)
+    assert out[0]["ok"] is False and out[0]["rate_limited"] is True
+    out2 = judge_explanations(FakeClient(["garbage"] * 2), "m", [ITEM], retries=2)
+    assert out2[0]["rate_limited"] is False

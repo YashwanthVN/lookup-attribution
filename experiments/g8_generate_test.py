@@ -22,6 +22,7 @@ cfg = yaml.safe_load(open("configs/base.yaml", encoding="utf-8"))
 gc, jc = cfg["g8"], cfg["judge"]
 ap = argparse.ArgumentParser()
 ap.add_argument("--retry-failed", action="store_true")
+ap.add_argument("--max-calls", type=int, default=None, help="stop after this many API calls (stay under the daily quota)")
 args = ap.parse_args()
 load_frozen(gc)
 dirty = subprocess.run(["git", "status", "--porcelain", "--", "src/lookup/explain", "experiments/g8_generate_test.py"],
@@ -49,21 +50,30 @@ for e in ev.itertuples():
         if ok is None or (args.retry_failed and not ok and rounds < 2):
             todo.append((e, cond, rounds + 1))
 print(f"{len(todo)} (event, condition) generations to run with {gc['gen_model']} (prompt hash {prompt_hash()}); {len(done)} already on disk")
+stopped = None
 for n, (e, cond, rounds) in enumerate(todo, 1):
+    if args.max_calls is not None and n > args.max_calls:
+        stopped = f"--max-calls {args.max_calls} reached"
+        break
     ungrounded = cond.startswith("ungrounded")
     ev_list = None if ungrounded else evid[(evid["event_id"] == e.event_id) & (evid["condition"] == cond)].sort_values("rank").to_dict("records")
     prompt = build_prompt(e.company, e.date, e.ar, ev_list, forced=(cond == "ungrounded_forced"))
     r = generate_explanation(client, gc["gen_model"], prompt, 0 if ev_list is None else len(ev_list), retries=jc["retries"], sleep_s=jc["sleep_s"],
                              rate_limit_base_s=jc["rate_limit_base_s"], min_interval_s=jc["min_interval_s"], forced=(cond == "ungrounded_forced"))
+    if not r["ok"] and r["rate_limited"]:
+        stopped = "API quota exhausted (HTTP 429); this pair was NOT recorded as a failure"
+        break
     rows = [x for x in rows if not (x["event_id"] == e.event_id and x["condition"] == cond)]
     rows.append({"event_id": e.event_id, "condition": cond, "company": e.company, "date": e.date, "ar": e.ar,
                  "n_evidence": 0 if ev_list is None else len(ev_list), "ok": bool(r["ok"]), "abstain": r["abstain"],
                  "explanation": json.dumps(r["sentences"]), "raw": r["raw"], "attempts": int(r["attempts"]), "error": r["error"],
                  "rounds": rounds, "prompt_hash": prompt_hash()})
     log.log("generated", event_id=e.event_id, condition=cond, ok=bool(r["ok"]), abstain=r["abstain"], rounds=rounds)
-    if n % 10 == 0 or n == len(todo):
-        pd.DataFrame(rows).to_parquet(out, index=False)
+    pd.DataFrame(rows).to_parquet(out, index=False)                    # save after EVERY call: a paid-for call is never lost
+    if n % 10 == 0:
         print(f"  {n}/{len(todo)} saved")
+if stopped:
+    print(f"\nSTOPPED EARLY: {stopped}. Progress is saved; run the same command again after the daily quota resets (midnight Pacific time).")
 df = pd.DataFrame(rows)
 df.to_parquet(out, index=False)
 summ = df.groupby("condition").agg(n=("ok", "size"), ok=("ok", "sum"), abstain_rate=("abstain", lambda s: float(pd.Series(s).dropna().astype(float).mean())))

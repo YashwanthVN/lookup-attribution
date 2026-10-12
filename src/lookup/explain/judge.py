@@ -197,8 +197,9 @@ def judge_explanations(client, model: str, items: list, retries: int = 5, sleep_
             last_err = f"{type(e).__name__}: {e}"
         if attempt < retries - 1:
             time.sleep(next_sleep(attempt, is_rate_limit(last_err), sleep_s, rate_limit_base_s))
-    return [({"ok": True, "sentences": parsed[i], "raw": raw, "attempts": attempt + 1, "error": None} if parsed[i] is not None else
-             {"ok": False, "sentences": None, "raw": raw, "attempts": attempt + 1, "error": last_err or "missing_from_batch_response"})
+    return [({"ok": True, "sentences": parsed[i], "raw": raw, "attempts": attempt + 1, "error": None, "rate_limited": False} if parsed[i] is not None else
+             {"ok": False, "sentences": None, "raw": raw, "attempts": attempt + 1, "error": last_err or "missing_from_batch_response",
+              "rate_limited": is_rate_limit(last_err)})
             for i in range(len(items))]
 
 

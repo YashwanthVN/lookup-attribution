@@ -21,6 +21,7 @@ cfg = yaml.safe_load(open("configs/base.yaml", encoding="utf-8"))
 gc, jc = cfg["g8"], cfg["judge"]
 ap = argparse.ArgumentParser()
 ap.add_argument("--retry-failed", action="store_true")
+ap.add_argument("--max-calls", type=int, default=None, help="stop after this many API requests (stay under the daily quota)")
 args = ap.parse_args()
 load_frozen(gc)
 dirty = subprocess.run(["git", "status", "--porcelain", "--", "src/lookup/explain", "experiments/g8_judge_test.py"],
@@ -52,10 +53,17 @@ B = gc["judge_batch"]
 print(f"{len(todo)} answered explanations to judge with {gc['judge_model']} (judge hash {judge_hash()}) in {-(-len(todo) // B)} batches; "
       f"{len(stat)} already on disk")
 rows, srows = sent.to_dict("records") if len(sent) else [], stat.to_dict("records")
+stopped = None
 for b in range(0, len(todo), B):
+    if args.max_calls is not None and b // B >= args.max_calls:
+        stopped = f"--max-calls {args.max_calls} reached"
+        break
     batch = todo[b:b + B]
     res = judge_explanations(client, gc["judge_model"], [t[0] for t in batch], retries=jc["retries"], sleep_s=jc["sleep_s"],
                              rate_limit_base_s=jc["rate_limit_base_s"], min_interval_s=jc["min_interval_s"])
+    if any(r["rate_limited"] for r in res):
+        stopped = "API quota exhausted (HTTP 429); this batch was NOT recorded as failed"
+        break
     for (it, rounds), r in zip(batch, res):
         srows = [x for x in srows if not (x["event_id"] == it["event_id"] and x["condition"] == it["condition"])]
         srows.append({"event_id": it["event_id"], "condition": it["condition"], "ok": bool(r["ok"]), "rounds": rounds,
@@ -71,6 +79,8 @@ for b in range(0, len(todo), B):
     pd.DataFrame(rows).to_parquet(sent_path, index=False)
     pd.DataFrame(srows).to_parquet(stat_path, index=False)
     print(f"  {min(b + B, len(todo))}/{len(todo)} saved")
+if stopped:
+    print(f"\nSTOPPED EARLY: {stopped}. Progress is saved; run the same command again after the quota resets (midnight Pacific time).")
 df, st = pd.DataFrame(rows), pd.DataFrame(srows)
 print(f"\nexplanations judged ok: {int(st['ok'].sum())}/{len(st)}; failed: {int((~st['ok']).sum())}; sentences labelled: {len(df)}")
 if len(df):

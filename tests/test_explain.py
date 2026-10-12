@@ -209,3 +209,11 @@ def test_prompt_hash_changes_with_forced_template(monkeypatch):
     h = pr.prompt_hash()
     monkeypatch.setattr(pr, "FORCED_RULES", pr.FORCED_RULES + " x")
     assert pr.prompt_hash() != h
+
+
+def test_rate_limit_failure_is_flagged_so_callers_can_stop_instead_of_recording_it(sleeps):
+    r = generate_explanation(FakeClient([RuntimeError("429 RESOURCE_EXHAUSTED: quota exceeded")] * 3), "m", "p", 2, retries=3)
+    assert not r["ok"] and r["rate_limited"] is True
+    r2 = generate_explanation(FakeClient(["not json"] * 2), "m", "p", 2, retries=2)
+    assert not r2["ok"] and r2["rate_limited"] is False                            # a model/format failure is NOT a quota failure
+    assert generate_explanation(FakeClient([_ok()]), "m", "p", 2)["rate_limited"] is False
