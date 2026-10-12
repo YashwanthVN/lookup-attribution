@@ -374,3 +374,8 @@ Rank P2 candidates by attention weight; score with event_metrics() against G3b t
 - Added secondary metric: relevant supported yield = number of factual sentences labelled supported_by_cited whose cited headlines include at least one item the G3b judge labelled relevant (existing labels, no new judging).
 - Added audit reporting: within-label agreement (human vs judge for judge-supported and judge-unsupported sentences) alongside Cohen's kappa; the kappa >= 0.6 gate is unchanged.
 - The dev run contained 2 non_factual and 0 restates_move sentences, so those judge categories are not validated by dev review; the human audit is the check.
+
+## G8/G9 freeze note (recorded before any test generation)
+- Generator prompt v2 and judge prompt v2 are frozen as they stand after the dev review (data/g8_prompts.json). The dev judge v2 run changed 8 of 96 labels vs v1: 5 clearly corrective, 1 debatable (Bandhan forced "sector-wide buying interest"), 1 mislabelled as contradicted instead of unsupported (Ashok Leyland forced). The primary metric counts unsupported and contradicted together, so it is unaffected; the two labels are reported merged.
+- All 96 dev sentences were factual claims, so the judge's non_factual and restates_move categories are not validated by dev review; the human audit is the check.
+- Test phase order: freeze; attention evidence; test generation (6 conditions x 130 events, resumable); test judging; blind audit of 100 sentences; scoring behind the kappa >= 0.6 gate. No prompt or setting may change after test generation starts.
