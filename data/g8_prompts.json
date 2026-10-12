@@ -1,0 +1,16 @@
+{
+  "generator_hash": "97d07eb295c93303",
+  "judge_hash": "a7e3eac506c0bfc7",
+  "gen_model": "gemini-3.1-flash-lite",
+  "judge_model": "gemini-2.5-flash",
+  "k": 3,
+  "judge_batch": 5,
+  "conditions": [
+    "ungrounded",
+    "ungrounded_forced",
+    "random",
+    "bm25",
+    "cross_encoder",
+    "attention"
+  ]
+}
