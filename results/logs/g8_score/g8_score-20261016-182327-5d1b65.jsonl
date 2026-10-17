@@ -1,0 +1,1 @@
+{"type": "meta", "run_id": "g8_score-20261016-182327-5d1b65", "experiment": "g8_score", "seed": 42, "config": {"kappa_gate": 0.6, "n_boot": 2000}, "config_hash": "979a3c47de4b", "git_sha": "5c9c5e8c46ccd8a0db3b64f24b4ac0b7a870397f-dirty", "python": "3.11.16", "started": 1792155207.2105877}

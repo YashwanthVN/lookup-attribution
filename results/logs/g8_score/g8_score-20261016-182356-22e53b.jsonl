@@ -1,0 +1,25 @@
+{"type": "meta", "run_id": "g8_score-20261016-182356-22e53b", "experiment": "g8_score", "seed": 42, "config": {"kappa_gate": 0.6, "n_boot": 2000}, "config_hash": "979a3c47de4b", "git_sha": "5c9c5e8c46ccd8a0db3b64f24b4ac0b7a870397f-dirty", "python": "3.11.16", "started": 1792155236.3834631}
+{"type": "metric", "t": 1792155236.536934, "name": "audit.agreement", "value": 1.0, "n": 100}
+{"type": "metric", "t": 1792155236.536934, "name": "audit.kappa", "value": 1.0, "n": 100}
+{"type": "metric", "t": 1792155236.536934, "name": "audit.human_agrees_when_judge_supported", "value": 1.0, "n": 100}
+{"type": "metric", "t": 1792155236.536934, "name": "audit.human_agrees_when_judge_unsupported", "value": 1.0, "n": 100}
+{"type": "metric", "t": 1792155238.6397107, "name": "paired.cross_encoder-ungrounded_forced.unsupported_or_contradicted", "value": -2.9307692307692306, "lo": -2.976923076923077, "hi": -2.876923076923077, "role": "primary", "n": 130}
+{"type": "metric", "t": 1792155238.6560664, "name": "paired.cross_encoder-ungrounded_forced.supported", "value": 1.3923076923076922, "lo": 1.2, "hi": 1.5692307692307692, "role": "primary", "n": 130}
+{"type": "metric", "t": 1792155238.6681046, "name": "paired.cross_encoder-ungrounded_forced.relevant_supported", "value": 1.376923076923077, "lo": 1.1921153846153847, "hi": 1.5538461538461539, "role": "secondary", "n": 130}
+{"type": "metric", "t": 1792155238.6791475, "name": "paired.cross_encoder-ungrounded_forced.abstain", "value": 0.2846153846153846, "lo": 0.2151923076923077, "hi": 0.36923076923076925, "role": "secondary", "n": 130}
+{"type": "metric", "t": 1792155238.6927016, "name": "paired.cross_encoder-ungrounded.unsupported_or_contradicted", "value": 0.015384615384615385, "lo": 0.0, "hi": 0.038461538461538464, "role": "secondary", "n": 130}
+{"type": "metric", "t": 1792155238.7155862, "name": "paired.cross_encoder-ungrounded.supported", "value": 1.4307692307692308, "lo": 1.2384615384615385, "hi": 1.6076923076923078, "role": "secondary", "n": 130}
+{"type": "metric", "t": 1792155238.7461655, "name": "paired.cross_encoder-ungrounded.relevant_supported", "value": 1.376923076923077, "lo": 1.1921153846153847, "hi": 1.5538461538461539, "role": "secondary", "n": 130}
+{"type": "metric", "t": 1792155238.7573779, "name": "paired.cross_encoder-ungrounded.abstain", "value": -0.7153846153846154, "lo": -0.7848076923076923, "hi": -0.6307692307692307, "role": "secondary", "n": 130}
+{"type": "metric", "t": 1792155238.7686222, "name": "paired.cross_encoder-bm25.unsupported_or_contradicted", "value": 0.015384615384615385, "lo": 0.0, "hi": 0.038461538461538464, "role": "secondary", "n": 130}
+{"type": "metric", "t": 1792155238.7791007, "name": "paired.cross_encoder-bm25.supported", "value": 0.11538461538461539, "lo": -0.015384615384615385, "hi": 0.24615384615384617, "role": "secondary", "n": 130}
+{"type": "metric", "t": 1792155238.7901304, "name": "paired.cross_encoder-bm25.relevant_supported", "value": 0.08461538461538462, "lo": -0.038461538461538464, "hi": 0.2076923076923077, "role": "secondary", "n": 130}
+{"type": "metric", "t": 1792155238.8005629, "name": "paired.cross_encoder-bm25.abstain", "value": -0.03076923076923077, "lo": -0.08461538461538462, "hi": 0.023076923076923078, "role": "secondary", "n": 130}
+{"type": "metric", "t": 1792155238.8116713, "name": "paired.cross_encoder-random.unsupported_or_contradicted", "value": 0.0, "lo": -0.03076923076923077, "hi": 0.03076923076923077, "role": "secondary", "n": 130}
+{"type": "metric", "t": 1792155238.8226352, "name": "paired.cross_encoder-random.supported", "value": 0.46153846153846156, "lo": 0.27692307692307694, "hi": 0.6461538461538462, "role": "secondary", "n": 130}
+{"type": "metric", "t": 1792155238.833899, "name": "paired.cross_encoder-random.relevant_supported", "value": 0.4153846153846154, "lo": 0.23846153846153847, "hi": 0.6, "role": "secondary", "n": 130}
+{"type": "metric", "t": 1792155238.8445363, "name": "paired.cross_encoder-random.abstain", "value": -0.17692307692307693, "lo": -0.26153846153846155, "hi": -0.09230769230769231, "role": "secondary", "n": 130}
+{"type": "metric", "t": 1792155238.855837, "name": "paired.cross_encoder-attention.unsupported_or_contradicted", "value": 0.007692307692307693, "lo": -0.015384615384615385, "hi": 0.038461538461538464, "role": "secondary", "n": 130}
+{"type": "metric", "t": 1792155238.866942, "name": "paired.cross_encoder-attention.supported", "value": 0.4230769230769231, "lo": 0.24615384615384617, "hi": 0.5923076923076923, "role": "secondary", "n": 130}
+{"type": "metric", "t": 1792155238.8780727, "name": "paired.cross_encoder-attention.relevant_supported", "value": 0.4153846153846154, "lo": 0.25384615384615383, "hi": 0.5771153846153835, "role": "secondary", "n": 130}
+{"type": "metric", "t": 1792155238.8891633, "name": "paired.cross_encoder-attention.abstain", "value": -0.16153846153846155, "lo": -0.23846153846153847, "hi": -0.08461538461538462, "role": "secondary", "n": 130}

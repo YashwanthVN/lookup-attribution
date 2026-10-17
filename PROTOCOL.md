@@ -379,3 +379,14 @@ Rank P2 candidates by attention weight; score with event_metrics() against G3b t
 - Generator prompt v2 and judge prompt v2 are frozen as they stand after the dev review (data/g8_prompts.json). The dev judge v2 run changed 8 of 96 labels vs v1: 5 clearly corrective, 1 debatable (Bandhan forced "sector-wide buying interest"), 1 mislabelled as contradicted instead of unsupported (Ashok Leyland forced). The primary metric counts unsupported and contradicted together, so it is unaffected; the two labels are reported merged.
 - All 96 dev sentences were factual claims, so the judge's non_factual and restates_move categories are not validated by dev review; the human audit is the check.
 - Test phase order: freeze; attention evidence; test generation (6 conditions x 130 events, resumable); test judging; blind audit of 100 sentences; scoring behind the kappa >= 0.6 gate. No prompt or setting may change after test generation starts.
+
+## G8/G9 results note (recorded after scoring; numbers in results/tables/g9_*.csv)
+- Test generation: 780 pairs, 0 failures. Test judging: 454 answered explanations judged, 0 failures. Human audit (n = 100, labelled by the project author blind to condition and judge label): agreement 100/100, kappa 1.0, gate passed. The sample is dominated by clear-cut sentences, so the audit validates the judge on easy cases; borderline inference and compound claims were rare and are not separately validated.
+- Primary: cross_encoder vs ungrounded_forced: unsupported-or-contradicted -2.931 [-2.977, -2.877] and supported +1.392 [+1.200, +1.569] per event. 98.7% of the forced baseline's factual sentences were unsupported by the available pre-open headlines (unsupported is not false; the generator's January 2025 cutoff precedes every test event, so this calibrates a naive prompt, not LLMs with later knowledge or retrieval).
+- Grounded conditions were near-perfectly faithful (unsupported 0.000 to 0.015 per event; citation precision 0.986 to 1.000), so faithfulness does not separate retrievers. Retrieval quality shows in yield: relevant supported sentences per event cross_encoder 1.377, bm25 1.292, attention 0.962, random 0.962 (cross_encoder minus attention +0.415 [+0.254, +0.577]; cross_encoder minus bm25 +0.085 [-0.038, +0.208]).
+- Abstention tracks the evidence: 94 to 100% when the evidence shown contained no G3b-relevant item (cross_encoder 2 of 3), 26 to 31% when it did, independent of retriever.
+
+## Known limitations (G8/G9 additions)
+- Supported means stated by a headline title, not that the headline explains the move; explanatory adequacy was not evaluated by humans.
+- Generator and judge are from the same model family; the judge sees citations.
+- Single labeller, n = 100, perfect agreement; sample dominated by clear-cut sentences.

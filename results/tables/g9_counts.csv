@@ -1,0 +1,7 @@
+condition,events,failed_generation,abstained,answered,judged,judge_failed
+attention,130,0,58.0,72.0,72.0,0.0
+bm25,130,0,41.0,89.0,89.0,0.0
+cross_encoder,130,0,37.0,93.0,93.0,0.0
+random,130,0,60.0,70.0,70.0,0.0
+ungrounded,130,0,130.0,0.0,0.0,0.0
+ungrounded_forced,130,0,0.0,130.0,130.0,0.0

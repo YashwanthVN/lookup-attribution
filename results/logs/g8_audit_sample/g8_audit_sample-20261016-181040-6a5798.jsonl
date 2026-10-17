@@ -1,0 +1,3 @@
+{"type": "meta", "run_id": "g8_audit_sample-20261016-181040-6a5798", "experiment": "g8_audit_sample", "seed": 42, "config": {"n": 100}, "config_hash": "6315485ec72c", "git_sha": "5c9c5e8c46ccd8a0db3b64f24b4ac0b7a870397f-dirty", "python": "3.11.16", "started": 1792154441.1362095}
+{"type": "metric", "t": 1792154441.3509805, "name": "n_sampled", "value": 100.0}
+{"type": "metric", "t": 1792154441.3535156, "name": "judge_supported_share", "value": 0.58}

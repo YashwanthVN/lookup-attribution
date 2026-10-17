@@ -1,0 +1,2 @@
+n,agreement,kappa,human_pos_rate,judge_pos_rate,judge_supported_n,human_agrees_when_judge_supported,judge_unsupported_n,human_agrees_when_judge_unsupported
+100,1.0,1.0,0.58,0.58,58,1.0,42,1.0
