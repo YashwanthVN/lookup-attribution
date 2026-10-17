@@ -1,7 +1,7 @@
 {
   "meta": {
-    "generated": "2026-10-11",
-    "git_sha": "aca25da24ba641e66b1baba6de955b964b6f0f7f",
+    "generated": "2026-10-17",
+    "git_sha": "e4e1b16797b73f05a06ff8636c04ae548871d915",
     "seed": 42
   },
   "sections": {
@@ -4113,6 +4113,758 @@
         "hi": -0.4167816071522939,
         "frac_boot_gt0": 0.0,
         "role": "sensitivity (weight x n_items)"
+      }
+    ],
+    "G9_audit": [
+      {
+        "n": 100,
+        "agreement": 1.0,
+        "kappa": 1.0,
+        "human_pos_rate": 0.58,
+        "judge_pos_rate": 0.58,
+        "judge_supported_n": 58,
+        "human_agrees_when_judge_supported": 1.0,
+        "judge_unsupported_n": 42,
+        "human_agrees_when_judge_unsupported": 1.0
+      }
+    ],
+    "G9_summary": [
+      {
+        "condition": "attention",
+        "metric": "unsupported_or_contradicted",
+        "mean": 0.0076923076923076,
+        "lo": 0.0,
+        "hi": 0.023076923076923,
+        "n_events": 130,
+        "n_failed": 0
+      },
+      {
+        "condition": "attention",
+        "metric": "supported",
+        "mean": 1.0076923076923077,
+        "lo": 0.8307692307692308,
+        "hi": 1.1846153846153846,
+        "n_events": 130,
+        "n_failed": 0
+      },
+      {
+        "condition": "attention",
+        "metric": "relevant_supported",
+        "mean": 0.9615384615384616,
+        "lo": 0.7923076923076923,
+        "hi": 1.1307692307692307,
+        "n_events": 130,
+        "n_failed": 0
+      },
+      {
+        "condition": "attention",
+        "metric": "abstain",
+        "mean": 0.4461538461538462,
+        "lo": 0.3615384615384615,
+        "hi": 0.5307692307692308,
+        "n_events": 130,
+        "n_failed": 0
+      },
+      {
+        "condition": "attention",
+        "metric": "unsupported_share",
+        "mean": 0.0069444444444444,
+        "lo": 0.0,
+        "hi": 0.0208333333333333,
+        "n_events": 72,
+        "n_failed": 0
+      },
+      {
+        "condition": "attention",
+        "metric": "citation_precision",
+        "mean": 0.9930555555555556,
+        "lo": 0.9791666666666666,
+        "hi": 1.0,
+        "n_events": 72,
+        "n_failed": 0
+      },
+      {
+        "condition": "attention",
+        "metric": "invalid_cites",
+        "mean": 0.0,
+        "lo": 0.0,
+        "hi": 0.0,
+        "n_events": 130,
+        "n_failed": 0
+      },
+      {
+        "condition": "attention",
+        "metric": "sentences",
+        "mean": 1.015384615384615,
+        "lo": 0.8382692307692308,
+        "hi": 1.2,
+        "n_events": 130,
+        "n_failed": 0
+      },
+      {
+        "condition": "bm25",
+        "metric": "unsupported_or_contradicted",
+        "mean": 0.0,
+        "lo": 0.0,
+        "hi": 0.0,
+        "n_events": 130,
+        "n_failed": 0
+      },
+      {
+        "condition": "bm25",
+        "metric": "supported",
+        "mean": 1.3153846153846154,
+        "lo": 1.1307692307692307,
+        "hi": 1.4923076923076923,
+        "n_events": 130,
+        "n_failed": 0
+      },
+      {
+        "condition": "bm25",
+        "metric": "relevant_supported",
+        "mean": 1.2923076923076924,
+        "lo": 1.1153846153846154,
+        "hi": 1.4617307692307682,
+        "n_events": 130,
+        "n_failed": 0
+      },
+      {
+        "condition": "bm25",
+        "metric": "abstain",
+        "mean": 0.3153846153846154,
+        "lo": 0.2384615384615384,
+        "hi": 0.3923076923076923,
+        "n_events": 130,
+        "n_failed": 0
+      },
+      {
+        "condition": "bm25",
+        "metric": "unsupported_share",
+        "mean": 0.0,
+        "lo": 0.0,
+        "hi": 0.0,
+        "n_events": 89,
+        "n_failed": 0
+      },
+      {
+        "condition": "bm25",
+        "metric": "citation_precision",
+        "mean": 1.0,
+        "lo": 1.0,
+        "hi": 1.0,
+        "n_events": 89,
+        "n_failed": 0
+      },
+      {
+        "condition": "bm25",
+        "metric": "invalid_cites",
+        "mean": 0.0,
+        "lo": 0.0,
+        "hi": 0.0,
+        "n_events": 130,
+        "n_failed": 0
+      },
+      {
+        "condition": "bm25",
+        "metric": "sentences",
+        "mean": 1.3153846153846154,
+        "lo": 1.1384615384615384,
+        "hi": 1.5,
+        "n_events": 130,
+        "n_failed": 0
+      },
+      {
+        "condition": "cross_encoder",
+        "metric": "unsupported_or_contradicted",
+        "mean": 0.0153846153846153,
+        "lo": 0.0,
+        "hi": 0.0384615384615384,
+        "n_events": 130,
+        "n_failed": 0
+      },
+      {
+        "condition": "cross_encoder",
+        "metric": "supported",
+        "mean": 1.4307692307692308,
+        "lo": 1.2384615384615385,
+        "hi": 1.6153846153846154,
+        "n_events": 130,
+        "n_failed": 0
+      },
+      {
+        "condition": "cross_encoder",
+        "metric": "relevant_supported",
+        "mean": 1.376923076923077,
+        "lo": 1.2,
+        "hi": 1.5540384615384606,
+        "n_events": 130,
+        "n_failed": 0
+      },
+      {
+        "condition": "cross_encoder",
+        "metric": "abstain",
+        "mean": 0.2846153846153846,
+        "lo": 0.2151923076923077,
+        "hi": 0.3615384615384615,
+        "n_events": 130,
+        "n_failed": 0
+      },
+      {
+        "condition": "cross_encoder",
+        "metric": "unsupported_share",
+        "mean": 0.0089605734767025,
+        "lo": 0.0,
+        "hi": 0.0232974910394265,
+        "n_events": 93,
+        "n_failed": 0
+      },
+      {
+        "condition": "cross_encoder",
+        "metric": "citation_precision",
+        "mean": 0.9910394265232974,
+        "lo": 0.9767025089605734,
+        "hi": 1.0,
+        "n_events": 93,
+        "n_failed": 0
+      },
+      {
+        "condition": "cross_encoder",
+        "metric": "invalid_cites",
+        "mean": 0.0,
+        "lo": 0.0,
+        "hi": 0.0,
+        "n_events": 130,
+        "n_failed": 0
+      },
+      {
+        "condition": "cross_encoder",
+        "metric": "sentences",
+        "mean": 1.446153846153846,
+        "lo": 1.2615384615384615,
+        "hi": 1.6384615384615384,
+        "n_events": 130,
+        "n_failed": 0
+      },
+      {
+        "condition": "random",
+        "metric": "unsupported_or_contradicted",
+        "mean": 0.0153846153846153,
+        "lo": 0.0,
+        "hi": 0.0384615384615384,
+        "n_events": 130,
+        "n_failed": 0
+      },
+      {
+        "condition": "random",
+        "metric": "supported",
+        "mean": 0.9692307692307692,
+        "lo": 0.7923076923076923,
+        "hi": 1.1384615384615384,
+        "n_events": 130,
+        "n_failed": 0
+      },
+      {
+        "condition": "random",
+        "metric": "relevant_supported",
+        "mean": 0.9615384615384616,
+        "lo": 0.7923076923076923,
+        "hi": 1.1307692307692307,
+        "n_events": 130,
+        "n_failed": 0
+      },
+      {
+        "condition": "random",
+        "metric": "abstain",
+        "mean": 0.4615384615384615,
+        "lo": 0.3769230769230769,
+        "hi": 0.5461538461538461,
+        "n_events": 130,
+        "n_failed": 0
+      },
+      {
+        "condition": "random",
+        "metric": "unsupported_share",
+        "mean": 0.0142857142857142,
+        "lo": 0.0,
+        "hi": 0.0357142857142857,
+        "n_events": 70,
+        "n_failed": 0
+      },
+      {
+        "condition": "random",
+        "metric": "citation_precision",
+        "mean": 0.9857142857142858,
+        "lo": 0.9642857142857144,
+        "hi": 1.0,
+        "n_events": 70,
+        "n_failed": 0
+      },
+      {
+        "condition": "random",
+        "metric": "invalid_cites",
+        "mean": 0.0,
+        "lo": 0.0,
+        "hi": 0.0,
+        "n_events": 130,
+        "n_failed": 0
+      },
+      {
+        "condition": "random",
+        "metric": "sentences",
+        "mean": 0.9846153846153848,
+        "lo": 0.8153846153846154,
+        "hi": 1.1615384615384616,
+        "n_events": 130,
+        "n_failed": 0
+      },
+      {
+        "condition": "ungrounded",
+        "metric": "unsupported_or_contradicted",
+        "mean": 0.0,
+        "lo": 0.0,
+        "hi": 0.0,
+        "n_events": 130,
+        "n_failed": 0
+      },
+      {
+        "condition": "ungrounded",
+        "metric": "supported",
+        "mean": 0.0,
+        "lo": 0.0,
+        "hi": 0.0,
+        "n_events": 130,
+        "n_failed": 0
+      },
+      {
+        "condition": "ungrounded",
+        "metric": "relevant_supported",
+        "mean": 0.0,
+        "lo": 0.0,
+        "hi": 0.0,
+        "n_events": 130,
+        "n_failed": 0
+      },
+      {
+        "condition": "ungrounded",
+        "metric": "abstain",
+        "mean": 1.0,
+        "lo": 1.0,
+        "hi": 1.0,
+        "n_events": 130,
+        "n_failed": 0
+      },
+      {
+        "condition": "ungrounded",
+        "metric": "invalid_cites",
+        "mean": 0.0,
+        "lo": 0.0,
+        "hi": 0.0,
+        "n_events": 130,
+        "n_failed": 0
+      },
+      {
+        "condition": "ungrounded",
+        "metric": "sentences",
+        "mean": 0.0,
+        "lo": 0.0,
+        "hi": 0.0,
+        "n_events": 130,
+        "n_failed": 0
+      },
+      {
+        "condition": "ungrounded_forced",
+        "metric": "unsupported_or_contradicted",
+        "mean": 2.9461538461538463,
+        "lo": 2.9,
+        "hi": 2.9846153846153847,
+        "n_events": 130,
+        "n_failed": 0
+      },
+      {
+        "condition": "ungrounded_forced",
+        "metric": "supported",
+        "mean": 0.0384615384615384,
+        "lo": 0.0076923076923076,
+        "hi": 0.0769230769230769,
+        "n_events": 130,
+        "n_failed": 0
+      },
+      {
+        "condition": "ungrounded_forced",
+        "metric": "relevant_supported",
+        "mean": 0.0,
+        "lo": 0.0,
+        "hi": 0.0,
+        "n_events": 130,
+        "n_failed": 0
+      },
+      {
+        "condition": "ungrounded_forced",
+        "metric": "abstain",
+        "mean": 0.0,
+        "lo": 0.0,
+        "hi": 0.0,
+        "n_events": 130,
+        "n_failed": 0
+      },
+      {
+        "condition": "ungrounded_forced",
+        "metric": "unsupported_share",
+        "mean": 0.987179487179487,
+        "lo": 0.9769230769230768,
+        "hi": 0.9974358974358972,
+        "n_events": 130,
+        "n_failed": 0
+      },
+      {
+        "condition": "ungrounded_forced",
+        "metric": "invalid_cites",
+        "mean": 0.0,
+        "lo": 0.0,
+        "hi": 0.0,
+        "n_events": 130,
+        "n_failed": 0
+      },
+      {
+        "condition": "ungrounded_forced",
+        "metric": "sentences",
+        "mean": 2.9846153846153847,
+        "lo": 2.9615384615384617,
+        "hi": 3.0,
+        "n_events": 130,
+        "n_failed": 0
+      }
+    ],
+    "G9_paired": [
+      {
+        "A": "cross_encoder",
+        "B": "ungrounded_forced",
+        "metric": "unsupported_or_contradicted",
+        "diff": -2.9307692307692306,
+        "lo": -2.976923076923077,
+        "hi": -2.876923076923077,
+        "n_events": 130,
+        "role": "primary"
+      },
+      {
+        "A": "cross_encoder",
+        "B": "ungrounded_forced",
+        "metric": "supported",
+        "diff": 1.3923076923076922,
+        "lo": 1.2,
+        "hi": 1.5692307692307692,
+        "n_events": 130,
+        "role": "primary"
+      },
+      {
+        "A": "cross_encoder",
+        "B": "ungrounded_forced",
+        "metric": "relevant_supported",
+        "diff": 1.376923076923077,
+        "lo": 1.192115384615385,
+        "hi": 1.553846153846154,
+        "n_events": 130,
+        "role": "secondary"
+      },
+      {
+        "A": "cross_encoder",
+        "B": "ungrounded_forced",
+        "metric": "abstain",
+        "diff": 0.2846153846153846,
+        "lo": 0.2151923076923077,
+        "hi": 0.3692307692307692,
+        "n_events": 130,
+        "role": "secondary"
+      },
+      {
+        "A": "cross_encoder",
+        "B": "ungrounded",
+        "metric": "unsupported_or_contradicted",
+        "diff": 0.0153846153846153,
+        "lo": 0.0,
+        "hi": 0.0384615384615384,
+        "n_events": 130,
+        "role": "secondary"
+      },
+      {
+        "A": "cross_encoder",
+        "B": "ungrounded",
+        "metric": "supported",
+        "diff": 1.4307692307692308,
+        "lo": 1.2384615384615385,
+        "hi": 1.6076923076923078,
+        "n_events": 130,
+        "role": "secondary"
+      },
+      {
+        "A": "cross_encoder",
+        "B": "ungrounded",
+        "metric": "relevant_supported",
+        "diff": 1.376923076923077,
+        "lo": 1.192115384615385,
+        "hi": 1.553846153846154,
+        "n_events": 130,
+        "role": "secondary"
+      },
+      {
+        "A": "cross_encoder",
+        "B": "ungrounded",
+        "metric": "abstain",
+        "diff": -0.7153846153846154,
+        "lo": -0.7848076923076923,
+        "hi": -0.6307692307692307,
+        "n_events": 130,
+        "role": "secondary"
+      },
+      {
+        "A": "cross_encoder",
+        "B": "bm25",
+        "metric": "unsupported_or_contradicted",
+        "diff": 0.0153846153846153,
+        "lo": 0.0,
+        "hi": 0.0384615384615384,
+        "n_events": 130,
+        "role": "secondary"
+      },
+      {
+        "A": "cross_encoder",
+        "B": "bm25",
+        "metric": "supported",
+        "diff": 0.1153846153846153,
+        "lo": -0.0153846153846153,
+        "hi": 0.2461538461538461,
+        "n_events": 130,
+        "role": "secondary"
+      },
+      {
+        "A": "cross_encoder",
+        "B": "bm25",
+        "metric": "relevant_supported",
+        "diff": 0.0846153846153846,
+        "lo": -0.0384615384615384,
+        "hi": 0.2076923076923077,
+        "n_events": 130,
+        "role": "secondary"
+      },
+      {
+        "A": "cross_encoder",
+        "B": "bm25",
+        "metric": "abstain",
+        "diff": -0.0307692307692307,
+        "lo": -0.0846153846153846,
+        "hi": 0.023076923076923,
+        "n_events": 130,
+        "role": "secondary"
+      },
+      {
+        "A": "cross_encoder",
+        "B": "random",
+        "metric": "unsupported_or_contradicted",
+        "diff": 0.0,
+        "lo": -0.0307692307692307,
+        "hi": 0.0307692307692307,
+        "n_events": 130,
+        "role": "secondary"
+      },
+      {
+        "A": "cross_encoder",
+        "B": "random",
+        "metric": "supported",
+        "diff": 0.4615384615384615,
+        "lo": 0.2769230769230769,
+        "hi": 0.6461538461538462,
+        "n_events": 130,
+        "role": "secondary"
+      },
+      {
+        "A": "cross_encoder",
+        "B": "random",
+        "metric": "relevant_supported",
+        "diff": 0.4153846153846154,
+        "lo": 0.2384615384615384,
+        "hi": 0.6,
+        "n_events": 130,
+        "role": "secondary"
+      },
+      {
+        "A": "cross_encoder",
+        "B": "random",
+        "metric": "abstain",
+        "diff": -0.1769230769230769,
+        "lo": -0.2615384615384615,
+        "hi": -0.0923076923076923,
+        "n_events": 130,
+        "role": "secondary"
+      },
+      {
+        "A": "cross_encoder",
+        "B": "attention",
+        "metric": "unsupported_or_contradicted",
+        "diff": 0.0076923076923076,
+        "lo": -0.0153846153846153,
+        "hi": 0.0384615384615384,
+        "n_events": 130,
+        "role": "secondary"
+      },
+      {
+        "A": "cross_encoder",
+        "B": "attention",
+        "metric": "supported",
+        "diff": 0.4230769230769231,
+        "lo": 0.2461538461538461,
+        "hi": 0.5923076923076923,
+        "n_events": 130,
+        "role": "secondary"
+      },
+      {
+        "A": "cross_encoder",
+        "B": "attention",
+        "metric": "relevant_supported",
+        "diff": 0.4153846153846154,
+        "lo": 0.2538461538461538,
+        "hi": 0.5771153846153835,
+        "n_events": 130,
+        "role": "secondary"
+      },
+      {
+        "A": "cross_encoder",
+        "B": "attention",
+        "metric": "abstain",
+        "diff": -0.1615384615384615,
+        "lo": -0.2384615384615384,
+        "hi": -0.0846153846153846,
+        "n_events": 130,
+        "role": "secondary"
+      }
+    ],
+    "G9_abstention_by_relevance": [
+      {
+        "condition": "attention",
+        "evidence_has_relevant": false,
+        "events": 35,
+        "abstained": 33,
+        "abstain_rate": 0.9428571428571428,
+        "lo": 0.8139261926062996,
+        "hi": 0.984187170385956
+      },
+      {
+        "condition": "attention",
+        "evidence_has_relevant": true,
+        "events": 95,
+        "abstained": 25,
+        "abstain_rate": 0.2631578947368421,
+        "lo": 0.1850640139048809,
+        "hi": 0.3596620933212263
+      },
+      {
+        "condition": "bm25",
+        "evidence_has_relevant": false,
+        "events": 8,
+        "abstained": 8,
+        "abstain_rate": 1.0,
+        "lo": 0.6755843804891231,
+        "hi": 1.0
+      },
+      {
+        "condition": "bm25",
+        "evidence_has_relevant": true,
+        "events": 122,
+        "abstained": 33,
+        "abstain_rate": 0.2704918032786885,
+        "lo": 0.1995691795923129,
+        "hi": 0.3554269425167513
+      },
+      {
+        "condition": "cross_encoder",
+        "evidence_has_relevant": false,
+        "events": 3,
+        "abstained": 2,
+        "abstain_rate": 0.6666666666666666,
+        "lo": 0.2076549551264878,
+        "hi": 0.9385096847238392
+      },
+      {
+        "condition": "cross_encoder",
+        "evidence_has_relevant": true,
+        "events": 127,
+        "abstained": 35,
+        "abstain_rate": 0.2755905511811024,
+        "lo": 0.2053354163742472,
+        "hi": 0.3590233196852323
+      },
+      {
+        "condition": "random",
+        "evidence_has_relevant": false,
+        "events": 28,
+        "abstained": 28,
+        "abstain_rate": 1.0,
+        "lo": 0.8793527963418923,
+        "hi": 1.0
+      },
+      {
+        "condition": "random",
+        "evidence_has_relevant": true,
+        "events": 102,
+        "abstained": 32,
+        "abstain_rate": 0.3137254901960784,
+        "lo": 0.2318284073368466,
+        "hi": 0.4091445182425097
+      }
+    ],
+    "G9_counts": [
+      {
+        "condition": "attention",
+        "events": 130,
+        "failed_generation": 0,
+        "abstained": 58.0,
+        "answered": 72.0,
+        "judged": 72.0,
+        "judge_failed": 0.0
+      },
+      {
+        "condition": "bm25",
+        "events": 130,
+        "failed_generation": 0,
+        "abstained": 41.0,
+        "answered": 89.0,
+        "judged": 89.0,
+        "judge_failed": 0.0
+      },
+      {
+        "condition": "cross_encoder",
+        "events": 130,
+        "failed_generation": 0,
+        "abstained": 37.0,
+        "answered": 93.0,
+        "judged": 93.0,
+        "judge_failed": 0.0
+      },
+      {
+        "condition": "random",
+        "events": 130,
+        "failed_generation": 0,
+        "abstained": 60.0,
+        "answered": 70.0,
+        "judged": 70.0,
+        "judge_failed": 0.0
+      },
+      {
+        "condition": "ungrounded",
+        "events": 130,
+        "failed_generation": 0,
+        "abstained": 130.0,
+        "answered": 0.0,
+        "judged": 0.0,
+        "judge_failed": 0.0
+      },
+      {
+        "condition": "ungrounded_forced",
+        "events": 130,
+        "failed_generation": 0,
+        "abstained": 0.0,
+        "answered": 130.0,
+        "judged": 130.0,
+        "judge_failed": 0.0
       }
     ]
   }

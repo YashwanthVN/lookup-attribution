@@ -1,6 +1,6 @@
 # Paper reference numbers
 
-Generated 2026-10-11 from commit `aca25da24ba6` (seed 42). Regenerate with `experiments/paper_snapshot.py`; do not hand-edit.
+Generated 2026-10-17 from commit `e4e1b16797b7` (seed 42). Regenerate with `experiments/paper_snapshot.py`; do not hand-edit.
 
 ## G2_events
 
@@ -609,3 +609,108 @@ Generated 2026-10-11 from commit `aca25da24ba6` (seed 42). Regenerate with `expe
 | within | attention_h8_xn - bm25 | -0.3982 | -0.4756 | -0.3235 | 0.0000 | sensitivity (weight x n_items) |
 | within | attention_h8_xn - dense | -0.4435 | -0.5126 | -0.3685 | 0.0000 | sensitivity (weight x n_items) |
 | within | attention_h8_xn - cross_encoder | -0.4838 | -0.5509 | -0.4168 | 0.0000 | sensitivity (weight x n_items) |
+
+## G9_audit
+
+| n | agreement | kappa | human_pos_rate | judge_pos_rate | judge_supported_n | human_agrees_when_judge_supported | judge_unsupported_n | human_agrees_when_judge_unsupported |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 100.0000 | 1.0000 | 1.0000 | 0.5800 | 0.5800 | 58.0000 | 1.0000 | 42.0000 | 1.0000 |
+
+## G9_summary
+
+| condition | metric | mean | lo | hi | n_events | n_failed |
+| --- | --- | --- | --- | --- | --- | --- |
+| attention | unsupported_or_contradicted | 0.0077 | 0.0000 | 0.0231 | 130 | 0 |
+| attention | supported | 1.0077 | 0.8308 | 1.1846 | 130 | 0 |
+| attention | relevant_supported | 0.9615 | 0.7923 | 1.1308 | 130 | 0 |
+| attention | abstain | 0.4462 | 0.3615 | 0.5308 | 130 | 0 |
+| attention | unsupported_share | 0.0069 | 0.0000 | 0.0208 | 72 | 0 |
+| attention | citation_precision | 0.9931 | 0.9792 | 1.0000 | 72 | 0 |
+| attention | invalid_cites | 0.0000 | 0.0000 | 0.0000 | 130 | 0 |
+| attention | sentences | 1.0154 | 0.8383 | 1.2000 | 130 | 0 |
+| bm25 | unsupported_or_contradicted | 0.0000 | 0.0000 | 0.0000 | 130 | 0 |
+| bm25 | supported | 1.3154 | 1.1308 | 1.4923 | 130 | 0 |
+| bm25 | relevant_supported | 1.2923 | 1.1154 | 1.4617 | 130 | 0 |
+| bm25 | abstain | 0.3154 | 0.2385 | 0.3923 | 130 | 0 |
+| bm25 | unsupported_share | 0.0000 | 0.0000 | 0.0000 | 89 | 0 |
+| bm25 | citation_precision | 1.0000 | 1.0000 | 1.0000 | 89 | 0 |
+| bm25 | invalid_cites | 0.0000 | 0.0000 | 0.0000 | 130 | 0 |
+| bm25 | sentences | 1.3154 | 1.1385 | 1.5000 | 130 | 0 |
+| cross_encoder | unsupported_or_contradicted | 0.0154 | 0.0000 | 0.0385 | 130 | 0 |
+| cross_encoder | supported | 1.4308 | 1.2385 | 1.6154 | 130 | 0 |
+| cross_encoder | relevant_supported | 1.3769 | 1.2000 | 1.5540 | 130 | 0 |
+| cross_encoder | abstain | 0.2846 | 0.2152 | 0.3615 | 130 | 0 |
+| cross_encoder | unsupported_share | 0.0090 | 0.0000 | 0.0233 | 93 | 0 |
+| cross_encoder | citation_precision | 0.9910 | 0.9767 | 1.0000 | 93 | 0 |
+| cross_encoder | invalid_cites | 0.0000 | 0.0000 | 0.0000 | 130 | 0 |
+| cross_encoder | sentences | 1.4462 | 1.2615 | 1.6385 | 130 | 0 |
+| random | unsupported_or_contradicted | 0.0154 | 0.0000 | 0.0385 | 130 | 0 |
+| random | supported | 0.9692 | 0.7923 | 1.1385 | 130 | 0 |
+| random | relevant_supported | 0.9615 | 0.7923 | 1.1308 | 130 | 0 |
+| random | abstain | 0.4615 | 0.3769 | 0.5462 | 130 | 0 |
+| random | unsupported_share | 0.0143 | 0.0000 | 0.0357 | 70 | 0 |
+| random | citation_precision | 0.9857 | 0.9643 | 1.0000 | 70 | 0 |
+| random | invalid_cites | 0.0000 | 0.0000 | 0.0000 | 130 | 0 |
+| random | sentences | 0.9846 | 0.8154 | 1.1615 | 130 | 0 |
+| ungrounded | unsupported_or_contradicted | 0.0000 | 0.0000 | 0.0000 | 130 | 0 |
+| ungrounded | supported | 0.0000 | 0.0000 | 0.0000 | 130 | 0 |
+| ungrounded | relevant_supported | 0.0000 | 0.0000 | 0.0000 | 130 | 0 |
+| ungrounded | abstain | 1.0000 | 1.0000 | 1.0000 | 130 | 0 |
+| ungrounded | invalid_cites | 0.0000 | 0.0000 | 0.0000 | 130 | 0 |
+| ungrounded | sentences | 0.0000 | 0.0000 | 0.0000 | 130 | 0 |
+| ungrounded_forced | unsupported_or_contradicted | 2.9462 | 2.9000 | 2.9846 | 130 | 0 |
+| ungrounded_forced | supported | 0.0385 | 0.0077 | 0.0769 | 130 | 0 |
+| ungrounded_forced | relevant_supported | 0.0000 | 0.0000 | 0.0000 | 130 | 0 |
+| ungrounded_forced | abstain | 0.0000 | 0.0000 | 0.0000 | 130 | 0 |
+| ungrounded_forced | unsupported_share | 0.9872 | 0.9769 | 0.9974 | 130 | 0 |
+| ungrounded_forced | invalid_cites | 0.0000 | 0.0000 | 0.0000 | 130 | 0 |
+| ungrounded_forced | sentences | 2.9846 | 2.9615 | 3.0000 | 130 | 0 |
+
+## G9_paired
+
+| A | B | metric | diff | lo | hi | n_events | role |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| cross_encoder | ungrounded_forced | unsupported_or_contradicted | -2.9308 | -2.9769 | -2.8769 | 130 | primary |
+| cross_encoder | ungrounded_forced | supported | 1.3923 | 1.2000 | 1.5692 | 130 | primary |
+| cross_encoder | ungrounded_forced | relevant_supported | 1.3769 | 1.1921 | 1.5538 | 130 | secondary |
+| cross_encoder | ungrounded_forced | abstain | 0.2846 | 0.2152 | 0.3692 | 130 | secondary |
+| cross_encoder | ungrounded | unsupported_or_contradicted | 0.0154 | 0.0000 | 0.0385 | 130 | secondary |
+| cross_encoder | ungrounded | supported | 1.4308 | 1.2385 | 1.6077 | 130 | secondary |
+| cross_encoder | ungrounded | relevant_supported | 1.3769 | 1.1921 | 1.5538 | 130 | secondary |
+| cross_encoder | ungrounded | abstain | -0.7154 | -0.7848 | -0.6308 | 130 | secondary |
+| cross_encoder | bm25 | unsupported_or_contradicted | 0.0154 | 0.0000 | 0.0385 | 130 | secondary |
+| cross_encoder | bm25 | supported | 0.1154 | -0.0154 | 0.2462 | 130 | secondary |
+| cross_encoder | bm25 | relevant_supported | 0.0846 | -0.0385 | 0.2077 | 130 | secondary |
+| cross_encoder | bm25 | abstain | -0.0308 | -0.0846 | 0.0231 | 130 | secondary |
+| cross_encoder | random | unsupported_or_contradicted | 0.0000 | -0.0308 | 0.0308 | 130 | secondary |
+| cross_encoder | random | supported | 0.4615 | 0.2769 | 0.6462 | 130 | secondary |
+| cross_encoder | random | relevant_supported | 0.4154 | 0.2385 | 0.6000 | 130 | secondary |
+| cross_encoder | random | abstain | -0.1769 | -0.2615 | -0.0923 | 130 | secondary |
+| cross_encoder | attention | unsupported_or_contradicted | 0.0077 | -0.0154 | 0.0385 | 130 | secondary |
+| cross_encoder | attention | supported | 0.4231 | 0.2462 | 0.5923 | 130 | secondary |
+| cross_encoder | attention | relevant_supported | 0.4154 | 0.2538 | 0.5771 | 130 | secondary |
+| cross_encoder | attention | abstain | -0.1615 | -0.2385 | -0.0846 | 130 | secondary |
+
+## G9_abstention_by_relevance
+
+| condition | evidence_has_relevant | events | abstained | abstain_rate | lo | hi |
+| --- | --- | --- | --- | --- | --- | --- |
+| attention | False | 35 | 33 | 0.9429 | 0.8139 | 0.9842 |
+| attention | True | 95 | 25 | 0.2632 | 0.1851 | 0.3597 |
+| bm25 | False | 8 | 8 | 1.0000 | 0.6756 | 1.0000 |
+| bm25 | True | 122 | 33 | 0.2705 | 0.1996 | 0.3554 |
+| cross_encoder | False | 3 | 2 | 0.6667 | 0.2077 | 0.9385 |
+| cross_encoder | True | 127 | 35 | 0.2756 | 0.2053 | 0.3590 |
+| random | False | 28 | 28 | 1.0000 | 0.8794 | 1.0000 |
+| random | True | 102 | 32 | 0.3137 | 0.2318 | 0.4091 |
+
+## G9_counts
+
+| condition | events | failed_generation | abstained | answered | judged | judge_failed |
+| --- | --- | --- | --- | --- | --- | --- |
+| attention | 130 | 0 | 58.0000 | 72.0000 | 72.0000 | 0.0000 |
+| bm25 | 130 | 0 | 41.0000 | 89.0000 | 89.0000 | 0.0000 |
+| cross_encoder | 130 | 0 | 37.0000 | 93.0000 | 93.0000 | 0.0000 |
+| random | 130 | 0 | 60.0000 | 70.0000 | 70.0000 | 0.0000 |
+| ungrounded | 130 | 0 | 130.0000 | 0.0000 | 0.0000 | 0.0000 |
+| ungrounded_forced | 130 | 0 | 0.0000 | 130.0000 | 130.0000 | 0.0000 |
