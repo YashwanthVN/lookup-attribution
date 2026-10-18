@@ -390,3 +390,9 @@ Rank P2 candidates by attention weight; score with event_metrics() against G3b t
 - Supported means stated by a headline title, not that the headline explains the move; explanatory adequacy was not evaluated by humans.
 - Generator and judge are from the same model family; the judge sees citations.
 - Single labeller, n = 100, perfect agreement; sample dominated by clear-cut sentences.
+
+## G9 direction-consistency audit (pre-registered before the sample is drawn)
+- Question: does the content of grounded explanations point the same way as the actual move? Supported by a headline does not mean consistent with the direction of the move; G8/G9 did not measure this.
+- Sample: 40 random answered TEST explanations of the cross_encoder condition (fixed seed). The labeller sees the company, date, explanation and cited headlines, NOT the move, and assigns a valence for the company: 1 favourable, -1 unfavourable, 0 mixed, n no clear valence (ignoring wording about the share price itself). The comparison with the sign of the abnormal return is done by code afterwards.
+- Reported: shares of consistent / conflicting / mixed / neutral with 95% Wilson CIs, and the conflict rate among decisive explanations (consistent + conflicting). Product-risk flag: raised if the Wilson upper bound of that conflict rate exceeds 0.20. Descriptive audit; n = 40 gives wide intervals.
+- Limitations: single labeller; valence of sector-wide or ambiguous news is a judgement call; the labeller may remember some real moves (recorded in knew_move, with a sensitivity analysis).
