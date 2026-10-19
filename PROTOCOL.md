@@ -396,3 +396,11 @@ Rank P2 candidates by attention weight; score with event_metrics() against G3b t
 - Sample: 40 random answered TEST explanations of the cross_encoder condition (fixed seed). The labeller sees the company, date, explanation and cited headlines, NOT the move, and assigns a valence for the company: 1 favourable, -1 unfavourable, 0 mixed, n no clear valence (ignoring wording about the share price itself). The comparison with the sign of the abnormal return is done by code afterwards.
 - Reported: shares of consistent / conflicting / mixed / neutral with 95% Wilson CIs, and the conflict rate among decisive explanations (consistent + conflicting). Product-risk flag: raised if the Wilson upper bound of that conflict rate exceeds 0.20. Descriptive audit; n = 40 gives wide intervals.
 - Limitations: single labeller; valence of sector-wide or ambiguous news is a judgement call; the labeller may remember some real moves (recorded in knew_move, with a sensitivity analysis).
+
+## G9 direction-consistency results note (recorded after scoring; numbers in results/tables/g9_direction*.csv)
+- Primary (author's blind labels, n = 40 cross_encoder explanations): consistent 24, conflicting 7, mixed 3, neutral 6; conflict rate among the 31 decisive explanations 0.226 [0.114, 0.398]. The pre-registered product-risk flag (upper bound > 0.20) is RAISED.
+- Sensitivity (results/tables/g9_direction_sensitivity.csv; a reviewer's re-reading of 8 labels, reason per row in results/audit/g8_direction_review.csv). NOT an independent second rating: the reviewer saw the author's labels, and for 4 of the 8 rows had also seen the move. Conflict rate among decisive: 0.259 [0.132, 0.447] (the 4 rows the reviewer was blind on) and 0.154 [0.061, 0.335] (all 8). The flag is raised in every version.
+- Pattern: conflicts are mainly explanations that report growth, dividends or bonus issues while the stock fell (surprise versus expectations is not visible in the headlines); where a cited headline states the miss, the explanation carries it. One explanation omitted the "declines" wording of its cited headline and the faithfulness judge did not flag it.
+
+## Known limitations (direction audit)
+- Single labeller; the valence of bare figures and of sector-wide news is a judgement call; n = 40 gives wide intervals.

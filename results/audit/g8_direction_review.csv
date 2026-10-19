@@ -1,0 +1,9 @@
+audit_id,review_valence,rater,saw_move,reason
+20,n,assistant,n,"Bare profit figure and a results announcement; no growth, beat or miss stated."
+1,n,assistant,n,"Coal India is the buyer here (it awarded orders to other firms); not a win or loss for Coal India itself."
+39,n,assistant,n,"CEO appointment with a fixed term; no stated favourable or unfavourable content."
+26,0,assistant,n,"Profit +68% but also a Rs 1,250 crore provisioning hit: both favourable and unfavourable content."
+27,-1,assistant,y,"The explanation itself says third-quarter profit was lower than market expectations (a miss)."
+11,0,assistant,y,"Revenue +30% but net profit nearly flat (+1.9%) on a one-time charge: mixed."
+31,-1,assistant,y,"Missed profit forecast plus a dilutive equity fundraise: unfavourable; the profit figure alone is neutral."
+25,n,assistant,y,"Bare profit figure and a small dividend; no growth or beat/miss stated."
