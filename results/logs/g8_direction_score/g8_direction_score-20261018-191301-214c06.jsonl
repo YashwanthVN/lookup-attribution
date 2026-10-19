@@ -1,0 +1,22 @@
+{"type": "meta", "run_id": "g8_direction_score-20261018-191301-214c06", "experiment": "g8_direction_score", "seed": 42, "config": {"risk_threshold": 0.2}, "config_hash": "cec89b05f66d", "git_sha": "bec5c6461c65ce321954e9103ab2c4c1d6efaa69-dirty", "python": "3.11.16", "started": 1792330981.9876437}
+{"type": "metric", "t": 1792330982.072542, "name": "direction.n", "value": 40.0}
+{"type": "metric", "t": 1792330982.0740619, "name": "direction.consistent_n", "value": 24.0}
+{"type": "metric", "t": 1792330982.0740619, "name": "direction.consistent_share", "value": 0.6}
+{"type": "metric", "t": 1792330982.0740619, "name": "direction.consistent_lo", "value": 0.44595619827393507}
+{"type": "metric", "t": 1792330982.0740619, "name": "direction.consistent_hi", "value": 0.7365188938759865}
+{"type": "metric", "t": 1792330982.075113, "name": "direction.conflicting_n", "value": 7.0}
+{"type": "metric", "t": 1792330982.075113, "name": "direction.conflicting_share", "value": 0.175}
+{"type": "metric", "t": 1792330982.075113, "name": "direction.conflicting_lo", "value": 0.08745302996883067}
+{"type": "metric", "t": 1792330982.075113, "name": "direction.conflicting_hi", "value": 0.3195029205439244}
+{"type": "metric", "t": 1792330982.0761135, "name": "direction.mixed_n", "value": 3.0}
+{"type": "metric", "t": 1792330982.0761135, "name": "direction.mixed_share", "value": 0.075}
+{"type": "metric", "t": 1792330982.0761135, "name": "direction.mixed_lo", "value": 0.02583555677185823}
+{"type": "metric", "t": 1792330982.0771096, "name": "direction.mixed_hi", "value": 0.19864530159097524}
+{"type": "metric", "t": 1792330982.0771096, "name": "direction.neutral_n", "value": 6.0}
+{"type": "metric", "t": 1792330982.0771096, "name": "direction.neutral_share", "value": 0.15}
+{"type": "metric", "t": 1792330982.0771096, "name": "direction.neutral_lo", "value": 0.07061091708507436}
+{"type": "metric", "t": 1792330982.0771096, "name": "direction.neutral_hi", "value": 0.2907262603902002}
+{"type": "metric", "t": 1792330982.0781171, "name": "direction.decisive_n", "value": 31.0}
+{"type": "metric", "t": 1792330982.0781171, "name": "direction.conflict_rate_decisive", "value": 0.22580645161290322}
+{"type": "metric", "t": 1792330982.0781171, "name": "direction.conflict_rate_decisive_lo", "value": 0.113949915944988}
+{"type": "metric", "t": 1792330982.0781171, "name": "direction.conflict_rate_decisive_hi", "value": 0.3981276005869738}
