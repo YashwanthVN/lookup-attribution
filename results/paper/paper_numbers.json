@@ -1,7 +1,7 @@
 {
   "meta": {
-    "generated": "2026-10-17",
-    "git_sha": "e4e1b16797b73f05a06ff8636c04ae548871d915",
+    "generated": "2026-10-19",
+    "git_sha": "b4762c382008c751a9fd114987921147f28cf2b3",
     "seed": 42
   },
   "sections": {
@@ -4865,6 +4865,513 @@
         "answered": 130.0,
         "judged": 130.0,
         "judge_failed": 0.0
+      }
+    ],
+    "G9_direction": [
+      {
+        "n": 40,
+        "consistent_n": 24,
+        "consistent_share": 0.6,
+        "consistent_lo": 0.445956198273935,
+        "consistent_hi": 0.7365188938759865,
+        "conflicting_n": 7,
+        "conflicting_share": 0.175,
+        "conflicting_lo": 0.0874530299688306,
+        "conflicting_hi": 0.3195029205439244,
+        "mixed_n": 3,
+        "mixed_share": 0.075,
+        "mixed_lo": 0.0258355567718582,
+        "mixed_hi": 0.1986453015909752,
+        "neutral_n": 6,
+        "neutral_share": 0.15,
+        "neutral_lo": 0.0706109170850743,
+        "neutral_hi": 0.2907262603902002,
+        "decisive_n": 31,
+        "conflict_rate_decisive": 0.2258064516129032,
+        "conflict_rate_decisive_lo": 0.113949915944988,
+        "conflict_rate_decisive_hi": 0.3981276005869738
+      }
+    ],
+    "G9_direction_cases": [
+      {
+        "audit_id": 20,
+        "event_id": "INE383A01012|2026-04-27",
+        "condition": "cross_encoder",
+        "move_sign": 1,
+        "ar_pct": 5.93,
+        "your_valence": "1",
+        "category": "consistent",
+        "knew_move": NaN
+      },
+      {
+        "audit_id": 36,
+        "event_id": "INE040A01034|2026-07-06",
+        "condition": "cross_encoder",
+        "move_sign": 1,
+        "ar_pct": 3.0,
+        "your_valence": "1",
+        "category": "consistent",
+        "knew_move": NaN
+      },
+      {
+        "audit_id": 16,
+        "event_id": "INE002A01018|2026-03-27",
+        "condition": "cross_encoder",
+        "move_sign": -1,
+        "ar_pct": -2.51,
+        "your_valence": "n",
+        "category": "neutral",
+        "knew_move": NaN
+      },
+      {
+        "audit_id": 4,
+        "event_id": "INE237A01036|2026-01-27",
+        "condition": "cross_encoder",
+        "move_sign": -1,
+        "ar_pct": -3.75,
+        "your_valence": "1",
+        "category": "conflicting",
+        "knew_move": NaN
+      },
+      {
+        "audit_id": 15,
+        "event_id": "INE040A01034|2026-03-19",
+        "condition": "cross_encoder",
+        "move_sign": -1,
+        "ar_pct": -3.22,
+        "your_valence": "-1",
+        "category": "consistent",
+        "knew_move": NaN
+      },
+      {
+        "audit_id": 2,
+        "event_id": "INE775A01035|2026-08-07",
+        "condition": "cross_encoder",
+        "move_sign": 1,
+        "ar_pct": 8.84,
+        "your_valence": "1",
+        "category": "consistent",
+        "knew_move": NaN
+      },
+      {
+        "audit_id": 23,
+        "event_id": "INE931S01010|2026-04-24",
+        "condition": "cross_encoder",
+        "move_sign": 1,
+        "ar_pct": 5.62,
+        "your_valence": "1",
+        "category": "consistent",
+        "knew_move": NaN
+      },
+      {
+        "audit_id": 7,
+        "event_id": "INE918Z01012|2026-05-14",
+        "condition": "cross_encoder",
+        "move_sign": -1,
+        "ar_pct": -22.11,
+        "your_valence": "0",
+        "category": "mixed",
+        "knew_move": NaN
+      },
+      {
+        "audit_id": 17,
+        "event_id": "INE040A01034|2026-03-23",
+        "condition": "cross_encoder",
+        "move_sign": -1,
+        "ar_pct": -2.56,
+        "your_valence": "-1",
+        "category": "consistent",
+        "knew_move": NaN
+      },
+      {
+        "audit_id": 13,
+        "event_id": "INE302A01020|2026-05-07",
+        "condition": "cross_encoder",
+        "move_sign": 1,
+        "ar_pct": 3.2,
+        "your_valence": "1",
+        "category": "consistent",
+        "knew_move": NaN
+      },
+      {
+        "audit_id": 25,
+        "event_id": "INE769A01020|2026-05-05",
+        "condition": "cross_encoder",
+        "move_sign": -1,
+        "ar_pct": -4.73,
+        "your_valence": "1",
+        "category": "conflicting",
+        "knew_move": NaN
+      },
+      {
+        "audit_id": 19,
+        "event_id": "INE262H01021|2026-06-29",
+        "condition": "cross_encoder",
+        "move_sign": -1,
+        "ar_pct": -10.72,
+        "your_valence": "n",
+        "category": "neutral",
+        "knew_move": NaN
+      },
+      {
+        "audit_id": 34,
+        "event_id": "INE931S01010|2026-05-26",
+        "condition": "cross_encoder",
+        "move_sign": 1,
+        "ar_pct": 4.45,
+        "your_valence": "n",
+        "category": "neutral",
+        "knew_move": NaN
+      },
+      {
+        "audit_id": 21,
+        "event_id": "INE066A01021|2026-02-11",
+        "condition": "cross_encoder",
+        "move_sign": 1,
+        "ar_pct": 6.4,
+        "your_valence": "0",
+        "category": "mixed",
+        "knew_move": NaN
+      },
+      {
+        "audit_id": 8,
+        "event_id": "INE669E01016|2026-01-30",
+        "condition": "cross_encoder",
+        "move_sign": 1,
+        "ar_pct": 11.57,
+        "your_valence": "1",
+        "category": "consistent",
+        "knew_move": NaN
+      },
+      {
+        "audit_id": 31,
+        "event_id": "INE238A01034|2026-04-27",
+        "condition": "cross_encoder",
+        "move_sign": -1,
+        "ar_pct": -4.22,
+        "your_valence": "0",
+        "category": "mixed",
+        "knew_move": NaN
+      },
+      {
+        "audit_id": 9,
+        "event_id": "INE423A01024|2026-01-27",
+        "condition": "cross_encoder",
+        "move_sign": 1,
+        "ar_pct": 4.33,
+        "your_valence": "n",
+        "category": "neutral",
+        "knew_move": NaN
+      },
+      {
+        "audit_id": 6,
+        "event_id": "INE002A01018|2026-05-06",
+        "condition": "cross_encoder",
+        "move_sign": -1,
+        "ar_pct": -3.11,
+        "your_valence": "n",
+        "category": "neutral",
+        "knew_move": NaN
+      },
+      {
+        "audit_id": 5,
+        "event_id": "INE036D01028|2026-07-21",
+        "condition": "cross_encoder",
+        "move_sign": 1,
+        "ar_pct": 12.98,
+        "your_valence": "1",
+        "category": "consistent",
+        "knew_move": NaN
+      },
+      {
+        "audit_id": 11,
+        "event_id": "INE010B01027|2026-02-10",
+        "condition": "cross_encoder",
+        "move_sign": -1,
+        "ar_pct": -4.2,
+        "your_valence": "1",
+        "category": "conflicting",
+        "knew_move": NaN
+      },
+      {
+        "audit_id": 3,
+        "event_id": "INE191B01025|2026-08-21",
+        "condition": "cross_encoder",
+        "move_sign": 1,
+        "ar_pct": 15.21,
+        "your_valence": "1",
+        "category": "consistent",
+        "knew_move": NaN
+      },
+      {
+        "audit_id": 37,
+        "event_id": "INE949L01017|2026-02-23",
+        "condition": "cross_encoder",
+        "move_sign": -1,
+        "ar_pct": -5.68,
+        "your_valence": "-1",
+        "category": "consistent",
+        "knew_move": NaN
+      },
+      {
+        "audit_id": 18,
+        "event_id": "INE081A01020|2026-01-29",
+        "condition": "cross_encoder",
+        "move_sign": 1,
+        "ar_pct": 4.05,
+        "your_valence": "1",
+        "category": "consistent",
+        "knew_move": NaN
+      },
+      {
+        "audit_id": 12,
+        "event_id": "INE0LEZ01016|2026-08-28",
+        "condition": "cross_encoder",
+        "move_sign": 1,
+        "ar_pct": 7.95,
+        "your_valence": "1",
+        "category": "consistent",
+        "knew_move": NaN
+      },
+      {
+        "audit_id": 26,
+        "event_id": "INE545U01014|2026-04-29",
+        "condition": "cross_encoder",
+        "move_sign": 1,
+        "ar_pct": 10.34,
+        "your_valence": "1",
+        "category": "consistent",
+        "knew_move": NaN
+      },
+      {
+        "audit_id": 30,
+        "event_id": "INE761H01022|2026-05-25",
+        "condition": "cross_encoder",
+        "move_sign": -1,
+        "ar_pct": -3.37,
+        "your_valence": "1",
+        "category": "conflicting",
+        "knew_move": NaN
+      },
+      {
+        "audit_id": 10,
+        "event_id": "INE522F01014|2026-03-30",
+        "condition": "cross_encoder",
+        "move_sign": 1,
+        "ar_pct": 3.33,
+        "your_valence": "1",
+        "category": "consistent",
+        "knew_move": NaN
+      },
+      {
+        "audit_id": 24,
+        "event_id": "INE791I01019|2026-03-27",
+        "condition": "cross_encoder",
+        "move_sign": 1,
+        "ar_pct": 5.75,
+        "your_valence": "1",
+        "category": "consistent",
+        "knew_move": NaN
+      },
+      {
+        "audit_id": 35,
+        "event_id": "INE081A01020|2026-01-14",
+        "condition": "cross_encoder",
+        "move_sign": 1,
+        "ar_pct": 3.69,
+        "your_valence": "1",
+        "category": "consistent",
+        "knew_move": NaN
+      },
+      {
+        "audit_id": 14,
+        "event_id": "INE399L01023|2026-03-16",
+        "condition": "cross_encoder",
+        "move_sign": -1,
+        "ar_pct": -8.48,
+        "your_valence": "n",
+        "category": "neutral",
+        "knew_move": NaN
+      },
+      {
+        "audit_id": 32,
+        "event_id": "INE791I01019|2026-05-07",
+        "condition": "cross_encoder",
+        "move_sign": -1,
+        "ar_pct": -4.85,
+        "your_valence": "1",
+        "category": "conflicting",
+        "knew_move": NaN
+      },
+      {
+        "audit_id": 0,
+        "event_id": "INE010J01012|2026-01-12",
+        "condition": "cross_encoder",
+        "move_sign": -1,
+        "ar_pct": -9.79,
+        "your_valence": "-1",
+        "category": "consistent",
+        "knew_move": NaN
+      },
+      {
+        "audit_id": 39,
+        "event_id": "INE151A01013|2026-05-21",
+        "condition": "cross_encoder",
+        "move_sign": 1,
+        "ar_pct": 6.7,
+        "your_valence": "1",
+        "category": "consistent",
+        "knew_move": NaN
+      },
+      {
+        "audit_id": 29,
+        "event_id": "INE917I01010|2026-07-23",
+        "condition": "cross_encoder",
+        "move_sign": 1,
+        "ar_pct": 3.28,
+        "your_valence": "1",
+        "category": "consistent",
+        "knew_move": NaN
+      },
+      {
+        "audit_id": 33,
+        "event_id": "INE670A01012|2026-07-15",
+        "condition": "cross_encoder",
+        "move_sign": -1,
+        "ar_pct": -5.09,
+        "your_valence": "1",
+        "category": "conflicting",
+        "knew_move": NaN
+      },
+      {
+        "audit_id": 27,
+        "event_id": "INE976G01028|2026-01-19",
+        "condition": "cross_encoder",
+        "move_sign": -1,
+        "ar_pct": -6.13,
+        "your_valence": "1",
+        "category": "conflicting",
+        "knew_move": NaN
+      },
+      {
+        "audit_id": 38,
+        "event_id": "INE814H01029|2026-04-22",
+        "condition": "cross_encoder",
+        "move_sign": 1,
+        "ar_pct": 6.56,
+        "your_valence": "1",
+        "category": "consistent",
+        "knew_move": NaN
+      },
+      {
+        "audit_id": 1,
+        "event_id": "INE522F01014|2026-01-02",
+        "condition": "cross_encoder",
+        "move_sign": 1,
+        "ar_pct": 6.37,
+        "your_valence": "1",
+        "category": "consistent",
+        "knew_move": NaN
+      },
+      {
+        "audit_id": 22,
+        "event_id": "INE302A01020|2026-08-07",
+        "condition": "cross_encoder",
+        "move_sign": 1,
+        "ar_pct": 3.42,
+        "your_valence": "1",
+        "category": "consistent",
+        "knew_move": NaN
+      },
+      {
+        "audit_id": 28,
+        "event_id": "INE066A01021|2026-05-25",
+        "condition": "cross_encoder",
+        "move_sign": 1,
+        "ar_pct": 4.89,
+        "your_valence": "1",
+        "category": "consistent",
+        "knew_move": NaN
+      }
+    ],
+    "G9_direction_sensitivity": [
+      {
+        "n": 40,
+        "consistent_n": 24,
+        "consistent_share": 0.6,
+        "consistent_lo": 0.445956198273935,
+        "consistent_hi": 0.7365188938759865,
+        "conflicting_n": 7,
+        "conflicting_share": 0.175,
+        "conflicting_lo": 0.0874530299688306,
+        "conflicting_hi": 0.3195029205439244,
+        "mixed_n": 3,
+        "mixed_share": 0.075,
+        "mixed_lo": 0.0258355567718582,
+        "mixed_hi": 0.1986453015909752,
+        "neutral_n": 6,
+        "neutral_share": 0.15,
+        "neutral_lo": 0.0706109170850743,
+        "neutral_hi": 0.2907262603902002,
+        "decisive_n": 31,
+        "conflict_rate_decisive": 0.2258064516129032,
+        "conflict_rate_decisive_lo": 0.113949915944988,
+        "conflict_rate_decisive_hi": 0.3981276005869738,
+        "scenario": "primary (author labels)",
+        "rows_changed": 0,
+        "risk_flag_0.20": true
+      },
+      {
+        "n": 40,
+        "consistent_n": 20,
+        "consistent_share": 0.5,
+        "consistent_lo": 0.3519927879709975,
+        "consistent_hi": 0.6480072120290025,
+        "conflicting_n": 7,
+        "conflicting_share": 0.175,
+        "conflicting_lo": 0.0874530299688306,
+        "conflicting_hi": 0.3195029205439244,
+        "mixed_n": 4,
+        "mixed_share": 0.1,
+        "mixed_lo": 0.0395788875955748,
+        "mixed_hi": 0.230520743804739,
+        "neutral_n": 9,
+        "neutral_share": 0.225,
+        "neutral_lo": 0.1231595325467853,
+        "neutral_hi": 0.3750339640409305,
+        "decisive_n": 27,
+        "conflict_rate_decisive": 0.2592592592592592,
+        "conflict_rate_decisive_lo": 0.1317020842286677,
+        "conflict_rate_decisive_hi": 0.4467893040261568,
+        "scenario": "review rows, reviewer BLIND to the move",
+        "rows_changed": 4,
+        "risk_flag_0.20": true
+      },
+      {
+        "n": 40,
+        "consistent_n": 22,
+        "consistent_share": 0.55,
+        "consistent_lo": 0.3982882988844078,
+        "consistent_hi": 0.6929492471905531,
+        "conflicting_n": 4,
+        "conflicting_share": 0.1,
+        "conflicting_lo": 0.0395788875955748,
+        "conflicting_hi": 0.230520743804739,
+        "mixed_n": 4,
+        "mixed_share": 0.1,
+        "mixed_lo": 0.0395788875955748,
+        "mixed_hi": 0.230520743804739,
+        "neutral_n": 10,
+        "neutral_share": 0.25,
+        "neutral_lo": 0.1418696789554951,
+        "neutral_hi": 0.401942590669701,
+        "decisive_n": 26,
+        "conflict_rate_decisive": 0.1538461538461538,
+        "conflict_rate_decisive_lo": 0.0614993399892947,
+        "conflict_rate_decisive_hi": 0.3353158441831357,
+        "scenario": "all review rows",
+        "rows_changed": 8,
+        "risk_flag_0.20": true
       }
     ]
   }

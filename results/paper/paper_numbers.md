@@ -1,6 +1,6 @@
 # Paper reference numbers
 
-Generated 2026-10-17 from commit `e4e1b16797b7` (seed 42). Regenerate with `experiments/paper_snapshot.py`; do not hand-edit.
+Generated 2026-10-19 from commit `b4762c382008` (seed 42). Regenerate with `experiments/paper_snapshot.py`; do not hand-edit.
 
 ## G2_events
 
@@ -714,3 +714,62 @@ Generated 2026-10-17 from commit `e4e1b16797b7` (seed 42). Regenerate with `expe
 | random | 130 | 0 | 60.0000 | 70.0000 | 70.0000 | 0.0000 |
 | ungrounded | 130 | 0 | 130.0000 | 0.0000 | 0.0000 | 0.0000 |
 | ungrounded_forced | 130 | 0 | 0.0000 | 130.0000 | 130.0000 | 0.0000 |
+
+## G9_direction
+
+| n | consistent_n | consistent_share | consistent_lo | consistent_hi | conflicting_n | conflicting_share | conflicting_lo | conflicting_hi | mixed_n | mixed_share | mixed_lo | mixed_hi | neutral_n | neutral_share | neutral_lo | neutral_hi | decisive_n | conflict_rate_decisive | conflict_rate_decisive_lo | conflict_rate_decisive_hi |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 40.0000 | 24.0000 | 0.6000 | 0.4460 | 0.7365 | 7.0000 | 0.1750 | 0.0875 | 0.3195 | 3.0000 | 0.0750 | 0.0258 | 0.1986 | 6.0000 | 0.1500 | 0.0706 | 0.2907 | 31.0000 | 0.2258 | 0.1139 | 0.3981 |
+
+## G9_direction_cases
+
+| audit_id | event_id | condition | move_sign | ar_pct | your_valence | category | knew_move |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 20 | INE383A01012|2026-04-27 | cross_encoder | 1 | 5.9300 | 1 | consistent | nan |
+| 36 | INE040A01034|2026-07-06 | cross_encoder | 1 | 3.0000 | 1 | consistent | nan |
+| 16 | INE002A01018|2026-03-27 | cross_encoder | -1 | -2.5100 | n | neutral | nan |
+| 4 | INE237A01036|2026-01-27 | cross_encoder | -1 | -3.7500 | 1 | conflicting | nan |
+| 15 | INE040A01034|2026-03-19 | cross_encoder | -1 | -3.2200 | -1 | consistent | nan |
+| 2 | INE775A01035|2026-08-07 | cross_encoder | 1 | 8.8400 | 1 | consistent | nan |
+| 23 | INE931S01010|2026-04-24 | cross_encoder | 1 | 5.6200 | 1 | consistent | nan |
+| 7 | INE918Z01012|2026-05-14 | cross_encoder | -1 | -22.1100 | 0 | mixed | nan |
+| 17 | INE040A01034|2026-03-23 | cross_encoder | -1 | -2.5600 | -1 | consistent | nan |
+| 13 | INE302A01020|2026-05-07 | cross_encoder | 1 | 3.2000 | 1 | consistent | nan |
+| 25 | INE769A01020|2026-05-05 | cross_encoder | -1 | -4.7300 | 1 | conflicting | nan |
+| 19 | INE262H01021|2026-06-29 | cross_encoder | -1 | -10.7200 | n | neutral | nan |
+| 34 | INE931S01010|2026-05-26 | cross_encoder | 1 | 4.4500 | n | neutral | nan |
+| 21 | INE066A01021|2026-02-11 | cross_encoder | 1 | 6.4000 | 0 | mixed | nan |
+| 8 | INE669E01016|2026-01-30 | cross_encoder | 1 | 11.5700 | 1 | consistent | nan |
+| 31 | INE238A01034|2026-04-27 | cross_encoder | -1 | -4.2200 | 0 | mixed | nan |
+| 9 | INE423A01024|2026-01-27 | cross_encoder | 1 | 4.3300 | n | neutral | nan |
+| 6 | INE002A01018|2026-05-06 | cross_encoder | -1 | -3.1100 | n | neutral | nan |
+| 5 | INE036D01028|2026-07-21 | cross_encoder | 1 | 12.9800 | 1 | consistent | nan |
+| 11 | INE010B01027|2026-02-10 | cross_encoder | -1 | -4.2000 | 1 | conflicting | nan |
+| 3 | INE191B01025|2026-08-21 | cross_encoder | 1 | 15.2100 | 1 | consistent | nan |
+| 37 | INE949L01017|2026-02-23 | cross_encoder | -1 | -5.6800 | -1 | consistent | nan |
+| 18 | INE081A01020|2026-01-29 | cross_encoder | 1 | 4.0500 | 1 | consistent | nan |
+| 12 | INE0LEZ01016|2026-08-28 | cross_encoder | 1 | 7.9500 | 1 | consistent | nan |
+| 26 | INE545U01014|2026-04-29 | cross_encoder | 1 | 10.3400 | 1 | consistent | nan |
+| 30 | INE761H01022|2026-05-25 | cross_encoder | -1 | -3.3700 | 1 | conflicting | nan |
+| 10 | INE522F01014|2026-03-30 | cross_encoder | 1 | 3.3300 | 1 | consistent | nan |
+| 24 | INE791I01019|2026-03-27 | cross_encoder | 1 | 5.7500 | 1 | consistent | nan |
+| 35 | INE081A01020|2026-01-14 | cross_encoder | 1 | 3.6900 | 1 | consistent | nan |
+| 14 | INE399L01023|2026-03-16 | cross_encoder | -1 | -8.4800 | n | neutral | nan |
+| 32 | INE791I01019|2026-05-07 | cross_encoder | -1 | -4.8500 | 1 | conflicting | nan |
+| 0 | INE010J01012|2026-01-12 | cross_encoder | -1 | -9.7900 | -1 | consistent | nan |
+| 39 | INE151A01013|2026-05-21 | cross_encoder | 1 | 6.7000 | 1 | consistent | nan |
+| 29 | INE917I01010|2026-07-23 | cross_encoder | 1 | 3.2800 | 1 | consistent | nan |
+| 33 | INE670A01012|2026-07-15 | cross_encoder | -1 | -5.0900 | 1 | conflicting | nan |
+| 27 | INE976G01028|2026-01-19 | cross_encoder | -1 | -6.1300 | 1 | conflicting | nan |
+| 38 | INE814H01029|2026-04-22 | cross_encoder | 1 | 6.5600 | 1 | consistent | nan |
+| 1 | INE522F01014|2026-01-02 | cross_encoder | 1 | 6.3700 | 1 | consistent | nan |
+| 22 | INE302A01020|2026-08-07 | cross_encoder | 1 | 3.4200 | 1 | consistent | nan |
+| 28 | INE066A01021|2026-05-25 | cross_encoder | 1 | 4.8900 | 1 | consistent | nan |
+
+## G9_direction_sensitivity
+
+| n | consistent_n | consistent_share | consistent_lo | consistent_hi | conflicting_n | conflicting_share | conflicting_lo | conflicting_hi | mixed_n | mixed_share | mixed_lo | mixed_hi | neutral_n | neutral_share | neutral_lo | neutral_hi | decisive_n | conflict_rate_decisive | conflict_rate_decisive_lo | conflict_rate_decisive_hi | scenario | rows_changed | risk_flag_0.20 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 40 | 24 | 0.6000 | 0.4460 | 0.7365 | 7 | 0.1750 | 0.0875 | 0.3195 | 3 | 0.0750 | 0.0258 | 0.1986 | 6 | 0.1500 | 0.0706 | 0.2907 | 31 | 0.2258 | 0.1139 | 0.3981 | primary (author labels) | 0 | True |
+| 40 | 20 | 0.5000 | 0.3520 | 0.6480 | 7 | 0.1750 | 0.0875 | 0.3195 | 4 | 0.1000 | 0.0396 | 0.2305 | 9 | 0.2250 | 0.1232 | 0.3750 | 27 | 0.2593 | 0.1317 | 0.4468 | review rows, reviewer BLIND to the move | 4 | True |
+| 40 | 22 | 0.5500 | 0.3983 | 0.6929 | 4 | 0.1000 | 0.0396 | 0.2305 | 4 | 0.1000 | 0.0396 | 0.2305 | 10 | 0.2500 | 0.1419 | 0.4019 | 26 | 0.1538 | 0.0615 | 0.3353 | all review rows | 8 | True |
