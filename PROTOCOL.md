@@ -404,3 +404,5 @@ Rank P2 candidates by attention weight; score with event_metrics() against G3b t
 
 ## Known limitations (direction audit)
 - Single labeller; the valence of bare figures and of sector-wide news is a judgement call; n = 40 gives wide intervals.
+
+- Confirmatory audit 3 (registered in the Deviations above: 200 random links, blind, accept iff Wilson lower bound >= 0.70) was NOT run. Corpus precision rests on audit 2: kept and not restricted 0.807 [0.710, 0.878] (67 of 83), selected after seeing the labels and therefore optimistic.
