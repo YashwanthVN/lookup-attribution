@@ -1,0 +1,1 @@
+{"type": "meta", "run_id": "g10b_rehearse-20261022-084043-a92ad7", "experiment": "g10b_rehearse", "seed": 42, "config": {"split": "dev", "n_perm": 200, "exploratory": true}, "config_hash": "e2f5b89cc902", "git_sha": "1a4acad332375da0694a6a4c1589e9603398c57e-dirty", "python": "3.11.16", "started": 1792638643.7183108}

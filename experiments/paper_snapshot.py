@@ -103,6 +103,80 @@ p2_comp_ci = read_csv("results/tables/g3b_p2_composition_ci.csv")
 if p2_comp_ci is not None:
     sections["G3b_p2_top3_composition_ci"] = p2_comp_ci
 
+g6_pool = read_csv("results/tables/g6_pool_summary.csv")
+if g6_pool is not None:
+    sections["G6_pool_summary"] = g6_pool
+
+g6_qtr = read_csv("results/tables/g6_events_by_quarter.csv")
+if g6_qtr is not None:
+    sections["G6_events_by_quarter"] = g6_qtr
+
+g6_ds = read_csv("results/tables/g6_dataset_summary.csv")
+if g6_ds is not None:
+    sections["G6_dataset_summary"] = g6_ds
+
+g6_train_sum = read_csv("results/tables/g6_train_summary.csv")
+if g6_train_sum is not None:
+    sections["G6_train_summary_dev"] = g6_train_sum
+
+g6_test = read_csv("results/tables/g6_test_results.csv")
+if g6_test is not None:
+    sections["G6_test_results"] = g6_test
+
+g6_contrasts = read_csv("results/tables/g6_test_contrasts.csv")
+if g6_contrasts is not None:
+    sections["G6_test_contrasts"] = g6_contrasts
+    
+for pool in ("P1", "P2"):
+    g7_s = read_csv(f"results/tables/g7_summary_{pool}.csv")
+    if g7_s is not None:
+        sections[f"G7_retrieval_test_{pool}"] = g7_s
+    g7_p = read_csv(f"results/tables/g7_paired_{pool}.csv")
+    if g7_p is not None:
+        sections[f"G7_paired_diffs_{pool}"] = g7_p
+
+g7_cond = read_csv("results/tables/g7_condensed_paired_P2.csv")
+if g7_cond is not None:
+    sections["G7_condensed_paired_P2"] = g7_cond
+
+g7_cov = read_csv("results/tables/g7_pooling_coverage.csv")
+if g7_cov is not None:
+    sections["G7_pooling_coverage"] = g7_cov
+
+g7_own = read_csv("results/tables/g7_own_share_P2.csv")
+if g7_own is not None:
+    sections["G7_own_share_P2"] = g7_own
+    
+g10_fid_sum = read_csv("results/tables/g10_fidelity_summary.csv")
+if g10_fid_sum is not None:
+    sections["G10_fidelity_summary"] = g10_fid_sum
+
+g10_fid_con = read_csv("results/tables/g10_fidelity_contrasts.csv")
+if g10_fid_con is not None:
+    sections["G10_fidelity_contrasts"] = g10_fid_con
+
+g10_agree = read_csv("results/tables/g10_rank_agreement.csv")
+if g10_agree is not None:
+    sections["G10_rank_agreement"] = g10_agree
+
+g10_auc = read_csv("results/tables/g10_alignment_auc.csv")
+if g10_auc is not None:
+    sections["G10_alignment_auc"] = g10_auc
+
+g10_auc_con = read_csv("results/tables/g10_alignment_contrasts.csv")
+if g10_auc_con is not None:
+    sections["G10_alignment_contrasts"] = g10_auc_con
+
+for name in ("audit", "summary", "paired", "abstention_by_relevance", "counts"):
+    t = read_csv(f"results/tables/g9_{name}.csv")
+    if t is not None:
+        sections[f"G9_{name}"] = t
+
+for name in ("direction", "direction_cases", "direction_sensitivity"):
+    t = read_csv(f"results/tables/g9_{name}.csv")
+    if t is not None:
+        sections[f"G9_{name}"] = t
+
 meta = {"generated": date.today().isoformat(), "git_sha": git_sha(), "seed": cfg["seed"]}
 payload = {"meta": meta, "sections": {k: v.to_dict(orient="records") for k, v in sections.items()}}
 (OUT / "paper_numbers.json").write_text(json.dumps(payload, indent=2, default=str), encoding="utf-8")
