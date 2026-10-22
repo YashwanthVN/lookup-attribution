@@ -406,3 +406,11 @@ Rank P2 candidates by attention weight; score with event_metrics() against G3b t
 - Single labeller; the valence of bare figures and of sector-wide news is a judgement call; n = 40 gives wide intervals.
 
 - Confirmatory audit 3 (registered in the Deviations above: 200 random links, blind, accept iff Wilson lower bound >= 0.70) was NOT run. Corpus precision rests on audit 2: kept and not restricted 0.807 [0.710, 0.878] (67 of 83), selected after seeing the labels and therefore optimistic.
+
+## G10b (exploratory, post hoc)
+- After G10, an exploratory diagnostic tested whether the attention–saliency agreement (Spearman ˜ 0.98) is mechanical.
+- Input-gradient saliency factors exactly as sal_i = w_i * h_i (verified by finite differences).
+- A within-event shuffled-factor null reproduces nearly all observed agreement (0.979 vs 0.983 at hidden 8; 0.985 vs 0.988 at hidden 16).
+- Attention log-spread exceeds gradient-factor spread by 27.3x (hidden 8) and 39.3x (hidden 16). Saliency agreement is therefore an architectural artifact of additive pooling, not independent corroboration.
+- Against mean-substitution occlusion, both rankings correlate moderately (rho ˜ 0.53–0.58), with saliency marginally higher (diff ˜ -0.012).
+- Status: exploratory diagnostic; pre-registered results unchanged. Files: results/tables/g10b_*.csv, tag g10b.
