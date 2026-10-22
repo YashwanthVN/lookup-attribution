@@ -12,3 +12,6 @@ checkpoints/
 *.egg-info/
 data/PR*
 
+
+docs/
+
