@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "lookup-attribution: a pre-registered test of attention as explanation for Nifty 500 stock moves"
+type: software
+authors:
+  - given-names: "Yashwanth Venkateshan"
+    family-names: "Naranappa"
+repository-code: "https://github.com/YashwanthVN/lookup-attribution"
+license: "MIT"
+version: "0.1.0"
+date-released: "2026-10-22"
